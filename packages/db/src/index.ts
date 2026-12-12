@@ -4,3 +4,7 @@ export type { Db } from "./client";
 export { seedTargets } from "./seed-data";
 export { seed } from "./seed";
 export type { SeedTarget } from "./seed-data";
+export { replaceSnapshot, recordFailure } from "./snapshot";
+export type { AnyDb, FailureStatus } from "./snapshot";
+export { getTarget, getTeeTimes, lastAttempts, listActiveTargets } from "./queries";
+export type { ActiveTarget, CourseSnapshot } from "./queries";
