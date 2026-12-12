@@ -4,7 +4,7 @@
  */
 import { describe, expect, it } from "vitest";
 import { runScrape } from "./runner";
-import { adapters, type SupportedVendor } from "./vendors";
+import { getAdapter, type SupportedVendor } from "./vendors";
 
 const targets: Array<{ name: string; vendor: SupportedVendor; config: unknown }> = [
 	{ name: "Riverside", vendor: "foreup", config: { facilityId: "21469", scheduleId: "7880" } },
@@ -25,7 +25,7 @@ const twoDaysOut = new Date(Date.now() + 2 * 864e5).toLocaleDateString("en-CA", 
 
 describe.runIf(process.env.LIVE === "1")("live vendor APIs", () => {
 	it.each(targets)("$name ($vendor)", async ({ vendor, config }) => {
-		const result = await runScrape(adapters[vendor], { config, date: twoDaysOut, timezone: "America/Chicago" });
+		const result = await runScrape(getAdapter(vendor)!, { config, date: twoDaysOut, timezone: "America/Chicago" });
 		console.log(`${vendor}: ${result.teeTimes.length} tee times in ${result.durationMs} ms`);
 		expect(result.teeTimes.length).toBeGreaterThanOrEqual(0);
 	}, 30_000);
