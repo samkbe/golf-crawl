@@ -24,7 +24,7 @@ export async function handleScrapeJob(db: AnyDb, job: ScrapeJobData, options: Ru
 	const adapter = getAdapter(target.vendor);
 
 	if (!adapter) {
-		const error = `No HTTP adapter for vendor ${target.vendor}`;
+		const error = `No adapter for vendor ${target.vendor}`;
 		await recordFailure(db, { ...base, durationMs: 0, attempts: 0, status: "config", errorMessage: error });
 		return { status: "config", attempts: 0, durationMs: 0, error };
 	}

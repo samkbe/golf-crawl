@@ -12,10 +12,16 @@ export async function seed(db: PgDatabase<PgQueryResultHKT, typeof schema>, targ
 
 		const [row] = await db
 			.insert(fetchTargets)
-			.values({ vendor: target.vendor, config, timezone: target.timezone, status: "active" })
+			.values({
+				vendor: target.vendor,
+				config,
+				timezone: target.timezone,
+				refreshProfile: target.refreshProfile ?? "standard",
+				status: "active",
+			})
 			.onConflictDoUpdate({
 				target: [fetchTargets.vendor, fetchTargets.config],
-				set: { timezone: target.timezone },
+				set: { timezone: target.timezone, refreshProfile: target.refreshProfile ?? "standard" },
 			})
 			.returning({ id: fetchTargets.id });
 

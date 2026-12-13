@@ -4,10 +4,13 @@
  *   - One queue per vendor, worked by a few slots with a pause between jobs (the rate limit).
  * pg-boss keeps its tables in the `pgboss` schema of the same database.
  *
- * Env: DATABASE_URL. Use Neon's direct (unpooled) connection string here: pg-boss relies on
- * session features that PgBouncer's transaction mode does not support.
+ * Env:
+ *   DATABASE_URL  Neon's direct (unpooled) connection string: pg-boss relies on session
+ *                 features that PgBouncer's transaction mode does not support.
+ *   BROWSER_SERVICE_URL, BROWSER_SERVICE_API_KEY  For EzLinks and ChronoGolf. Without them
+ *                 those jobs are recorded as config errors and everything else still runs.
  */
-import { MAX_REFRESH_INTERVAL_MS, type SupportedVendor } from "@golf-crawl/core";
+import { MAX_REFRESH_INTERVAL_MS, type BrowserServiceConfig, type SupportedVendor } from "@golf-crawl/core";
 import { createDb, lastAttempts, listActiveTargets } from "@golf-crawl/db";
 import PgBoss from "pg-boss";
 import { handleAndLog, type ScrapeJobData } from "./handler";
@@ -21,6 +24,11 @@ if (!url) throw new Error("DATABASE_URL is not set");
 const { db, close } = createDb(url, { max: 10 });
 const boss = new PgBoss({ connectionString: url, max: 5, schema: "pgboss" });
 boss.on("error", (error) => log("error", "pgboss", { error: String(error) }));
+
+const browserService: BrowserServiceConfig | undefined =
+	process.env.BROWSER_SERVICE_URL && process.env.BROWSER_SERVICE_API_KEY
+		? { url: process.env.BROWSER_SERVICE_URL, apiKey: process.env.BROWSER_SERVICE_API_KEY }
+		: undefined;
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const vendors = Object.keys(VENDOR_QUEUES) as SupportedVendor[];
@@ -68,7 +76,7 @@ await boss.work(PLAN_QUEUE, { pollingIntervalSeconds: 5 }, async () => {
 });
 
 for (const vendor of vendors) {
-	const { concurrency, gapMs } = VENDOR_QUEUES[vendor];
+	const { concurrency, gapMs, run } = VENDOR_QUEUES[vendor];
 	for (let slot = 0; slot < concurrency; slot++) {
 		await boss.work<ScrapeJobData>(
 			scrapeQueue(vendor),
@@ -76,7 +84,7 @@ for (const vendor of vendors) {
 			async ([job]) => {
 				if (!job) return;
 				try {
-					await handleAndLog(db, job.data);
+					await handleAndLog(db, job.data, { ...run, browserService });
 				} finally {
 					await sleep(gapMs);
 				}
@@ -85,7 +93,7 @@ for (const vendor of vendors) {
 	}
 }
 
-log("info", "worker started", { vendors });
+log("info", "worker started", { vendors, browserService: Boolean(browserService) });
 await plan(); // Don't wait up to a minute for the first cron tick.
 
 let stopping = false;

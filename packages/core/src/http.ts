@@ -5,6 +5,13 @@ import type { Vendor } from "./types";
 export interface ScrapeContext {
 	fetch: typeof globalThis.fetch;
 	signal?: AbortSignal;
+	/** Where browser vendors (EzLinks, ChronoGolf) send their requests. Unused by HTTP vendors. */
+	browserService?: BrowserServiceConfig;
+}
+
+export interface BrowserServiceConfig {
+	url: string;
+	apiKey: string;
 }
 
 export const DEFAULT_USER_AGENT =
@@ -61,6 +68,6 @@ export async function fetchJson(
 	}
 }
 
-function isAbort(error: unknown): boolean {
+export function isAbort(error: unknown): boolean {
 	return error instanceof Error && (error.name === "AbortError" || error.name === "TimeoutError");
 }

@@ -1,14 +1,26 @@
-import type { SupportedVendor } from "@golf-crawl/core";
+import type { RunOptions, SupportedVendor } from "@golf-crawl/core";
+
+type QueueSettings = {
+	/** Worker slots for this vendor. */
+	concurrency: number;
+	/** Pause after each job, per slot. */
+	gapMs: number;
+	/** Passed to runScrape. */
+	run?: Pick<RunOptions, "timeoutMs" | "maxAttempts">;
+};
 
 /**
- * Per-vendor rate limit. Each vendor gets `concurrency` worker slots, and each slot waits
- * `gapMs` after a job before taking the next, so a vendor sees at most about
+ * Per-vendor rate limit. A vendor sees at most about
  * concurrency * (1000 / (requestMs + gapMs)) requests per second from us.
  */
-export const VENDOR_QUEUES: Record<SupportedVendor, { concurrency: number; gapMs: number }> = {
+export const VENDOR_QUEUES: Record<SupportedVendor, QueueSettings> = {
 	foreup: { concurrency: 2, gapMs: 1_000 },
 	teeitup: { concurrency: 2, gapMs: 1_000 },
 	golfback: { concurrency: 2, gapMs: 1_000 },
+	// The browser service runs one scrape at a time per vendor and already retries
+	// (fresh browser, new proxy IP) up to 4 times, so we make one long attempt.
+	ezlinks: { concurrency: 1, gapMs: 2_000, run: { timeoutMs: 240_000, maxAttempts: 1 } },
+	chronogolf: { concurrency: 1, gapMs: 2_000, run: { timeoutMs: 240_000, maxAttempts: 1 } },
 };
 
 export const PLAN_QUEUE = "plan";

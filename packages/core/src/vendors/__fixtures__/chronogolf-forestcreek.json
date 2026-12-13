@@ -1,0 +1,60 @@
+{
+ "teeTimes": [
+  {
+   "date": "2026-12-14T13:40:00.000Z",
+   "courseName": "Forest Creek",
+   "openSlots": "4",
+   "price": 66,
+   "bookingLink": "https://www.chronogolf.com/club/13600/widget?medium=widget&source=club#?course_id=15579&nb_holes=18&date=2026-12-14"
+  },
+  {
+   "date": "2026-12-14T13:50:00.000Z",
+   "courseName": "Forest Creek",
+   "openSlots": "4",
+   "price": 66,
+   "bookingLink": "https://www.chronogolf.com/club/13600/widget?medium=widget&source=club#?course_id=15579&nb_holes=18&date=2026-12-14"
+  },
+  {
+   "date": "2026-12-14T14:30:00.000Z",
+   "courseName": "Forest Creek",
+   "openSlots": "4",
+   "price": 69,
+   "bookingLink": "https://www.chronogolf.com/club/13600/widget?medium=widget&source=club#?course_id=15579&nb_holes=18&date=2026-12-14"
+  },
+  {
+   "date": "2026-12-14T14:40:00.000Z",
+   "courseName": "Forest Creek",
+   "openSlots": "4",
+   "price": 69,
+   "bookingLink": "https://www.chronogolf.com/club/13600/widget?medium=widget&source=club#?course_id=15579&nb_holes=18&date=2026-12-14"
+  },
+  {
+   "date": "2026-12-14T15:00:00.000Z",
+   "courseName": "Forest Creek",
+   "openSlots": "4",
+   "price": 63,
+   "bookingLink": "https://www.chronogolf.com/club/13600/widget?medium=widget&source=club#?course_id=15579&nb_holes=18&date=2026-12-14"
+  },
+  {
+   "date": "2026-12-14T15:10:00.000Z",
+   "courseName": "Forest Creek",
+   "openSlots": "4",
+   "price": 63,
+   "bookingLink": "https://www.chronogolf.com/club/13600/widget?medium=widget&source=club#?course_id=15579&nb_holes=18&date=2026-12-14"
+  },
+  {
+   "date": "2026-12-14T15:20:00.000Z",
+   "courseName": "Forest Creek",
+   "openSlots": "4",
+   "price": 63,
+   "bookingLink": "https://www.chronogolf.com/club/13600/widget?medium=widget&source=club#?course_id=15579&nb_holes=18&date=2026-12-14"
+  },
+  {
+   "date": "2026-12-14T15:40:00.000Z",
+   "courseName": "Forest Creek",
+   "openSlots": "4",
+   "price": 63,
+   "bookingLink": "https://www.chronogolf.com/club/13600/widget?medium=widget&source=club#?course_id=15579&nb_holes=18&date=2026-12-14"
+  }
+ ]
+}

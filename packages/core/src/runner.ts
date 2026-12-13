@@ -1,5 +1,5 @@
 import { ScrapeError } from "./errors";
-import type { ScrapeContext } from "./http";
+import type { BrowserServiceConfig, ScrapeContext } from "./http";
 import type { ParsedTeeTime } from "./types";
 import type { VendorAdapter } from "./vendors/adapter";
 
@@ -10,6 +10,7 @@ export interface RunOptions {
 	/** Delay before the second attempt; doubles each retry. */
 	baseBackoffMs?: number;
 	fetch?: typeof globalThis.fetch;
+	browserService?: BrowserServiceConfig;
 	sleep?: (ms: number) => Promise<void>;
 }
 
@@ -53,7 +54,11 @@ export async function runScrape<C>(
 	const request = { config: parsedConfig.data, date: input.date, timezone: input.timezone };
 
 	for (let attempt = 1; ; attempt++) {
-		const ctx: ScrapeContext = { fetch: fetchImpl, signal: AbortSignal.timeout(timeoutMs) };
+		const ctx: ScrapeContext = {
+			fetch: fetchImpl,
+			signal: AbortSignal.timeout(timeoutMs),
+			browserService: options.browserService,
+		};
 		try {
 			const raw = await adapter.fetch(ctx, request);
 			const teeTimes = adapter.parse(raw, request);

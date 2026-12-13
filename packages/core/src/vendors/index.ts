@@ -1,10 +1,12 @@
 import type { Vendor } from "../types";
 import type { VendorAdapter } from "./adapter";
+import { chronogolf } from "./chronogolf";
+import { ezlinks } from "./ezlinks";
 import { foreup } from "./foreup";
 import { golfback } from "./golfback";
 import { teeitup } from "./teeitup";
 
-export const adapters = { foreup, teeitup, golfback } satisfies Partial<Record<Vendor, { vendor: Vendor }>>;
+export const adapters = { foreup, teeitup, golfback, ezlinks, chronogolf } satisfies Partial<Record<Vendor, { vendor: Vendor }>>;
 
 export type SupportedVendor = keyof typeof adapters;
 
@@ -13,5 +15,5 @@ export function getAdapter(vendor: Vendor): VendorAdapter<unknown> | undefined {
 	return (adapters as unknown as Partial<Record<Vendor, VendorAdapter<unknown>>>)[vendor];
 }
 
-export { foreup, golfback, teeitup };
+export { chronogolf, ezlinks, foreup, golfback, teeitup };
 export type { ScrapeRequest, VendorAdapter } from "./adapter";

@@ -2,17 +2,19 @@ import type { SupportedVendor } from "@golf-crawl/core";
 
 export interface SeedTarget {
 	vendor: SupportedVendor;
-	config: Record<string, string>;
+	config: Record<string, unknown>;
 	timezone: string;
+	/** Browser and proxy vendors cost more per scrape, so they refresh less often. */
+	refreshProfile?: "standard" | "expensive";
 	courses: Array<{ slug: string; name: string; city: string; state: string; vendorCourseKey?: string }>;
 }
 
 const CENTRAL = "America/Chicago";
 
 /**
- * Current courses on open-API vendors. Slugs match the keys in app/courses.ts so the
- * UI can switch over without changing course selection. Browser and proxy vendors
- * (EzLinks, ChronoGolf, Club Prophet, Golf ATX, GolfWithAccess) are added in step 3.
+ * Current courses. Slugs match the keys in app/courses.ts so the UI can switch over
+ * without changing course selection. Club Prophet, Golf ATX and GolfWithAccess are
+ * still scraped by the Next app until they have adapters.
  * lat/lng are filled in by the onboarding tool.
  */
 export const seedTargets: SeedTarget[] = [
@@ -63,5 +65,33 @@ export const seedTargets: SeedTarget[] = [
 		config: { courseId: "609b3b52-0b5f-4cd5-a68b-9fdfcb7c6676" },
 		timezone: CENTRAL,
 		courses: [{ slug: "teravista", name: "Teravista", city: "Round Rock", state: "TX" }],
+	},
+	{
+		vendor: "ezlinks",
+		config: { facilityUrl: "https://starranchgolf.ezlinksgolf.com", facilityId: 1682 },
+		timezone: CENTRAL,
+		refreshProfile: "expensive",
+		courses: [{ slug: "starRanch", name: "Star Ranch", city: "Hutto", state: "TX" }],
+	},
+	{
+		vendor: "ezlinks",
+		config: { facilityUrl: "https://greyrockpp.ezlinksgolf.com", facilityId: 5193 },
+		timezone: CENTRAL,
+		refreshProfile: "expensive",
+		courses: [{ slug: "greyRock", name: "Grey Rock", city: "Austin", state: "TX" }],
+	},
+	{
+		vendor: "ezlinks",
+		config: { facilityUrl: "https://lostpines.ezlinksgolf.com", facilityId: 4704 },
+		timezone: CENTRAL,
+		refreshProfile: "expensive",
+		courses: [{ slug: "lostPines", name: "Lost Pines", city: "Bastrop", state: "TX" }],
+	},
+	{
+		vendor: "chronogolf",
+		config: { clubId: "13600", courseId: "15579", affiliationTypeId: "139028" },
+		timezone: CENTRAL,
+		refreshProfile: "expensive",
+		courses: [{ slug: "forestCreek", name: "Forest Creek", city: "Round Rock", state: "TX" }],
 	},
 ];

@@ -18,7 +18,7 @@ const SLACK_MS = 45_000;
 export function planDue(targets: PlanTarget[], lastAttemptAt: Map<string, Date>, now: Date = new Date()): DueJob[] {
 	const due: DueJob[] = [];
 	for (const target of targets) {
-		if (!getAdapter(target.vendor)) continue; // No HTTP adapter (browser vendors arrive in step 3).
+		if (!getAdapter(target.vendor)) continue; // Still scraped by the Next app (Club Prophet, Golf ATX, GolfWithAccess).
 		const today = localToday(target.timezone, now);
 		for (let dayOffset = 0; dayOffset < HORIZON_DAYS; dayOffset++) {
 			const interval = refreshIntervalMs(target.refreshProfile, dayOffset);

@@ -39,8 +39,8 @@ describe("planDue", () => {
 		expect(planDue([expensive], attempts, now).map((d) => d.localDate)).not.toContain("2026-12-11");
 	});
 
-	it("ignores vendors without an HTTP adapter", () => {
-		expect(planDue([{ ...target, vendor: "ezlinks" }], new Map(), now)).toEqual([]);
+	it("ignores vendors without an adapter", () => {
+		expect(planDue([{ ...target, vendor: "clubprophet" }], new Map(), now)).toEqual([]);
 	});
 
 	it("uses each target's own time zone for today", () => {
