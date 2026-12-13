@@ -1,4 +1,4 @@
-import { dayDiff, localToday, refreshIntervalMs } from "@golf-crawl/core";
+import { dayDiff, isQuietHours, localToday, refreshIntervalMs } from "@golf-crawl/core";
 import { and, asc, eq, gt, inArray, max } from "drizzle-orm";
 import type { AnyDb } from "./snapshot";
 import { courses, fetchTargets, scrapeRuns, teeTimes } from "./schema";
@@ -124,8 +124,15 @@ export const STALE_AFTER_INTERVALS = 3;
  * horizon, or when the data is too old.
  */
 export function isSnapshotFresh(snapshot: CourseSnapshot, localDate: string, now: Date = new Date()): boolean {
-	if (!snapshot.refreshedAt) return false;
-	const interval = refreshIntervalMs(snapshot.refreshProfile, dayDiff(localToday(snapshot.timezone, now), localDate));
-	if (interval === undefined) return false;
-	return now.getTime() - snapshot.refreshedAt.getTime() <= STALE_AFTER_INTERVALS * interval;
+	const { refreshedAt, refreshProfile, timezone } = snapshot;
+	if (!refreshedAt) return false;
+	const dayOffset = dayDiff(localToday(timezone, now), localDate);
+	// The longer of the interval now and when it was scraped: data from 5:30am stays fresh
+	// at 6am, when the interval drops back from quiet hours, until the worker catches up.
+	const intervals = [now, refreshedAt].map((at) =>
+		refreshIntervalMs(refreshProfile, dayOffset, { quiet: isQuietHours(timezone, at) }),
+	);
+	if (intervals[0] === undefined) return false;
+	const interval = Math.max(...intervals.map((ms) => ms ?? 0));
+	return now.getTime() - refreshedAt.getTime() <= STALE_AFTER_INTERVALS * interval;
 }

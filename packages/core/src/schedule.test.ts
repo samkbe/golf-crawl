@@ -1,5 +1,14 @@
 import { describe, expect, it } from "vitest";
-import { HORIZON_DAYS, MAX_REFRESH_INTERVAL_MS, addDays, dayDiff, horizonDates, localToday, refreshIntervalMs } from "./schedule";
+import {
+	HORIZON_DAYS,
+	MAX_REFRESH_INTERVAL_MS,
+	addDays,
+	dayDiff,
+	horizonDates,
+	isQuietHours,
+	localToday,
+	refreshIntervalMs,
+} from "./schedule";
 
 const MIN = 60_000;
 
@@ -7,8 +16,8 @@ describe("refresh tiers", () => {
 	it("refreshes sooner dates more often", () => {
 		expect(refreshIntervalMs("standard", 0)).toBe(15 * MIN);
 		expect(refreshIntervalMs("standard", 1)).toBe(15 * MIN);
-		expect(refreshIntervalMs("standard", 2)).toBe(60 * MIN);
-		expect(refreshIntervalMs("standard", 6)).toBe(60 * MIN);
+		expect(refreshIntervalMs("standard", 2)).toBe(120 * MIN);
+		expect(refreshIntervalMs("standard", 6)).toBe(120 * MIN);
 		expect(refreshIntervalMs("standard", 7)).toBe(360 * MIN);
 		expect(refreshIntervalMs("standard", 13)).toBe(360 * MIN);
 		expect(refreshIntervalMs("expensive", 0)).toBe(30 * MIN);
@@ -19,6 +28,28 @@ describe("refresh tiers", () => {
 		expect(refreshIntervalMs("standard", -1)).toBeUndefined();
 		expect(refreshIntervalMs("standard", HORIZON_DAYS)).toBeUndefined();
 		expect(MAX_REFRESH_INTERVAL_MS).toBe(720 * MIN);
+	});
+});
+
+describe("quiet hours", () => {
+	it("is midnight to 6am in the course's time zone", () => {
+		expect(isQuietHours("America/Chicago", new Date("2026-12-11T06:00:00Z"))).toBe(true); // 00:00 CST
+		expect(isQuietHours("America/Chicago", new Date("2026-12-11T11:59:00Z"))).toBe(true); // 05:59 CST
+		expect(isQuietHours("America/Chicago", new Date("2026-12-11T12:00:00Z"))).toBe(false); // 06:00 CST
+		expect(isQuietHours("America/Chicago", new Date("2026-12-11T05:59:00Z"))).toBe(false); // 23:59 CST
+		expect(isQuietHours("America/Chicago", new Date("2026-07-11T05:30:00Z"))).toBe(true); // 00:30 CDT
+		expect(isQuietHours("Europe/London", new Date("2026-12-11T06:00:00Z"))).toBe(false);
+	});
+
+	it("stretches intervals 4x, capped at 4 h, never shortening longer tiers", () => {
+		const quiet = { quiet: true };
+		expect(refreshIntervalMs("standard", 0, quiet)).toBe(60 * MIN);
+		expect(refreshIntervalMs("standard", 3, quiet)).toBe(240 * MIN);
+		expect(refreshIntervalMs("standard", 10, quiet)).toBe(360 * MIN);
+		expect(refreshIntervalMs("expensive", 0, quiet)).toBe(120 * MIN);
+		expect(refreshIntervalMs("expensive", 3, quiet)).toBe(240 * MIN);
+		expect(refreshIntervalMs("expensive", 10, quiet)).toBe(720 * MIN);
+		expect(refreshIntervalMs("standard", HORIZON_DAYS, quiet)).toBeUndefined();
 	});
 });
 

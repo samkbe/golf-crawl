@@ -14,7 +14,9 @@ export {
 	addDays,
 	dayDiff,
 	horizonDates,
+	isQuietHours,
 	localToday,
+	QUIET_HOURS,
 	refreshIntervalMs,
 } from "./schedule";
 export type { RefreshProfile } from "./schedule";

@@ -71,7 +71,7 @@ describe("isSnapshotFresh", () => {
 	it("serves data within 3 refresh intervals", () => {
 		expect(isSnapshotFresh(snapshot(10), "2026-12-11", now)).toBe(true); // today: 15 min tier
 		expect(isSnapshotFresh(snapshot(45), "2026-12-11", now)).toBe(true);
-		expect(isSnapshotFresh(snapshot(170), "2026-12-14", now)).toBe(true); // day 3: hourly tier
+		expect(isSnapshotFresh(snapshot(170), "2026-12-14", now)).toBe(true); // day 3: 2 h tier
 	});
 
 	it("falls back to live scraping when data is stale, missing or outside the horizon", () => {
@@ -79,5 +79,17 @@ describe("isSnapshotFresh", () => {
 		expect(isSnapshotFresh(snapshot(null), "2026-12-11", now)).toBe(false);
 		expect(isSnapshotFresh(snapshot(1), "2026-12-10", now)).toBe(false); // yesterday
 		expect(isSnapshotFresh(snapshot(1), "2026-12-25", now)).toBe(false); // 14 days out
+	});
+
+	it("allows longer gaps overnight and across the 6am switch", () => {
+		const at = (iso: string, minutesAgo: number) => ({
+			...snapshot(0),
+			refreshedAt: new Date(new Date(iso).getTime() - minutesAgo * 60_000),
+		});
+		const isFresh = (iso: string, minutesAgo: number) => isSnapshotFresh(at(iso, minutesAgo), "2026-12-11", new Date(iso));
+		expect(isFresh("2026-12-11T09:00:00Z", 170)).toBe(true); // 3am: 1 h quiet interval
+		expect(isFresh("2026-12-11T09:00:00Z", 181)).toBe(false);
+		expect(isFresh("2026-12-11T12:05:00Z", 60)).toBe(true); // 6:05am, scraped at 5:05am
+		expect(isFresh("2026-12-11T15:00:00Z", 60)).toBe(false); // 9am, scraped at 8am
 	});
 });
