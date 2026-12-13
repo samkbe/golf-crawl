@@ -6,6 +6,12 @@ export interface SeedTarget {
 	timezone: string;
 	/** Browser and proxy vendors cost more per scrape, so they refresh less often. */
 	refreshProfile?: "standard" | "expensive";
+	/**
+	 * Initial status (default active). Paused targets are never scheduled, so the app keeps
+	 * scraping those courses live. Only applied on insert: re-seeding never un-pauses or
+	 * pauses a target someone changed by hand.
+	 */
+	status?: "active" | "paused";
 	courses: Array<{ slug: string; name: string; city: string; state: string; vendorCourseKey?: string }>;
 }
 
@@ -13,8 +19,12 @@ const CENTRAL = "America/Chicago";
 
 /**
  * Current courses. Slugs match the keys in app/courses.ts so the UI can switch over
- * without changing course selection. Club Prophet, Golf ATX and GolfWithAccess are
- * still scraped by the Next app until they have adapters.
+ * without changing course selection.
+ *
+ * Only the cheap HTTP vendors (ForeUp, TeeItUp, GolfBack) are active. EzLinks and
+ * ChronoGolf have adapters but are paused: they sit behind Cloudflare and a paid proxy,
+ * so for now they are scraped only when someone searches, by the existing Next code.
+ * Club Prophet, Golf ATX and GolfWithAccess aren't in the database at all yet.
  * lat/lng are filled in by the onboarding tool.
  */
 export const seedTargets: SeedTarget[] = [
@@ -71,6 +81,7 @@ export const seedTargets: SeedTarget[] = [
 		config: { facilityUrl: "https://starranchgolf.ezlinksgolf.com", facilityId: 1682 },
 		timezone: CENTRAL,
 		refreshProfile: "expensive",
+		status: "paused",
 		courses: [{ slug: "starRanch", name: "Star Ranch", city: "Hutto", state: "TX" }],
 	},
 	{
@@ -78,6 +89,7 @@ export const seedTargets: SeedTarget[] = [
 		config: { facilityUrl: "https://greyrockpp.ezlinksgolf.com", facilityId: 5193 },
 		timezone: CENTRAL,
 		refreshProfile: "expensive",
+		status: "paused",
 		courses: [{ slug: "greyRock", name: "Grey Rock", city: "Austin", state: "TX" }],
 	},
 	{
@@ -85,6 +97,7 @@ export const seedTargets: SeedTarget[] = [
 		config: { facilityUrl: "https://lostpines.ezlinksgolf.com", facilityId: 4704 },
 		timezone: CENTRAL,
 		refreshProfile: "expensive",
+		status: "paused",
 		courses: [{ slug: "lostPines", name: "Lost Pines", city: "Bastrop", state: "TX" }],
 	},
 	{
@@ -92,6 +105,7 @@ export const seedTargets: SeedTarget[] = [
 		config: { clubId: "13600", courseId: "15579", affiliationTypeId: "139028" },
 		timezone: CENTRAL,
 		refreshProfile: "expensive",
+		status: "paused",
 		courses: [{ slug: "forestCreek", name: "Forest Creek", city: "Round Rock", state: "TX" }],
 	},
 ];

@@ -1,3 +1,4 @@
+import { dayDiff, localToday, refreshIntervalMs } from "@golf-crawl/core";
 import { and, asc, eq, gt, inArray, max } from "drizzle-orm";
 import type { AnyDb } from "./snapshot";
 import { courses, fetchTargets, scrapeRuns, teeTimes } from "./schema";
@@ -112,4 +113,19 @@ export async function getTeeTimes(db: AnyDb, localDate: string, slugs: string[])
 				bookingUrl: r.bookingUrl ?? c.bookingUrl,
 			})),
 	}));
+}
+
+/** Stored data older than this many refresh intervals is treated as missing (the worker is probably down). */
+export const STALE_AFTER_INTERVALS = 3;
+
+/**
+ * Whether the app should serve this snapshot instead of scraping live. False when the course
+ * has never been scraped (e.g. its target is paused), when the date is outside the 14-day
+ * horizon, or when the data is too old.
+ */
+export function isSnapshotFresh(snapshot: CourseSnapshot, localDate: string, now: Date = new Date()): boolean {
+	if (!snapshot.refreshedAt) return false;
+	const interval = refreshIntervalMs(snapshot.refreshProfile, dayDiff(localToday(snapshot.timezone, now), localDate));
+	if (interval === undefined) return false;
+	return now.getTime() - snapshot.refreshedAt.getTime() <= STALE_AFTER_INTERVALS * interval;
 }

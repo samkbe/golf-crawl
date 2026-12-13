@@ -17,7 +17,7 @@ export async function seed(db: PgDatabase<PgQueryResultHKT, typeof schema>, targ
 				config,
 				timezone: target.timezone,
 				refreshProfile: target.refreshProfile ?? "standard",
-				status: "active",
+				status: target.status ?? "active",
 			})
 			.onConflictDoUpdate({
 				target: [fetchTargets.vendor, fetchTargets.config],
