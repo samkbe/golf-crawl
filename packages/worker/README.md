@@ -17,6 +17,15 @@ npm run db:seed -w @golf-crawl/db
 npm start -w @golf-crawl/worker
 ```
 
+## Deploy (Railway)
+
+The image is `packages/worker/Dockerfile`, built from the repo root. On start it runs migrations and the seed (both idempotent), then the worker. Service settings:
+
+- **Source:** this repo, root directory empty (the build needs the whole monorepo).
+- **Variables:** `DATABASE_URL` = Neon's direct (unpooled) URL; `RAILWAY_DOCKERFILE_PATH=packages/worker/Dockerfile`.
+- **Watch paths:** `packages/core/**`, `packages/db/**`, `packages/worker/**`, `package-lock.json`, so app-only commits don't redeploy it.
+- **Replicas:** 1. No public domain or healthcheck; it serves nothing.
+
 pg-boss creates its own tables in the `pgboss` schema on first start. SIGTERM stops it gracefully (in-flight jobs get 30s).
 
 The Next app reads with `getTeeTimes` using Neon's **pooled** URL, and falls back to live scraping for any course whose stored data is missing or stale.
