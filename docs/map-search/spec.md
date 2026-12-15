@@ -1,5 +1,7 @@
 # Map search for Texas tee times: handoff spec
 
+Screens: see the `screens/` folder next to this file (01–06 are the mockups, 07 is this spec as an image).
+
 Mobile-first redesign of the ATX Tee Times search. Match the current look: shadcn components, Geist, the forest-green primary and the warm off-white background. Design canvas (screens): https://claude.ai/artifact/XtLgysDf8AnVCU3USrjuhe
 
 PR #50 (branch `claude/project-thread-zk5w2y`) is a working prototype of an earlier version. It already has `app/data/locations.ts` (course coordinates + city presets), `app/lib/geo.ts`, `app/lib/searchParams.ts` and a working MapLibre map. Start from it and change the layout to match this spec.
