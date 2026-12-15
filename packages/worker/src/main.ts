@@ -9,6 +9,8 @@
  *                 features that PgBouncer's transaction mode does not support.
  *   BROWSER_SERVICE_URL, BROWSER_SERVICE_API_KEY  For EzLinks and ChronoGolf. Without them
  *                 those jobs are recorded as config errors and everything else still runs.
+ *   DECODO_PROXY_HOST, DECODO_PROXY_PORT, DECODO_PROXY_USERNAME, DECODO_PROXY_PASSWORD
+ *                 For vendors with `proxy: true` in queues.ts. Without them those go direct.
  */
 import { MAX_REFRESH_INTERVAL_MS, type BrowserServiceConfig, type SupportedVendor } from "@golf-crawl/core";
 import { createDb, lastAttempts, listActiveTargets } from "@golf-crawl/db";
@@ -16,6 +18,7 @@ import PgBoss from "pg-boss";
 import { handleAndLog, type ScrapeJobData } from "./handler";
 import { log } from "./log";
 import { planDue } from "./plan";
+import { createProxyFetch, proxyUrlFromEnv } from "./proxy";
 import { PLAN_QUEUE, VENDOR_QUEUES, scrapeQueue } from "./queues";
 
 const url = process.env.DATABASE_URL;
@@ -29,6 +32,9 @@ const browserService: BrowserServiceConfig | undefined =
 	process.env.BROWSER_SERVICE_URL && process.env.BROWSER_SERVICE_API_KEY
 		? { url: process.env.BROWSER_SERVICE_URL, apiKey: process.env.BROWSER_SERVICE_API_KEY }
 		: undefined;
+
+const proxyUrl = proxyUrlFromEnv();
+const proxyFetch = proxyUrl ? createProxyFetch(proxyUrl) : undefined;
 
 const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const vendors = Object.keys(VENDOR_QUEUES) as SupportedVendor[];
@@ -76,7 +82,8 @@ await boss.work(PLAN_QUEUE, { pollingIntervalSeconds: 5 }, async () => {
 });
 
 for (const vendor of vendors) {
-	const { concurrency, gapMs, run } = VENDOR_QUEUES[vendor];
+	const { concurrency, gapMs, run, proxy } = VENDOR_QUEUES[vendor];
+	const fetch = proxy ? proxyFetch : undefined;
 	for (let slot = 0; slot < concurrency; slot++) {
 		await boss.work<ScrapeJobData>(
 			scrapeQueue(vendor),
@@ -84,7 +91,7 @@ for (const vendor of vendors) {
 			async ([job]) => {
 				if (!job) return;
 				try {
-					await handleAndLog(db, job.data, { ...run, browserService });
+					await handleAndLog(db, job.data, { ...run, browserService, fetch });
 				} finally {
 					await sleep(gapMs);
 				}
@@ -93,7 +100,11 @@ for (const vendor of vendors) {
 	}
 }
 
-log("info", "worker started", { vendors, browserService: Boolean(browserService) });
+const proxied = vendors.filter((v) => VENDOR_QUEUES[v].proxy);
+log("info", "worker started", { vendors, browserService: Boolean(browserService), proxied: proxyFetch ? proxied : [] });
+if (!proxyFetch && proxied.length > 0) {
+	log("warn", "proxy not configured", { vendors: proxied, note: "these vendors go direct and may be blocked" });
+}
 await plan(); // Don't wait up to a minute for the first cron tick.
 
 let stopping = false;

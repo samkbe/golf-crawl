@@ -5,6 +5,11 @@ type QueueSettings = {
 	concurrency: number;
 	/** Pause after each job, per slot. */
 	gapMs: number;
+	/**
+	 * Send this vendor's requests through the Decodo proxy. For vendors whose Cloudflare
+	 * blocks datacenter IPs (Railway's included); the others go direct.
+	 */
+	proxy?: boolean;
 	/** Passed to runScrape. */
 	run?: Pick<RunOptions, "timeoutMs" | "maxAttempts">;
 };
@@ -15,7 +20,7 @@ type QueueSettings = {
  */
 export const VENDOR_QUEUES: Record<SupportedVendor, QueueSettings> = {
 	foreup: { concurrency: 2, gapMs: 1_000 },
-	teeitup: { concurrency: 2, gapMs: 1_000 },
+	teeitup: { concurrency: 2, gapMs: 1_000, proxy: true }, // 403 from Railway's IPs.
 	golfback: { concurrency: 2, gapMs: 1_000 },
 	// The browser service runs one scrape at a time per vendor and already retries
 	// (fresh browser, new proxy IP) up to 4 times, so we make one long attempt.

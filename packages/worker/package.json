@@ -12,7 +12,8 @@
 		"@golf-crawl/core": "*",
 		"@golf-crawl/db": "*",
 		"drizzle-orm": "^0.45.4",
-		"pg-boss": "^10.4.2"
+		"pg-boss": "^10.4.2",
+		"undici": "^7.22.0"
 	},
 	"devDependencies": {
 		"tsx": "^4.23.15"
