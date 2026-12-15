@@ -107,3 +107,17 @@ The microservice (`services/ezlinks-scraper/`) is a separate package with its ow
 | Double J Ranch, Plum Creek | Club Prophet |
 | Star Ranch, Grey Rock, Lost Pines | EzLinks |
 | Forest Creek | ChronoGolf |
+
+## Map search and URL params
+
+The home page is a map: everything inside the circle gets searched. City buttons, the circle, and its size live in `app/data/locations.ts` (course coordinates + per-state city presets). The URL always mirrors the current search, so any search can be shared or redirected to:
+
+| Param | Example | Meaning |
+|---|---|---|
+| `near` | `near=austin` | Start on a preset city |
+| `lat`, `lng` | `lat=30.5&lng=-97.7` | Start on an exact point (wins over `near`) |
+| `radius` | `radius=25` | Miles (5 to 100) |
+| `date` | `date=2026-12-20`, `date=tomorrow` | Search date. If present, the search runs on page load |
+| `exclude` | `exclude=lions,riverside` | Course keys to leave out |
+
+Adding a course now takes two steps: its scraper entry in `app/courses.ts`, and a matching `key` with coordinates in `app/data/locations.ts`.
