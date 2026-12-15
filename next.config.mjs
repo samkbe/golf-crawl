@@ -1,6 +1,8 @@
 import { withSentryConfig } from "@sentry/nextjs";
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+	// Workspace packages ship TypeScript source.
+	transpilePackages: ["@golf-crawl/core", "@golf-crawl/db"],
 	serverExternalPackages: [
 		"puppeteer",
 		"puppeteer-extra",

@@ -2,6 +2,7 @@ import type { Platform, TeeTimeStreamEvent } from "@/app/types";
 import { courses } from "@/app/courses";
 import { captureError } from "@/app/lib/logger";
 import { launchBrowser } from "@/app/scrape/browser";
+import { getStoredTeeTimes } from "@/app/lib/stored-tee-times";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -25,9 +26,16 @@ export async function POST(req: Request) {
 
 	const selectedCourses = courses.filter((course) => courseKeys.includes(course.key));
 
+	// Courses the worker keeps fresh in Postgres are served from there; the rest are scraped live.
+	const stored = await getStoredTeeTimes(
+		dateString,
+		selectedCourses.map((course) => course.key)
+	);
+	const coursesToScrape = selectedCourses.filter((course) => !stored.has(course.key));
+
 	// Groups courses by platform to avoid rate limits on the same domain
-	const groups = new Map<Platform, typeof selectedCourses>();
-	for (const course of selectedCourses) {
+	const groups = new Map<Platform, typeof coursesToScrape>();
+	for (const course of coursesToScrape) {
 		const group = groups.get(course.platform) ?? [];
 		group.push(course);
 		groups.set(course.platform, group);
@@ -47,8 +55,16 @@ export async function POST(req: Request) {
 				}
 			};
 
+			for (const [key, teeTimes] of stored) {
+				send({ type: "course", key, status: "done", teeTimes });
+			}
+
 			let browser: Awaited<ReturnType<typeof launchBrowser>> | undefined;
 			try {
+				if (coursesToScrape.length === 0) {
+					send({ type: "complete" });
+					return;
+				}
 				browser = await launchBrowser();
 				const activeBrowser = browser;
 

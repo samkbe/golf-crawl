@@ -1,0 +1,823 @@
+[
+ {
+  "dayInfo": {
+   "dawn": "2026-12-13T12:53:00.000Z",
+   "sunrise": "2026-12-13T13:19:00.000Z",
+   "sunset": "2026-12-13T23:29:00.000Z",
+   "dusk": "2026-12-13T23:59:00.000Z"
+  },
+  "teetimes": [
+   {
+    "courseId": "54f14bac0c8ad60378b0141b",
+    "teetime": "2026-12-13T13:40:00.000Z",
+    "backNine": false,
+    "rates": [
+     {
+      "_id": 403591403,
+      "name": "Prepaid - Walking",
+      "externalId": "403591403",
+      "allowedPlayers": [
+       2,
+       3,
+       4
+      ],
+      "holes": 9,
+      "icons": [],
+      "tags": [
+       "WR",
+       "9"
+      ],
+      "golfnow": {
+       "TTTeeTimeId": 403591403,
+       "GolfCourseId": 152856,
+       "GolfFacilityId": 1020
+      },
+      "trade": false,
+      "acceptCreditCard": false,
+      "showAsHotDeal": false,
+      "isSimulator": false,
+      "dueOnlineWalking": 0,
+      "greenFeeWalking": 2000,
+      "transactionFees": 2.49,
+      "showTransactionFees": true
+     },
+     {
+      "_id": 403595735,
+      "name": "Prepaid - 9 Holes",
+      "externalId": "403595735",
+      "allowedPlayers": [
+       2,
+       3,
+       4
+      ],
+      "holes": 9,
+      "icons": [],
+      "tags": [
+       "CI",
+       "9"
+      ],
+      "golfnow": {
+       "TTTeeTimeId": 403595735,
+       "GolfCourseId": 152857,
+       "GolfFacilityId": 1020
+      },
+      "trade": false,
+      "acceptCreditCard": false,
+      "showAsHotDeal": false,
+      "isSimulator": false,
+      "dueOnlineRiding": 0,
+      "greenFeeCart": 4000,
+      "transactionFees": 2.49,
+      "showTransactionFees": true
+     }
+    ],
+    "bookedPlayers": 0,
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "players": [],
+    "source": "API-2.1",
+    "fromCache": false,
+    "rollTimeOffer": null
+   },
+   {
+    "courseId": "54f14bac0c8ad60378b0141b",
+    "teetime": "2026-12-13T13:50:00.000Z",
+    "backNine": false,
+    "rates": [
+     {
+      "_id": 403591402,
+      "name": "Prepaid - Walking",
+      "externalId": "403591402",
+      "allowedPlayers": [
+       2,
+       3,
+       4
+      ],
+      "holes": 9,
+      "icons": [],
+      "tags": [
+       "WR",
+       "9"
+      ],
+      "golfnow": {
+       "TTTeeTimeId": 403591402,
+       "GolfCourseId": 152856,
+       "GolfFacilityId": 1020
+      },
+      "trade": false,
+      "acceptCreditCard": false,
+      "showAsHotDeal": false,
+      "isSimulator": false,
+      "dueOnlineWalking": 0,
+      "greenFeeWalking": 2000,
+      "transactionFees": 2.49,
+      "showTransactionFees": true
+     },
+     {
+      "_id": 403595734,
+      "name": "Prepaid - 9 Holes",
+      "externalId": "403595734",
+      "allowedPlayers": [
+       2,
+       3,
+       4
+      ],
+      "holes": 9,
+      "icons": [],
+      "tags": [
+       "CI",
+       "9"
+      ],
+      "golfnow": {
+       "TTTeeTimeId": 403595734,
+       "GolfCourseId": 152857,
+       "GolfFacilityId": 1020
+      },
+      "trade": false,
+      "acceptCreditCard": false,
+      "showAsHotDeal": false,
+      "isSimulator": false,
+      "dueOnlineRiding": 0,
+      "greenFeeCart": 4000,
+      "transactionFees": 2.49,
+      "showTransactionFees": true
+     }
+    ],
+    "bookedPlayers": 0,
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "players": [],
+    "source": "API-2.1",
+    "fromCache": false,
+    "rollTimeOffer": null
+   },
+   {
+    "courseId": "54f14bac0c8ad60378b0141b",
+    "teetime": "2026-12-13T14:00:00.000Z",
+    "backNine": false,
+    "rates": [
+     {
+      "_id": 403589906,
+      "name": "Prepaid - 18 Holes",
+      "externalId": "403589906",
+      "allowedPlayers": [
+       2,
+       3,
+       4
+      ],
+      "holes": 18,
+      "icons": [],
+      "tags": [
+       "18",
+       "CI"
+      ],
+      "golfnow": {
+       "TTTeeTimeId": 403589906,
+       "GolfCourseId": 152859,
+       "GolfFacilityId": 1020
+      },
+      "trade": false,
+      "acceptCreditCard": false,
+      "showAsHotDeal": false,
+      "isSimulator": false,
+      "dueOnlineRiding": 0,
+      "greenFeeCart": 6000,
+      "transactionFees": 2.49,
+      "showTransactionFees": true
+     },
+     {
+      "_id": 403600370,
+      "name": "Prepaid - Walking",
+      "externalId": "403600370",
+      "allowedPlayers": [
+       2,
+       3,
+       4
+      ],
+      "holes": 18,
+      "icons": [],
+      "tags": [
+       "WR",
+       "18"
+      ],
+      "golfnow": {
+       "TTTeeTimeId": 403600370,
+       "GolfCourseId": 152858,
+       "GolfFacilityId": 1020
+      },
+      "trade": false,
+      "acceptCreditCard": false,
+      "showAsHotDeal": false,
+      "isSimulator": false,
+      "dueOnlineWalking": 0,
+      "greenFeeWalking": 3200,
+      "transactionFees": 2.49,
+      "showTransactionFees": true
+     },
+     {
+      "_id": 403591401,
+      "name": "Prepaid - Walking",
+      "externalId": "403591401",
+      "allowedPlayers": [
+       2,
+       3,
+       4
+      ],
+      "holes": 9,
+      "icons": [],
+      "tags": [
+       "WR",
+       "9"
+      ],
+      "golfnow": {
+       "TTTeeTimeId": 403591401,
+       "GolfCourseId": 152856,
+       "GolfFacilityId": 1020
+      },
+      "trade": false,
+      "acceptCreditCard": false,
+      "showAsHotDeal": false,
+      "isSimulator": false,
+      "dueOnlineWalking": 0,
+      "greenFeeWalking": 2000,
+      "transactionFees": 2.49,
+      "showTransactionFees": true
+     },
+     {
+      "_id": 403595733,
+      "name": "Prepaid - 9 Holes",
+      "externalId": "403595733",
+      "allowedPlayers": [
+       2,
+       3,
+       4
+      ],
+      "holes": 9,
+      "icons": [],
+      "tags": [
+       "CI",
+       "9"
+      ],
+      "golfnow": {
+       "TTTeeTimeId": 403595733,
+       "GolfCourseId": 152857,
+       "GolfFacilityId": 1020
+      },
+      "trade": false,
+      "acceptCreditCard": false,
+      "showAsHotDeal": false,
+      "isSimulator": false,
+      "dueOnlineRiding": 0,
+      "greenFeeCart": 4000,
+      "transactionFees": 2.49,
+      "showTransactionFees": true
+     }
+    ],
+    "bookedPlayers": 0,
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "players": [],
+    "source": "API-2.1",
+    "fromCache": false,
+    "rollTimeOffer": null
+   },
+   {
+    "courseId": "54f14bac0c8ad60378b0141b",
+    "teetime": "2026-12-13T14:10:00.000Z",
+    "backNine": false,
+    "rates": [
+     {
+      "_id": 403591400,
+      "name": "Prepaid - Walking",
+      "externalId": "403591400",
+      "allowedPlayers": [
+       2,
+       3,
+       4
+      ],
+      "holes": 9,
+      "icons": [],
+      "tags": [
+       "WR",
+       "9"
+      ],
+      "golfnow": {
+       "TTTeeTimeId": 403591400,
+       "GolfCourseId": 152856,
+       "GolfFacilityId": 1020
+      },
+      "trade": false,
+      "acceptCreditCard": false,
+      "showAsHotDeal": false,
+      "isSimulator": false,
+      "dueOnlineWalking": 0,
+      "greenFeeWalking": 2000,
+      "transactionFees": 2.49,
+      "showTransactionFees": true
+     },
+     {
+      "_id": 403595732,
+      "name": "Prepaid - 9 Holes",
+      "externalId": "403595732",
+      "allowedPlayers": [
+       2,
+       3,
+       4
+      ],
+      "holes": 9,
+      "icons": [],
+      "tags": [
+       "CI",
+       "9"
+      ],
+      "golfnow": {
+       "TTTeeTimeId": 403595732,
+       "GolfCourseId": 152857,
+       "GolfFacilityId": 1020
+      },
+      "trade": false,
+      "acceptCreditCard": false,
+      "showAsHotDeal": false,
+      "isSimulator": false,
+      "dueOnlineRiding": 0,
+      "greenFeeCart": 4000,
+      "transactionFees": 2.49,
+      "showTransactionFees": true
+     }
+    ],
+    "bookedPlayers": 0,
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "players": [],
+    "source": "API-2.1",
+    "fromCache": false,
+    "rollTimeOffer": null
+   },
+   {
+    "courseId": "54f14bac0c8ad60378b0141b",
+    "teetime": "2026-12-13T14:20:00.000Z",
+    "backNine": false,
+    "rates": [
+     {
+      "_id": 403591399,
+      "name": "Prepaid - Walking",
+      "externalId": "403591399",
+      "allowedPlayers": [
+       2,
+       3,
+       4
+      ],
+      "holes": 9,
+      "icons": [],
+      "tags": [
+       "WR",
+       "9"
+      ],
+      "golfnow": {
+       "TTTeeTimeId": 403591399,
+       "GolfCourseId": 152856,
+       "GolfFacilityId": 1020
+      },
+      "trade": false,
+      "acceptCreditCard": false,
+      "showAsHotDeal": false,
+      "isSimulator": false,
+      "dueOnlineWalking": 0,
+      "greenFeeWalking": 2000,
+      "transactionFees": 2.49,
+      "showTransactionFees": true
+     },
+     {
+      "_id": 403595731,
+      "name": "Prepaid - 9 Holes",
+      "externalId": "403595731",
+      "allowedPlayers": [
+       2,
+       3,
+       4
+      ],
+      "holes": 9,
+      "icons": [],
+      "tags": [
+       "CI",
+       "9"
+      ],
+      "golfnow": {
+       "TTTeeTimeId": 403595731,
+       "GolfCourseId": 152857,
+       "GolfFacilityId": 1020
+      },
+      "trade": false,
+      "acceptCreditCard": false,
+      "showAsHotDeal": false,
+      "isSimulator": false,
+      "dueOnlineRiding": 0,
+      "greenFeeCart": 4000,
+      "transactionFees": 2.49,
+      "showTransactionFees": true
+     }
+    ],
+    "bookedPlayers": 0,
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "players": [],
+    "source": "API-2.1",
+    "fromCache": false,
+    "rollTimeOffer": null
+   },
+   {
+    "courseId": "54f14bac0c8ad60378b0141b",
+    "teetime": "2026-12-13T14:40:00.000Z",
+    "backNine": false,
+    "rates": [
+     {
+      "_id": 403589902,
+      "name": "Prepaid - 18 Holes",
+      "externalId": "403589902",
+      "allowedPlayers": [
+       2,
+       3,
+       4
+      ],
+      "holes": 18,
+      "icons": [],
+      "tags": [
+       "18",
+       "CI"
+      ],
+      "golfnow": {
+       "TTTeeTimeId": 403589902,
+       "GolfCourseId": 152859,
+       "GolfFacilityId": 1020
+      },
+      "trade": false,
+      "acceptCreditCard": false,
+      "showAsHotDeal": false,
+      "isSimulator": false,
+      "dueOnlineRiding": 0,
+      "greenFeeCart": 6000,
+      "transactionFees": 2.49,
+      "showTransactionFees": true
+     },
+     {
+      "_id": 403600365,
+      "name": "Prepaid - Walking",
+      "externalId": "403600365",
+      "allowedPlayers": [
+       2,
+       3,
+       4
+      ],
+      "holes": 18,
+      "icons": [],
+      "tags": [
+       "WR",
+       "18"
+      ],
+      "golfnow": {
+       "TTTeeTimeId": 403600365,
+       "GolfCourseId": 152858,
+       "GolfFacilityId": 1020
+      },
+      "trade": false,
+      "acceptCreditCard": false,
+      "showAsHotDeal": false,
+      "isSimulator": false,
+      "dueOnlineWalking": 0,
+      "greenFeeWalking": 3200,
+      "transactionFees": 2.49,
+      "showTransactionFees": true
+     },
+     {
+      "_id": 403591397,
+      "name": "Prepaid - Walking",
+      "externalId": "403591397",
+      "allowedPlayers": [
+       2,
+       3,
+       4
+      ],
+      "holes": 9,
+      "icons": [],
+      "tags": [
+       "WR",
+       "9"
+      ],
+      "golfnow": {
+       "TTTeeTimeId": 403591397,
+       "GolfCourseId": 152856,
+       "GolfFacilityId": 1020
+      },
+      "trade": false,
+      "acceptCreditCard": false,
+      "showAsHotDeal": false,
+      "isSimulator": false,
+      "dueOnlineWalking": 0,
+      "greenFeeWalking": 2000,
+      "transactionFees": 2.49,
+      "showTransactionFees": true
+     },
+     {
+      "_id": 403595729,
+      "name": "Prepaid - 9 Holes",
+      "externalId": "403595729",
+      "allowedPlayers": [
+       2,
+       3,
+       4
+      ],
+      "holes": 9,
+      "icons": [],
+      "tags": [
+       "CI",
+       "9"
+      ],
+      "golfnow": {
+       "TTTeeTimeId": 403595729,
+       "GolfCourseId": 152857,
+       "GolfFacilityId": 1020
+      },
+      "trade": false,
+      "acceptCreditCard": false,
+      "showAsHotDeal": false,
+      "isSimulator": false,
+      "dueOnlineRiding": 0,
+      "greenFeeCart": 4000,
+      "transactionFees": 2.49,
+      "showTransactionFees": true
+     }
+    ],
+    "bookedPlayers": 0,
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "players": [],
+    "source": "API-2.1",
+    "fromCache": false,
+    "rollTimeOffer": null
+   },
+   {
+    "courseId": "54f14bac0c8ad60378b0141b",
+    "teetime": "2026-12-13T15:00:00.000Z",
+    "backNine": false,
+    "rates": [
+     {
+      "_id": 403589901,
+      "name": "Prepaid - 18 Holes",
+      "externalId": "403589901",
+      "allowedPlayers": [
+       2,
+       3,
+       4
+      ],
+      "holes": 18,
+      "icons": [],
+      "tags": [
+       "18",
+       "CI"
+      ],
+      "golfnow": {
+       "TTTeeTimeId": 403589901,
+       "GolfCourseId": 152859,
+       "GolfFacilityId": 1020
+      },
+      "trade": false,
+      "acceptCreditCard": false,
+      "showAsHotDeal": false,
+      "isSimulator": false,
+      "dueOnlineRiding": 0,
+      "greenFeeCart": 6000,
+      "transactionFees": 2.49,
+      "showTransactionFees": true
+     },
+     {
+      "_id": 403600362,
+      "name": "Prepaid - Walking",
+      "externalId": "403600362",
+      "allowedPlayers": [
+       2,
+       3,
+       4
+      ],
+      "holes": 18,
+      "icons": [],
+      "tags": [
+       "WR",
+       "18"
+      ],
+      "golfnow": {
+       "TTTeeTimeId": 403600362,
+       "GolfCourseId": 152858,
+       "GolfFacilityId": 1020
+      },
+      "trade": false,
+      "acceptCreditCard": false,
+      "showAsHotDeal": false,
+      "isSimulator": false,
+      "dueOnlineWalking": 0,
+      "greenFeeWalking": 3200,
+      "transactionFees": 2.49,
+      "showTransactionFees": true
+     },
+     {
+      "_id": 403591396,
+      "name": "Prepaid - Walking",
+      "externalId": "403591396",
+      "allowedPlayers": [
+       2,
+       3,
+       4
+      ],
+      "holes": 9,
+      "icons": [],
+      "tags": [
+       "WR",
+       "9"
+      ],
+      "golfnow": {
+       "TTTeeTimeId": 403591396,
+       "GolfCourseId": 152856,
+       "GolfFacilityId": 1020
+      },
+      "trade": false,
+      "acceptCreditCard": false,
+      "showAsHotDeal": false,
+      "isSimulator": false,
+      "dueOnlineWalking": 0,
+      "greenFeeWalking": 2000,
+      "transactionFees": 2.49,
+      "showTransactionFees": true
+     },
+     {
+      "_id": 403595728,
+      "name": "Prepaid - 9 Holes",
+      "externalId": "403595728",
+      "allowedPlayers": [
+       2,
+       3,
+       4
+      ],
+      "holes": 9,
+      "icons": [],
+      "tags": [
+       "CI",
+       "9"
+      ],
+      "golfnow": {
+       "TTTeeTimeId": 403595728,
+       "GolfCourseId": 152857,
+       "GolfFacilityId": 1020
+      },
+      "trade": false,
+      "acceptCreditCard": false,
+      "showAsHotDeal": false,
+      "isSimulator": false,
+      "dueOnlineRiding": 0,
+      "greenFeeCart": 4000,
+      "transactionFees": 2.49,
+      "showTransactionFees": true
+     }
+    ],
+    "bookedPlayers": 0,
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "players": [],
+    "source": "API-2.1",
+    "fromCache": false,
+    "rollTimeOffer": null
+   },
+   {
+    "courseId": "54f14bac0c8ad60378b0141b",
+    "teetime": "2026-12-13T15:10:00.000Z",
+    "backNine": false,
+    "rates": [
+     {
+      "_id": 403589900,
+      "name": "Prepaid - 18 Holes",
+      "externalId": "403589900",
+      "allowedPlayers": [
+       2,
+       3,
+       4
+      ],
+      "holes": 18,
+      "icons": [],
+      "tags": [
+       "18",
+       "CI"
+      ],
+      "golfnow": {
+       "TTTeeTimeId": 403589900,
+       "GolfCourseId": 152859,
+       "GolfFacilityId": 1020
+      },
+      "trade": false,
+      "acceptCreditCard": false,
+      "showAsHotDeal": false,
+      "isSimulator": false,
+      "dueOnlineRiding": 0,
+      "greenFeeCart": 6000,
+      "transactionFees": 2.49,
+      "showTransactionFees": true
+     },
+     {
+      "_id": 403600361,
+      "name": "Prepaid - Walking",
+      "externalId": "403600361",
+      "allowedPlayers": [
+       2,
+       3,
+       4
+      ],
+      "holes": 18,
+      "icons": [],
+      "tags": [
+       "WR",
+       "18"
+      ],
+      "golfnow": {
+       "TTTeeTimeId": 403600361,
+       "GolfCourseId": 152858,
+       "GolfFacilityId": 1020
+      },
+      "trade": false,
+      "acceptCreditCard": false,
+      "showAsHotDeal": false,
+      "isSimulator": false,
+      "dueOnlineWalking": 0,
+      "greenFeeWalking": 3200,
+      "transactionFees": 2.49,
+      "showTransactionFees": true
+     },
+     {
+      "_id": 403591395,
+      "name": "Prepaid - Walking",
+      "externalId": "403591395",
+      "allowedPlayers": [
+       2,
+       3,
+       4
+      ],
+      "holes": 9,
+      "icons": [],
+      "tags": [
+       "WR",
+       "9"
+      ],
+      "golfnow": {
+       "TTTeeTimeId": 403591395,
+       "GolfCourseId": 152856,
+       "GolfFacilityId": 1020
+      },
+      "trade": false,
+      "acceptCreditCard": false,
+      "showAsHotDeal": false,
+      "isSimulator": false,
+      "dueOnlineWalking": 0,
+      "greenFeeWalking": 2000,
+      "transactionFees": 2.49,
+      "showTransactionFees": true
+     },
+     {
+      "_id": 403595727,
+      "name": "Prepaid - 9 Holes",
+      "externalId": "403595727",
+      "allowedPlayers": [
+       2,
+       3,
+       4
+      ],
+      "holes": 9,
+      "icons": [],
+      "tags": [
+       "CI",
+       "9"
+      ],
+      "golfnow": {
+       "TTTeeTimeId": 403595727,
+       "GolfCourseId": 152857,
+       "GolfFacilityId": 1020
+      },
+      "trade": false,
+      "acceptCreditCard": false,
+      "showAsHotDeal": false,
+      "isSimulator": false,
+      "dueOnlineRiding": 0,
+      "greenFeeCart": 4000,
+      "transactionFees": 2.49,
+      "showTransactionFees": true
+     }
+    ],
+    "bookedPlayers": 0,
+    "minPlayers": 2,
+    "maxPlayers": 4,
+    "players": [],
+    "source": "API-2.1",
+    "fromCache": false,
+    "rollTimeOffer": null
+   }
+  ],
+  "courseId": "54f14bac0c8ad60378b0141b",
+  "totalAvailableTeetimes": 51,
+  "fromCache": false
+ }
+]
