@@ -1,15 +1,34 @@
 # ATX Tee Times
 
-A [Next.js](https://nextjs.org) app that aggregates golf tee times from ~19 Austin-area courses. Because every course books through a different platform, the app has one scraper per platform, runs them in parallel behind a Server Action, and caches results in Redis to keep things fast and avoid hammering the booking sites.
+A [Next.js](https://nextjs.org) app that aggregates golf tee times from ~19 Austin-area courses. Because every course books through a different platform, the app has one scraper per platform, runs them in parallel behind an API route, and caches results in Redis to keep things fast and avoid hammering the booking sites.
 
 ## How it works
 
-1. The user picks a date and selects courses on `app/page.tsx`.
+1. The user picks an area on a map (a city button, or by dragging/resizing a search circle) and a date. Every course inside the circle gets searched. This lives in `app/components/searchApp.tsx` and `app/components/courseMap.tsx`; course coordinates are in `app/data/courseLocations.ts` and city presets in `app/data/regions.ts`.
 2. The `POST /api/tee-times` route (`app/api/tee-times/route.ts`) launches a single Puppeteer browser, groups the selected courses by platform, and runs each platform group **in parallel** while **serializing courses within a group** (1.5s delay) to avoid rate limits. It streams newline-delimited JSON, emitting one event per course as it finishes, then a final `complete` event.
 3. Each course calls its per-course module in `app/scrape/courses/`, which first checks the Redis cache and only scrapes on a miss.
 4. `useTeeTimeStream` (`app/hooks/useTeeTimeStream.ts`) reads the stream, and results render as they arrive in a per-course progress strip (`app/components/courseProgress.tsx`) and a sortable/filterable table (`app/components/teeTimeTable.tsx`).
 
-There is no database and no REST API in the Next.js app — data flows entirely through the Server Action and the cache.
+There is no database and no REST API in the Next.js app — data flows entirely through the `/api/tee-times` route and the cache.
+
+## Search links (URL params)
+
+The whole search is stored in the URL, so any search can be shared or used as a redirect target. See `app/lib/searchUrl.ts` for details.
+
+| Param | Example | Meaning |
+|---|---|---|
+| `city` | `austin`, `san-antonio` | Center on a preset city and use its default radius |
+| `lat`, `lng` | `30.5`, `-97.7` | Custom center (wins over `city`) |
+| `radius` | `20` | Radius in miles (5 to 100) |
+| `date` | `2026-12-20`, `today`, `tomorrow` | If present, the search runs as soon as the page opens |
+| `skip` | `lions,riverside` | Courses inside the circle to leave out |
+
+Examples: `/?city=austin`, `/?city=austin&date=today`, `/?lat=30.5&lng=-97.7&radius=15`.
+
+## Adding a new state or city
+
+1. Add the state and its cities to `app/data/regions.ts`.
+2. Add each new course (with coordinates) to `app/data/courseLocations.ts`, and its scraper to `app/courses.ts` using the same `key`.
 
 ## Scraping strategies
 
