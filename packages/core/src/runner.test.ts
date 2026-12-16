@@ -21,6 +21,27 @@ describe("runScrape", () => {
 		expect(result.teeTimes.length).toBe(foreupRiverside.length);
 	});
 
+	it("drops tee times the vendor returned for another local date", async () => {
+		// GolfBack's response for Dec 16 included the evening of Dec 15 (local wall time, no zone).
+		const slot = (localDateTime: string) => ({
+			localDateTime,
+			isAvailable: true,
+			playersMin: 1,
+			playersMax: 4,
+			holes: 18,
+			rates: [{ price: 60, holes: 18, isPrimary: true }],
+		});
+		const body = { data: [slot("2026-12-15T18:21:00"), slot("2026-12-16T07:00:00"), slot("2026-12-16T18:21:00")] };
+		const fetch = vi.fn(async () => json(body));
+		const config = { courseId: "7a0c7c4d-0282-4524-b863-feab909fec10" };
+		const result = await runScrape(golfback, { config, date: "2026-12-16", timezone: "America/Chicago" }, { fetch, sleep: noSleep });
+		expect(result.offDate).toBe(1);
+		expect(result.teeTimes.map((t) => t.startsAt.toISOString())).toEqual([
+			"2026-12-16T13:00:00.000Z",
+			"2026-12-17T00:21:00.000Z", // 6:21pm Dec 16 in Austin: still Dec 16 locally.
+		]);
+	});
+
 	it("retries a blocked response, then succeeds", async () => {
 		const fetch = vi
 			.fn<typeof globalThis.fetch>()

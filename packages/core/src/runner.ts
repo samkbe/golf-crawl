@@ -1,5 +1,6 @@
 import { ScrapeError } from "./errors";
 import type { BrowserServiceConfig, ScrapeContext } from "./http";
+import { localToday } from "./schedule";
 import type { ParsedTeeTime } from "./types";
 import type { VendorAdapter } from "./vendors/adapter";
 
@@ -22,7 +23,10 @@ export interface RunInput {
 }
 
 export interface RunResult {
+	/** Only tee times on the requested local date. */
 	teeTimes: ParsedTeeTime[];
+	/** Tee times the vendor returned for another local date, dropped. */
+	offDate: number;
 	attempts: number;
 	durationMs: number;
 }
@@ -61,8 +65,16 @@ export async function runScrape<C>(
 		};
 		try {
 			const raw = await adapter.fetch(ctx, request);
-			const teeTimes = adapter.parse(raw, request);
-			return { teeTimes, attempts: attempt, durationMs: Date.now() - started };
+			const parsed = adapter.parse(raw, request);
+			// Vendors sometimes include other days: GolfBack's response for tomorrow carries
+			// tonight's last open slots. Those belong to the other date's snapshot.
+			const teeTimes = parsed.filter((t) => localToday(input.timezone, t.startsAt) === input.date);
+			return {
+				teeTimes,
+				offDate: parsed.length - teeTimes.length,
+				attempts: attempt,
+				durationMs: Date.now() - started,
+			};
 		} catch (error) {
 			const scrapeError =
 				error instanceof ScrapeError
