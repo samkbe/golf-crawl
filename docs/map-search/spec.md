@@ -1,6 +1,6 @@
 # Map search for Texas tee times: handoff spec
 
-Screens: see the `screens/` folder next to this file (01–06 are the mockups, 07 is this spec as an image).
+Screens: see the `screens/` folder next to this file.
 
 Mobile-first redesign of the ATX Tee Times search. Match the current look: shadcn components, Geist, the forest-green primary and the warm off-white background. Design canvas (screens): https://claude.ai/artifact/XtLgysDf8AnVCU3USrjuhe
 
