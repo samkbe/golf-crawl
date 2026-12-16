@@ -192,6 +192,13 @@ export function SearchMap({ center, radiusMiles, courses, fitKey, onCenterChange
 
 				loadedRef.current = true;
 			});
+			// Compact attribution opens itself once the tiles' credits arrive; fold it
+			// back to the "i" button (MapLibre does the same on the first drag).
+			map.once("idle", () => {
+				const attrib = map?.getContainer().querySelector(".maplibregl-ctrl-attrib");
+				attrib?.classList.remove("maplibregl-compact-show");
+				attrib?.removeAttribute("open");
+			});
 
 			// Tap a course dot = show its name. Tap anywhere else = move the circle there.
 			map.on("click", (e) => {

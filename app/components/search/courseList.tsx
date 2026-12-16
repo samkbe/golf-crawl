@@ -44,7 +44,7 @@ export function CourseList({
 					<h2 className="text-lg font-bold leading-tight">
 						{selected} of {courses.length} courses
 					</h2>
-					<p className="truncate text-[13px] text-muted-foreground">
+					<p className="text-[13px] leading-snug text-muted-foreground">
 						Within {radiusMiles} mi of {placeLabel} · closest first
 					</p>
 				</div>

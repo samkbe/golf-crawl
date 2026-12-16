@@ -28,6 +28,7 @@ export function DatePicker({
 				selected={draft}
 				onSelect={setDraft}
 				defaultMonth={value ?? today}
+				startMonth={today}
 				disabled={{ before: today }}
 				showOutsideDays={false}
 				className="w-full bg-transparent p-0 [--cell-size:2.75rem]"

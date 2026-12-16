@@ -14,12 +14,12 @@ export function TeeTimeCards({ teeTimes, courseMeta }: { teeTimes: TeeTime[]; co
 				return (
 					<li
 						key={`${t.courseKey}-${new Date(t.date).getTime()}-${i}`}
-						className="flex items-center gap-4 rounded-2xl border bg-white px-4 py-4"
+						className="flex items-center gap-3 rounded-2xl border bg-white px-4 py-4"
 					>
-						<p className="w-[5.5rem] shrink-0 text-[17px] font-bold tabular-nums">{austinTime(new Date(t.date))}</p>
+						<p className="w-[4.75rem] shrink-0 text-[17px] font-bold tabular-nums">{austinTime(new Date(t.date))}</p>
 						<div className="min-w-0 flex-1">
 							<p className="truncate text-[17px] font-medium">{t.courseName}</p>
-							<p className="truncate text-[13px] text-muted-foreground">
+							<p className="text-[13px] leading-snug text-muted-foreground">
 								{[meta?.city, meta && `${Math.round(meta.miles)} mi`, spots > 0 && `${spots} ${spots === 1 ? "spot" : "spots"}`]
 									.filter(Boolean)
 									.join(" · ")}

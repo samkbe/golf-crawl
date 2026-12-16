@@ -13,7 +13,7 @@ import { chipDate, matchingQuickDate, quickDates } from "@/app/lib/dates";
 import { cn } from "@/lib/utils";
 
 const chip =
-	"flex h-11 items-center justify-center gap-2 rounded-xl border bg-white px-3.5 text-[15px] transition-colors hover:bg-neutral-50 aria-pressed:border-primary aria-pressed:bg-primary-tint aria-pressed:font-medium aria-pressed:text-primary";
+	"flex h-11 items-center justify-center gap-2 whitespace-nowrap rounded-xl border bg-white px-3 text-[15px] transition-colors hover:bg-neutral-50 aria-pressed:border-primary aria-pressed:bg-primary-tint aria-pressed:font-medium aria-pressed:text-primary";
 
 export type DatePickerSlot = {
 	open: boolean;

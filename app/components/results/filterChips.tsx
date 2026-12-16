@@ -94,7 +94,7 @@ function FilterChip({ label, active, children }: { label: string; active: boolea
 		<Popover>
 			<PopoverTrigger
 				className={cn(
-					"flex h-11 shrink-0 items-center gap-1.5 rounded-full border bg-white px-4 text-[15px] font-medium transition-colors hover:bg-neutral-50",
+					"flex h-11 shrink-0 items-center gap-1.5 rounded-full border bg-white px-4 text-[15px] font-medium transition-colors hover:bg-neutral-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
 					active && "border-primary bg-primary-tint text-primary hover:bg-primary-tint"
 				)}
 			>
