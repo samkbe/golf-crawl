@@ -5,7 +5,7 @@ import { log } from "./log";
 export type ScrapeJobData = { targetId: string; localDate: string };
 
 export type JobOutcome =
-	| { status: "ok"; count: number; unmatched: number; attempts: number; durationMs: number }
+	| { status: "ok"; count: number; unmatched: number; offDate: number; attempts: number; durationMs: number }
 	| { status: FailureStatus; attempts: number; durationMs: number; error: string }
 	| { status: "skipped"; reason: string };
 
@@ -40,6 +40,7 @@ export async function handleScrapeJob(db: AnyDb, job: ScrapeJobData, options: Ru
 			status: "ok",
 			count: result.teeTimes.length - unmatched,
 			unmatched,
+			offDate: result.offDate,
 			attempts: result.attempts,
 			durationMs: result.durationMs,
 		};
