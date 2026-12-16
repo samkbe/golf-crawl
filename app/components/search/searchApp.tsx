@@ -4,15 +4,18 @@
 // How a search works, start to finish:
 //   1. The URL sets the starting point (see app/lib/searchParams.ts).
 //   2. The user moves the circle, picks a city, changes the radius or picks a date.
-//      Every change is written back into the URL so the page can be shared or bookmarked.
+//      Changes are written back into the URL (once a drag settles) so the page can be
+//      shared or bookmarked.
 //   3. Every course inside the circle is included unless the user unticks it.
 //   4. "Find tee times" sends those course keys and the date to /api/tee-times,
-//      and results stream in course by course.
+//      and results stream in course by course. The place, radius, date and course
+//      distances are saved at that moment, so moving the pin afterwards doesn't
+//      change (or re-render) the results already on screen.
 //
 // Phones show one screen at a time: search (map + bottom sheet), then results with
 // an "Edit" link back. From md up, search sits in a 400px left column beside results.
 
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 
 import { SearchHeader } from "@/app/components/search/searchHeader";
@@ -34,6 +37,20 @@ import { resolveDateParam, toIsoDate } from "@/app/lib/dates";
 import { DEFAULT_FILTERS, applyFilters, type Filters } from "@/app/lib/teeTimeFilters";
 import { cn } from "@/lib/utils";
 
+// Results only re-render when their own props change, not on every drag of the map.
+const MemoResultsPanel = memo(ResultsPanel);
+
+/** What the results describe: fixed when "Find tee times" is pressed. */
+type SearchedFor = {
+	courseMeta: Record<string, CourseMeta>;
+	placeLabel: string;
+	radiusMiles: number;
+	date: Date;
+};
+
+/** How long the URL waits for the circle to stop moving before it updates. */
+const URL_SYNC_DELAY_MS = 300;
+
 export function SearchApp({ initial }: { initial: SearchState }) {
 	const { teeTimes, statuses, counts, pending, error, start } = useTeeTimeStream();
 	const isDesktop = useIsDesktop();
@@ -49,7 +66,7 @@ export function SearchApp({ initial }: { initial: SearchState }) {
 	const [today, setToday] = useState<Date>(); // the user's clock; unknown until mounted
 	const [fitKey, setFitKey] = useState(0);
 	const [view, setView] = useState<"search" | "results">("search"); // phones only
-	const [hasSubmitted, setHasSubmitted] = useState(false);
+	const [searchedFor, setSearchedFor] = useState<SearchedFor | null>(null);
 	const [coursesOpen, setCoursesOpen] = useState(false);
 	const [dateOpen, setDateOpen] = useState(false);
 	const [searchAfterDate, setSearchAfterDate] = useState(false);
@@ -93,11 +110,21 @@ export function SearchApp({ initial }: { initial: SearchState }) {
 	const placeLabel = activeRegion?.label ?? "the pin";
 
 	// ---- Keep the URL in sync so any search can be shared or bookmarked ----
+	// Waits until a drag settles: writing the URL on every frame is slow, and Safari
+	// throws after about 100 writes in 10 seconds.
 	useEffect(() => {
 		if (!mounted) return;
-		const query = buildSearchQuery({ regionSlug, center, radiusMiles, date: dateParam, excludedKeys: [...excludedKeys] });
-		window.history.replaceState(null, "", `?${query}`);
+		const timer = setTimeout(() => {
+			const query = buildSearchQuery({ regionSlug, center, radiusMiles, date: dateParam, excludedKeys: [...excludedKeys] });
+			window.history.replaceState(null, "", `?${query}`);
+		}, URL_SYNC_DELAY_MS);
+		return () => clearTimeout(timer);
 	}, [mounted, regionSlug, center, radiusMiles, dateParam, excludedKeys]);
+
+	// The latest inputs, saved with each search without re-creating runSearch.
+	const resultsPlaceLabel = activeRegion?.label ?? "Map pin";
+	const latest = useRef({ courseMeta, resultsPlaceLabel, radiusMiles });
+	latest.current = { courseMeta, resultsPlaceLabel, radiusMiles };
 
 	// ---- Searching ----
 	const runSearch = useCallback(
@@ -111,7 +138,8 @@ export function SearchApp({ initial }: { initial: SearchState }) {
 			}
 			if (keys.length === 0) return;
 			setCoursesOpen(false);
-			setHasSubmitted(true);
+			const { courseMeta, resultsPlaceLabel, radiusMiles } = latest.current;
+			setSearchedFor({ courseMeta, placeLabel: resultsPlaceLabel, radiusMiles, date: when });
 			setHiddenCourseKeys(new Set());
 			setView("results");
 			window.scrollTo({ top: 0 });
@@ -177,23 +205,25 @@ export function SearchApp({ initial }: { initial: SearchState }) {
 		});
 	}
 
-	function toggleHiddenCourse(key: string) {
+	const toggleHiddenCourse = useCallback((key: string) => {
 		setHiddenCourseKeys((prev) => {
 			const next = new Set(prev);
 			if (next.has(key)) next.delete(key);
 			else next.add(key);
 			return next;
 		});
-	}
+	}, []);
+	const showSearch = useCallback(() => setView("search"), []);
 
 	// ---- Results ----
 	const unhidden = useMemo(
 		() => teeTimes.filter((t) => !t.courseKey || !hiddenCourseKeys.has(t.courseKey)),
 		[teeTimes, hiddenCourseKeys]
 	);
+	const searchedMeta = searchedFor?.courseMeta;
 	const milesByCourse = useMemo(
-		() => Object.fromEntries(Object.entries(courseMeta).map(([k, m]) => [k, m.miles])),
-		[courseMeta]
+		() => Object.fromEntries(Object.entries(searchedMeta ?? {}).map(([k, m]) => [k, m.miles])),
+		[searchedMeta]
 	);
 	const visibleTeeTimes = useMemo(() => applyFilters(unhidden, filters, milesByCourse), [unhidden, filters, milesByCourse]);
 
@@ -288,9 +318,9 @@ export function SearchApp({ initial }: { initial: SearchState }) {
 					aria-label="Results"
 					className={cn("min-w-0 flex-1 px-4 pb-8 pt-1 md:px-0 md:pt-0", view === "search" && "hidden md:block")}
 				>
-					{hasSubmitted ? (
+					{searchedFor ? (
 						<ErrorBoundary>
-							<ResultsPanel
+							<MemoResultsPanel
 								teeTimes={visibleTeeTimes}
 								totalFound={teeTimes.length}
 								courses={COURSE_LOCATIONS}
@@ -301,11 +331,12 @@ export function SearchApp({ initial }: { initial: SearchState }) {
 								onToggleCourse={toggleHiddenCourse}
 								filters={filters}
 								onFiltersChange={setFilters}
-								courseMeta={courseMeta}
-								date={date}
-								placeLabel={activeRegion?.label ?? "Map pin"}
-								radiusMiles={radiusMiles}
-								onEdit={() => setView("search")}
+								courseMeta={searchedFor.courseMeta}
+								date={searchedFor.date}
+								placeLabel={searchedFor.placeLabel}
+								radiusMiles={searchedFor.radiusMiles}
+								isDesktop={isDesktop}
+								onEdit={showSearch}
 							/>
 						</ErrorBoundary>
 					) : (

@@ -1,8 +1,10 @@
 "use client";
 // The results side: summary bar (phones), progress, filter chips, then cards
 // (phones) or the table (md and up). Tee times stream in course by course.
+// The list scrolls inside a box sized to the screen, so the summary, progress and
+// filters stay in view. Only one of cards or table is rendered at a time.
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ChevronDownIcon, MapPinIcon } from "lucide-react";
 import type { CourseStatus, TeeTime } from "@/app/types";
 import { CourseProgress } from "@/app/components/results/courseProgress";
@@ -28,6 +30,7 @@ export function ResultsPanel({
 	date,
 	placeLabel,
 	radiusMiles,
+	isDesktop,
 	onEdit,
 }: {
 	/** Already filtered and sorted. */
@@ -46,9 +49,13 @@ export function ResultsPanel({
 	date: Date | undefined;
 	placeLabel: string;
 	radiusMiles: number;
+	isDesktop: boolean;
 	onEdit: () => void;
 }) {
 	const [showDetails, setShowDetails] = useState(false);
+	const listRef = useRef<HTMLDivElement>(null);
+	// New filters or sort order: start the list from the top again.
+	useEffect(() => listRef.current?.scrollTo({ top: 0 }), [filters]);
 	const tracked = courses.filter((c) => statuses[c.key]);
 	const checked = tracked.filter((c) => statuses[c.key] !== "loading").length;
 	const progress = tracked.length ? checked / tracked.length : 0;
@@ -125,29 +132,19 @@ export function ResultsPanel({
 			<FilterChips filters={filters} onChange={onFiltersChange} />
 
 			{waitingForFirst ? (
-				<>
-					<div className="md:hidden">
-						<TeeTimeCardsSkeleton />
-					</div>
-					<div className="hidden md:block">
-						<TeeTimeTableSkeleton />
-					</div>
-				</>
+				isDesktop ? <TeeTimeTableSkeleton /> : <TeeTimeCardsSkeleton />
 			) : shown === 0 && !pending ? (
 				<EmptyResults
 					filtered={totalFound > 0}
 					onClearFilters={() => onFiltersChange({ ...DEFAULT_FILTERS, sort: filters.sort })}
 					onEdit={onEdit}
 				/>
+			) : isDesktop ? (
+				<TeeTimeTable ref={listRef} teeTimes={teeTimes} courseMeta={courseMeta} />
 			) : (
-				<>
-					<div className="md:hidden">
-						<TeeTimeCards teeTimes={teeTimes} courseMeta={courseMeta} />
-					</div>
-					<div className="hidden md:block">
-						<TeeTimeTable teeTimes={teeTimes} courseMeta={courseMeta} />
-					</div>
-				</>
+				<div ref={listRef} className="max-h-[max(320px,calc(100dvh-20rem))] overflow-y-auto overscroll-contain rounded-2xl">
+					<TeeTimeCards teeTimes={teeTimes} courseMeta={courseMeta} />
+				</div>
 			)}
 		</div>
 	);
