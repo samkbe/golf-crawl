@@ -1,0 +1,365 @@
+"use client";
+// The whole page: map search on the left (or top), results on the right (or instead).
+//
+// How a search works, start to finish:
+//   1. The URL sets the starting point (see app/lib/searchParams.ts).
+//   2. The user moves the circle, picks a city, changes the radius or picks a date.
+//      Every change is written back into the URL so the page can be shared or bookmarked.
+//   3. Every course inside the circle is included unless the user unticks it.
+//   4. "Find tee times" sends those course keys and the date to /api/tee-times,
+//      and results stream in course by course.
+//
+// Phones show one screen at a time: search (map + bottom sheet), then results with
+// an "Edit" link back. From md up, search sits in a 400px left column beside results.
+
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { toast } from "sonner";
+
+import { SearchHeader } from "@/app/components/search/searchHeader";
+import { SearchMap, type MapCourse } from "@/app/components/search/searchMap";
+import { CityChips } from "@/app/components/search/cityChips";
+import { SearchControls } from "@/app/components/search/searchControls";
+import { CourseList, type CourseInRange } from "@/app/components/search/courseList";
+import { DatePicker } from "@/app/components/search/datePicker";
+import { BottomSheet } from "@/app/components/search/bottomSheet";
+import { ResultsPanel } from "@/app/components/results/resultsPanel";
+import type { CourseMeta } from "@/app/components/results/teeTimeTable";
+import { ErrorBoundary } from "@/app/components/errorBoundary";
+import { useTeeTimeStream } from "@/app/hooks/useTeeTimeStream";
+import { useIsDesktop } from "@/app/hooks/useMediaQuery";
+import { COURSE_LOCATIONS, DEFAULT_STATE, STATES, findRegion, type Region } from "@/app/data/locations";
+import { distanceMiles, type LatLng } from "@/app/lib/geo";
+import { buildSearchQuery, type SearchState } from "@/app/lib/searchParams";
+import { resolveDateParam, toIsoDate } from "@/app/lib/dates";
+import { DEFAULT_FILTERS, applyFilters, type Filters } from "@/app/lib/teeTimeFilters";
+import { cn } from "@/lib/utils";
+
+export function SearchApp({ initial }: { initial: SearchState }) {
+	const { teeTimes, statuses, counts, pending, error, start } = useTeeTimeStream();
+	const isDesktop = useIsDesktop();
+
+	// ---- Search inputs (what the URL encodes) ----
+	const [regionSlug, setRegionSlug] = useState<string | null>(initial.regionSlug);
+	const [center, setCenter] = useState<LatLng>(initial.center);
+	const [radiusMiles, setRadiusMiles] = useState(initial.radiusMiles);
+	const [dateParam, setDateParam] = useState<string | null>(initial.date);
+	const [excludedKeys, setExcludedKeys] = useState<Set<string>>(new Set(initial.excludedKeys));
+
+	// ---- UI state ----
+	const [today, setToday] = useState<Date>(); // the user's clock; unknown until mounted
+	const [fitKey, setFitKey] = useState(0);
+	const [view, setView] = useState<"search" | "results">("search"); // phones only
+	const [hasSubmitted, setHasSubmitted] = useState(false);
+	const [coursesOpen, setCoursesOpen] = useState(false);
+	const [dateOpen, setDateOpen] = useState(false);
+	const [searchAfterDate, setSearchAfterDate] = useState(false);
+	const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
+	const [hiddenCourseKeys, setHiddenCourseKeys] = useState<Set<string>>(new Set());
+
+	useEffect(() => setToday(new Date()), []);
+	const mounted = today !== undefined;
+	const date = today ? resolveDateParam(dateParam, today) : undefined;
+
+	// ---- Which courses are inside the circle ----
+	const coursesByDistance = useMemo(
+		() => COURSE_LOCATIONS.map((c) => ({ ...c, miles: distanceMiles(center, c) })).sort((a, b) => a.miles - b.miles),
+		[center]
+	);
+	const inRange: CourseInRange[] = useMemo(
+		() => coursesByDistance.filter((c) => c.miles <= radiusMiles),
+		[coursesByDistance, radiusMiles]
+	);
+	const selectedKeys = useMemo(
+		() => inRange.filter((c) => !excludedKeys.has(c.key)).map((c) => c.key),
+		[inRange, excludedKeys]
+	);
+	const mapCourses: MapCourse[] = useMemo(
+		() =>
+			coursesByDistance.map((c) => ({
+				key: c.key,
+				title: c.title,
+				lat: c.lat,
+				lng: c.lng,
+				status: c.miles > radiusMiles ? "out" : excludedKeys.has(c.key) ? "excluded" : "in",
+			})),
+		[coursesByDistance, radiusMiles, excludedKeys]
+	);
+	const courseMeta = useMemo(
+		() => Object.fromEntries(coursesByDistance.map((c) => [c.key, { city: c.city, miles: c.miles }])) as Record<string, CourseMeta>,
+		[coursesByDistance]
+	);
+
+	const activeRegion = findRegion(regionSlug);
+	const placeLabel = activeRegion?.label ?? "the pin";
+
+	// ---- Keep the URL in sync so any search can be shared or bookmarked ----
+	useEffect(() => {
+		if (!mounted) return;
+		const query = buildSearchQuery({ regionSlug, center, radiusMiles, date: dateParam, excludedKeys: [...excludedKeys] });
+		window.history.replaceState(null, "", `?${query}`);
+	}, [mounted, regionSlug, center, radiusMiles, dateParam, excludedKeys]);
+
+	// ---- Searching ----
+	const runSearch = useCallback(
+		(when: Date | undefined, keys: string[]) => {
+			if (!when) {
+				// No date yet: ask for one, then carry on with the search.
+				setSearchAfterDate(true);
+				setCoursesOpen(false);
+				setDateOpen(true);
+				return;
+			}
+			if (keys.length === 0) return;
+			setCoursesOpen(false);
+			setHasSubmitted(true);
+			setHiddenCourseKeys(new Set());
+			setView("results");
+			window.scrollTo({ top: 0 });
+			start(toIsoDate(when), keys);
+		},
+		[start]
+	);
+	const find = () => runSearch(date, selectedKeys);
+
+	// A URL with a date (e.g. ?near=austin&date=tomorrow) searches right away.
+	const autoSearched = useRef(false);
+	useEffect(() => {
+		if (!mounted || autoSearched.current) return;
+		autoSearched.current = true;
+		if (initial.date && date && selectedKeys.length > 0) runSearch(date, selectedKeys);
+	}, [mounted, initial.date, date, selectedKeys, runSearch]);
+
+	function pickDate(next: Date) {
+		setDateParam(toIsoDate(next));
+	}
+
+	function confirmDate(next: Date) {
+		pickDate(next);
+		setDateOpen(false);
+		if (searchAfterDate) {
+			setSearchAfterDate(false);
+			runSearch(next, selectedKeys);
+		}
+	}
+
+	// ---- Moving the circle ----
+	function pickRegion(region: Region) {
+		setRegionSlug(region.slug);
+		setCenter({ lat: region.lat, lng: region.lng });
+		setRadiusMiles(region.radiusMiles);
+		setFitKey((k) => k + 1);
+	}
+
+	function moveCenter(next: LatLng) {
+		setRegionSlug(null); // no longer exactly on a preset city
+		setCenter(next);
+	}
+
+	function locateMe() {
+		const denied = () => toast.error("Couldn't get your location. Pick a city or drag the pin instead.");
+		if (!navigator.geolocation) return denied();
+		navigator.geolocation.getCurrentPosition(
+			(pos) => {
+				moveCenter({ lat: pos.coords.latitude, lng: pos.coords.longitude });
+				setFitKey((k) => k + 1);
+			},
+			denied,
+			{ enableHighAccuracy: false, timeout: 10000 }
+		);
+	}
+
+	function toggleExcluded(key: string, include: boolean) {
+		setExcludedKeys((prev) => {
+			const next = new Set(prev);
+			if (include) next.delete(key);
+			else next.add(key);
+			return next;
+		});
+	}
+
+	function toggleHiddenCourse(key: string) {
+		setHiddenCourseKeys((prev) => {
+			const next = new Set(prev);
+			if (next.has(key)) next.delete(key);
+			else next.add(key);
+			return next;
+		});
+	}
+
+	// ---- Results ----
+	const unhidden = useMemo(
+		() => teeTimes.filter((t) => !t.courseKey || !hiddenCourseKeys.has(t.courseKey)),
+		[teeTimes, hiddenCourseKeys]
+	);
+	const milesByCourse = useMemo(
+		() => Object.fromEntries(Object.entries(courseMeta).map(([k, m]) => [k, m.miles])),
+		[courseMeta]
+	);
+	const visibleTeeTimes = useMemo(() => applyFilters(unhidden, filters, milesByCourse), [unhidden, filters, milesByCourse]);
+
+	// Tell the user when a search ends badly.
+	const wasPending = useRef(false);
+	useEffect(() => {
+		const justFinished = wasPending.current && !pending;
+		wasPending.current = pending;
+		if (!justFinished) return;
+		const failed = COURSE_LOCATIONS.filter((c) => statuses[c.key] === "failed").map((c) => c.title);
+		if (error) toast.error(error);
+		else if (failed.length > 0) toast.warning(`Could not load: ${failed.join(", ")}`);
+	}, [pending, error, statuses]);
+
+	// ---- Pieces shared by the phone and desktop layouts ----
+	const regions = STATES[DEFAULT_STATE].regions;
+	const datePickerContent = today ? (
+		<DatePicker value={date} today={today} onConfirm={confirmDate} className={isDesktop ? "w-[360px] p-4" : "px-5"} />
+	) : null;
+	const courseList = (
+		<CourseList
+			courses={inRange}
+			excludedKeys={excludedKeys}
+			onToggle={toggleExcluded}
+			onSelectAll={() => setExcludedKeys(new Set())}
+			onBack={() => setCoursesOpen(false)}
+			onFind={find}
+			radiusMiles={radiusMiles}
+			placeLabel={placeLabel}
+		/>
+	);
+	const controls = (
+		<SearchControls
+			radiusMiles={radiusMiles}
+			onRadiusChange={setRadiusMiles}
+			placeLabel={placeLabel}
+			date={date}
+			onPickDate={pickDate}
+			datePicker={{
+				open: dateOpen,
+				onOpenChange: (open) => {
+					setDateOpen(open);
+					if (!open) setSearchAfterDate(false);
+				},
+				inPopover: isDesktop,
+				content: datePickerContent,
+			}}
+			inRangeCount={inRange.length}
+			selectedCount={selectedKeys.length}
+			onOpenCourses={() => setCoursesOpen(true)}
+			emptyCity={activeRegion?.label ?? null}
+			onShowAustin={() => pickRegion(findRegion("austin")!)}
+			onFind={find}
+			today={today}
+		/>
+	);
+
+	return (
+		<div className="min-h-dvh md:mx-auto md:max-w-[1400px] md:px-6">
+			<SearchHeader state={DEFAULT_STATE} />
+
+			<div className="md:flex md:items-start md:gap-6">
+				{/* ---------- Search: map + controls ---------- */}
+				<section
+					aria-label="Search"
+					className={cn(
+						"flex h-[calc(100dvh-3.5rem)] min-h-[600px] flex-col md:h-auto md:min-h-0 md:w-[400px] md:shrink-0 md:gap-4",
+						view === "results" && "hidden md:flex"
+					)}
+				>
+					<div className="relative min-h-[260px] flex-1 overflow-hidden bg-[#EEF0EA] md:h-[380px] md:flex-none md:rounded-2xl md:border">
+						<SearchMap
+							center={center}
+							radiusMiles={radiusMiles}
+							courses={mapCourses}
+							fitKey={fitKey}
+							onCenterChange={moveCenter}
+							onRadiusChange={setRadiusMiles}
+						/>
+						<CityChips regions={regions} activeSlug={regionSlug} onPick={pickRegion} onLocate={locateMe} />
+					</div>
+
+					{/* Phones: a bottom sheet overlapping the map. Desktop: a card under it. */}
+					<div className="relative z-10 -mt-3.5 rounded-t-[20px] bg-white px-5 pb-[max(20px,env(safe-area-inset-bottom))] pt-2 shadow-[0_-4px_16px_rgba(0,0,0,0.06)] md:mt-0 md:rounded-2xl md:border md:p-6 md:shadow-none">
+						<div aria-hidden className="mx-auto mb-5 h-1 w-10 rounded-full bg-neutral-300 md:hidden" />
+						{isDesktop && coursesOpen ? courseList : controls}
+					</div>
+				</section>
+
+				{/* ---------- Results ---------- */}
+				<section
+					aria-label="Results"
+					className={cn("min-w-0 flex-1 px-4 pb-8 pt-1 md:px-0 md:pt-0", view === "search" && "hidden md:block")}
+				>
+					{hasSubmitted ? (
+						<ErrorBoundary>
+							<ResultsPanel
+								teeTimes={visibleTeeTimes}
+								totalFound={teeTimes.length}
+								courses={COURSE_LOCATIONS}
+								statuses={statuses}
+								counts={counts}
+								pending={pending}
+								hiddenKeys={hiddenCourseKeys}
+								onToggleCourse={toggleHiddenCourse}
+								filters={filters}
+								onFiltersChange={setFilters}
+								courseMeta={courseMeta}
+								date={date}
+								placeLabel={activeRegion?.label ?? "Map pin"}
+								radiusMiles={radiusMiles}
+								onEdit={() => setView("search")}
+							/>
+						</ErrorBoundary>
+					) : (
+						<div className="flex min-h-[420px] items-center justify-center rounded-2xl border border-dashed border-neutral-300 bg-white/60 p-8 text-center">
+							<p className="max-w-xs text-[15px] text-muted-foreground">
+								Set your area on the map, pick a date, and find tee times.
+							</p>
+						</div>
+					)}
+					<Footer />
+				</section>
+			</div>
+
+			{/* Phone sheets (desktop shows these inline or in a popover) */}
+			{!isDesktop && (
+				<>
+					<BottomSheet open={coursesOpen} onOpenChange={setCoursesOpen} title="Courses in range" className="h-[78dvh]">
+						{courseList}
+					</BottomSheet>
+					<BottomSheet
+						open={dateOpen}
+						onOpenChange={(open) => {
+							setDateOpen(open);
+							if (!open) setSearchAfterDate(false);
+						}}
+						title="Pick a date"
+					>
+						<div className="pt-3">{datePickerContent}</div>
+					</BottomSheet>
+				</>
+			)}
+		</div>
+	);
+}
+
+function Footer() {
+	return (
+		<footer className="mt-10 space-y-1 text-center text-[13px] text-muted-foreground">
+			<p>
+				Built by Sam B ·{" "}
+				<a href="mailto:atxteetimessupport@gmail.com" className="underline hover:text-foreground">
+					atxteetimessupport@gmail.com
+				</a>
+			</p>
+			<p>
+				<a
+					href="https://buymeacoffee.com/samkbe"
+					target="_blank"
+					rel="noopener noreferrer"
+					className="inline-flex items-center gap-1 underline hover:text-foreground"
+				>
+					☕ Buy Me a Coffee
+				</a>
+			</p>
+		</footer>
+	);
+}
