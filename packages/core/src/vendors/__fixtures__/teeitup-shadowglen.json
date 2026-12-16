@@ -1,0 +1,403 @@
+[
+ {
+  "dayInfo": {
+   "dawn": "2026-12-13T12:53:00.000Z",
+   "sunrise": "2026-12-13T13:19:00.000Z",
+   "sunset": "2026-12-13T23:29:00.000Z",
+   "dusk": "2026-12-13T23:58:00.000Z"
+  },
+  "teetimes": [
+   {
+    "courseId": "54f14b770c8ad60378b01094",
+    "teetime": "2026-12-13T12:30:00.000Z",
+    "backNine": false,
+    "rates": [
+     {
+      "_id": 402060329,
+      "name": "18 Holes",
+      "externalId": "402060329",
+      "allowedPlayers": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "holes": 18,
+      "icons": [],
+      "tags": [
+       "PB",
+       "18",
+       "CI"
+      ],
+      "golfnow": {
+       "TTTeeTimeId": 402060329,
+       "GolfCourseId": 163089,
+       "GolfFacilityId": 591
+      },
+      "trade": false,
+      "acceptCreditCard": false,
+      "showAsHotDeal": false,
+      "isSimulator": false,
+      "dueOnlineRiding": 0,
+      "greenFeeCart": 15000,
+      "transactionFees": 3.49,
+      "showTransactionFees": true,
+      "promotion": {
+       "discount": 0.17,
+       "greenFeeCart": 12400
+      }
+     }
+    ],
+    "bookedPlayers": 0,
+    "minPlayers": 1,
+    "maxPlayers": 4,
+    "players": [],
+    "source": "API-2.1",
+    "fromCache": false,
+    "rollTimeOffer": null
+   },
+   {
+    "courseId": "54f14b770c8ad60378b01094",
+    "teetime": "2026-12-13T12:50:00.000Z",
+    "backNine": false,
+    "rates": [
+     {
+      "_id": 402060331,
+      "name": "18 Holes",
+      "externalId": "402060331",
+      "allowedPlayers": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "holes": 18,
+      "icons": [],
+      "tags": [
+       "PB",
+       "18",
+       "CI"
+      ],
+      "golfnow": {
+       "TTTeeTimeId": 402060331,
+       "GolfCourseId": 163089,
+       "GolfFacilityId": 591
+      },
+      "trade": false,
+      "acceptCreditCard": false,
+      "showAsHotDeal": false,
+      "isSimulator": false,
+      "dueOnlineRiding": 0,
+      "greenFeeCart": 15000,
+      "transactionFees": 3.49,
+      "showTransactionFees": true,
+      "promotion": {
+       "discount": 0.17,
+       "greenFeeCart": 12400
+      }
+     }
+    ],
+    "bookedPlayers": 0,
+    "minPlayers": 1,
+    "maxPlayers": 4,
+    "players": [],
+    "source": "API-2.1",
+    "fromCache": false,
+    "rollTimeOffer": null
+   },
+   {
+    "courseId": "54f14b770c8ad60378b01094",
+    "teetime": "2026-12-13T13:00:00.000Z",
+    "backNine": false,
+    "rates": [
+     {
+      "_id": 402060332,
+      "name": "18 Holes",
+      "externalId": "402060332",
+      "allowedPlayers": [
+       1,
+       2
+      ],
+      "holes": 18,
+      "icons": [],
+      "tags": [
+       "PB",
+       "18",
+       "CI"
+      ],
+      "golfnow": {
+       "TTTeeTimeId": 402060332,
+       "GolfCourseId": 163089,
+       "GolfFacilityId": 591
+      },
+      "trade": false,
+      "acceptCreditCard": false,
+      "showAsHotDeal": false,
+      "isSimulator": false,
+      "dueOnlineRiding": 0,
+      "greenFeeCart": 15000,
+      "transactionFees": 3.49,
+      "showTransactionFees": true,
+      "promotion": {
+       "discount": 0.17,
+       "greenFeeCart": 12400
+      }
+     }
+    ],
+    "bookedPlayers": 2,
+    "minPlayers": 1,
+    "maxPlayers": 2,
+    "players": [],
+    "source": "API-2.1",
+    "fromCache": false,
+    "rollTimeOffer": null
+   },
+   {
+    "courseId": "54f14b770c8ad60378b01094",
+    "teetime": "2026-12-13T13:10:00.000Z",
+    "backNine": false,
+    "rates": [
+     {
+      "_id": 402060333,
+      "name": "18 Holes",
+      "externalId": "402060333",
+      "allowedPlayers": [
+       1,
+       2
+      ],
+      "holes": 18,
+      "icons": [],
+      "tags": [
+       "PB",
+       "18",
+       "CI"
+      ],
+      "golfnow": {
+       "TTTeeTimeId": 402060333,
+       "GolfCourseId": 163089,
+       "GolfFacilityId": 591
+      },
+      "trade": false,
+      "acceptCreditCard": false,
+      "showAsHotDeal": false,
+      "isSimulator": false,
+      "dueOnlineRiding": 0,
+      "greenFeeCart": 15000,
+      "transactionFees": 3.49,
+      "showTransactionFees": true,
+      "promotion": {
+       "discount": 0.17,
+       "greenFeeCart": 12400
+      }
+     }
+    ],
+    "bookedPlayers": 2,
+    "minPlayers": 1,
+    "maxPlayers": 2,
+    "players": [],
+    "source": "API-2.1",
+    "fromCache": false,
+    "rollTimeOffer": null
+   },
+   {
+    "courseId": "54f14b770c8ad60378b01094",
+    "teetime": "2026-12-13T13:20:00.000Z",
+    "backNine": false,
+    "rates": [
+     {
+      "_id": 402060334,
+      "name": "18 Holes",
+      "externalId": "402060334",
+      "allowedPlayers": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "holes": 18,
+      "icons": [],
+      "tags": [
+       "PB",
+       "18",
+       "CI"
+      ],
+      "golfnow": {
+       "TTTeeTimeId": 402060334,
+       "GolfCourseId": 163089,
+       "GolfFacilityId": 591
+      },
+      "trade": false,
+      "acceptCreditCard": false,
+      "showAsHotDeal": false,
+      "isSimulator": false,
+      "dueOnlineRiding": 0,
+      "greenFeeCart": 15000,
+      "transactionFees": 3.49,
+      "showTransactionFees": true,
+      "promotion": {
+       "discount": 0.17,
+       "greenFeeCart": 12400
+      }
+     }
+    ],
+    "bookedPlayers": 0,
+    "minPlayers": 1,
+    "maxPlayers": 4,
+    "players": [],
+    "source": "API-2.1",
+    "fromCache": false,
+    "rollTimeOffer": null
+   },
+   {
+    "courseId": "54f14b770c8ad60378b01094",
+    "teetime": "2026-12-13T13:30:00.000Z",
+    "backNine": false,
+    "rates": [
+     {
+      "_id": 402060335,
+      "name": "18 Holes",
+      "externalId": "402060335",
+      "allowedPlayers": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "holes": 18,
+      "icons": [],
+      "tags": [
+       "PB",
+       "18",
+       "CI"
+      ],
+      "golfnow": {
+       "TTTeeTimeId": 402060335,
+       "GolfCourseId": 163089,
+       "GolfFacilityId": 591
+      },
+      "trade": false,
+      "acceptCreditCard": false,
+      "showAsHotDeal": false,
+      "isSimulator": false,
+      "dueOnlineRiding": 0,
+      "greenFeeCart": 15000,
+      "transactionFees": 3.49,
+      "showTransactionFees": true,
+      "promotion": {
+       "discount": 0.17,
+       "greenFeeCart": 12400
+      }
+     }
+    ],
+    "bookedPlayers": 0,
+    "minPlayers": 1,
+    "maxPlayers": 4,
+    "players": [],
+    "source": "API-2.1",
+    "fromCache": false,
+    "rollTimeOffer": null
+   },
+   {
+    "courseId": "54f14b770c8ad60378b01094",
+    "teetime": "2026-12-13T13:40:00.000Z",
+    "backNine": false,
+    "rates": [
+     {
+      "_id": 402060336,
+      "name": "18 Holes",
+      "externalId": "402060336",
+      "allowedPlayers": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "holes": 18,
+      "icons": [],
+      "tags": [
+       "PB",
+       "18",
+       "CI"
+      ],
+      "golfnow": {
+       "TTTeeTimeId": 402060336,
+       "GolfCourseId": 163089,
+       "GolfFacilityId": 591
+      },
+      "trade": false,
+      "acceptCreditCard": false,
+      "showAsHotDeal": false,
+      "isSimulator": false,
+      "dueOnlineRiding": 0,
+      "greenFeeCart": 15000,
+      "transactionFees": 3.49,
+      "showTransactionFees": true,
+      "promotion": {
+       "discount": 0.17,
+       "greenFeeCart": 12400
+      }
+     }
+    ],
+    "bookedPlayers": 0,
+    "minPlayers": 1,
+    "maxPlayers": 4,
+    "players": [],
+    "source": "API-2.1",
+    "fromCache": false,
+    "rollTimeOffer": null
+   },
+   {
+    "courseId": "54f14b770c8ad60378b01094",
+    "teetime": "2026-12-13T13:50:00.000Z",
+    "backNine": false,
+    "rates": [
+     {
+      "_id": 402060337,
+      "name": "18 Holes",
+      "externalId": "402060337",
+      "allowedPlayers": [
+       1,
+       2,
+       3,
+       4
+      ],
+      "holes": 18,
+      "icons": [],
+      "tags": [
+       "PB",
+       "18",
+       "CI"
+      ],
+      "golfnow": {
+       "TTTeeTimeId": 402060337,
+       "GolfCourseId": 163089,
+       "GolfFacilityId": 591
+      },
+      "trade": false,
+      "acceptCreditCard": false,
+      "showAsHotDeal": false,
+      "isSimulator": false,
+      "dueOnlineRiding": 0,
+      "greenFeeCart": 15000,
+      "transactionFees": 3.49,
+      "showTransactionFees": true,
+      "promotion": {
+       "discount": 0.17,
+       "greenFeeCart": 12400
+      }
+     }
+    ],
+    "bookedPlayers": 0,
+    "minPlayers": 1,
+    "maxPlayers": 4,
+    "players": [],
+    "source": "API-2.1",
+    "fromCache": false,
+    "rollTimeOffer": null
+   }
+  ],
+  "courseId": "54f14b770c8ad60378b01094",
+  "totalAvailableTeetimes": 65,
+  "fromCache": false
+ }
+]

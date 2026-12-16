@@ -1,0 +1,348 @@
+{
+ "data": [
+  {
+   "id": "179851e2-ce2e-481b-a925-d5ebeaa899d2",
+   "courseId": "609b3b52-0b5f-4cd5-a68b-9fdfcb7c6676",
+   "courseName": "Teravista Golf Club",
+   "dateTime": "2026-12-13T13:44:00+00:00",
+   "localDateTime": "2026-12-13T07:44:00",
+   "rates": [
+    {
+     "ratePlanId": "a054c2a6-e5a1-442e-b00c-4ae612fbe25f",
+     "name": "Public - 18 Holes with Cart",
+     "description": "Includes 18 Holes with cart. ",
+     "holes": 18,
+     "hasCartIncluded": true,
+     "isPrimary": true,
+     "usePrimaryAfterSelection": false,
+     "isDeal": false,
+     "isDailyGimmeV2": false,
+     "isGimme": false,
+     "basePrice": 115.0,
+     "price": 144.0,
+     "feeDisplay": 0.0
+    }
+   ],
+   "isAvailable": true,
+   "holes": [
+    18
+   ],
+   "has9Holes": false,
+   "hasDeal": false,
+   "hasDailyGimmeV2": false,
+   "primaryPrices": [
+    {
+     "holes": 18,
+     "basePrice": 115.0,
+     "price": 144.0
+    }
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "location": null,
+   "lockExpiration": null,
+   "playersDisplay": "1"
+  },
+  {
+   "id": "97195b5a-4015-4aff-ada5-d582759f4556",
+   "courseId": "609b3b52-0b5f-4cd5-a68b-9fdfcb7c6676",
+   "courseName": "Teravista Golf Club",
+   "dateTime": "2026-12-13T14:00:00+00:00",
+   "localDateTime": "2026-12-13T08:00:00",
+   "rates": [
+    {
+     "ratePlanId": "a054c2a6-e5a1-442e-b00c-4ae612fbe25f",
+     "name": "Public - 18 Holes with Cart",
+     "description": "Includes 18 Holes with cart. ",
+     "holes": 18,
+     "hasCartIncluded": true,
+     "isPrimary": true,
+     "usePrimaryAfterSelection": false,
+     "isDeal": false,
+     "isDailyGimmeV2": false,
+     "isGimme": false,
+     "basePrice": 115.0,
+     "price": 144.0,
+     "feeDisplay": 0.0
+    }
+   ],
+   "isAvailable": true,
+   "holes": [
+    18
+   ],
+   "has9Holes": false,
+   "hasDeal": false,
+   "hasDailyGimmeV2": false,
+   "primaryPrices": [
+    {
+     "holes": 18,
+     "basePrice": 115.0,
+     "price": 144.0
+    }
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "location": null,
+   "lockExpiration": null,
+   "playersDisplay": "1"
+  },
+  {
+   "id": "e6fcaf50-d70e-4e6b-859c-ca4e7c0d8dbd",
+   "courseId": "609b3b52-0b5f-4cd5-a68b-9fdfcb7c6676",
+   "courseName": "Teravista Golf Club",
+   "dateTime": "2026-12-13T14:08:00+00:00",
+   "localDateTime": "2026-12-13T08:08:00",
+   "rates": [
+    {
+     "ratePlanId": "a054c2a6-e5a1-442e-b00c-4ae612fbe25f",
+     "name": "Public - 18 Holes with Cart",
+     "description": "Includes 18 Holes with cart. ",
+     "holes": 18,
+     "hasCartIncluded": true,
+     "isPrimary": true,
+     "usePrimaryAfterSelection": false,
+     "isDeal": false,
+     "isDailyGimmeV2": false,
+     "isGimme": false,
+     "basePrice": 115.0,
+     "price": 144.0,
+     "feeDisplay": 0.0
+    }
+   ],
+   "isAvailable": true,
+   "holes": [
+    18
+   ],
+   "has9Holes": false,
+   "hasDeal": false,
+   "hasDailyGimmeV2": false,
+   "primaryPrices": [
+    {
+     "holes": 18,
+     "basePrice": 115.0,
+     "price": 144.0
+    }
+   ],
+   "playersMin": 2,
+   "playersMax": 4,
+   "location": null,
+   "lockExpiration": null,
+   "playersDisplay": "2&nbsp;-&nbsp;4"
+  },
+  {
+   "id": "e0c18d35-a8fd-4f2f-a918-017be4deab0f",
+   "courseId": "609b3b52-0b5f-4cd5-a68b-9fdfcb7c6676",
+   "courseName": "Teravista Golf Club",
+   "dateTime": "2026-12-13T14:32:00+00:00",
+   "localDateTime": "2026-12-13T08:32:00",
+   "rates": [
+    {
+     "ratePlanId": "a054c2a6-e5a1-442e-b00c-4ae612fbe25f",
+     "name": "Public - 18 Holes with Cart",
+     "description": "Includes 18 Holes with cart. ",
+     "holes": 18,
+     "hasCartIncluded": true,
+     "isPrimary": true,
+     "usePrimaryAfterSelection": false,
+     "isDeal": false,
+     "isDailyGimmeV2": false,
+     "isGimme": false,
+     "basePrice": 115.0,
+     "price": 144.0,
+     "feeDisplay": 0.0
+    }
+   ],
+   "isAvailable": true,
+   "holes": [
+    18
+   ],
+   "has9Holes": false,
+   "hasDeal": false,
+   "hasDailyGimmeV2": false,
+   "primaryPrices": [
+    {
+     "holes": 18,
+     "basePrice": 115.0,
+     "price": 144.0
+    }
+   ],
+   "playersMin": 2,
+   "playersMax": 4,
+   "location": null,
+   "lockExpiration": null,
+   "playersDisplay": "2&nbsp;-&nbsp;4"
+  },
+  {
+   "id": "13c7b39c-18c0-4cca-af7a-64fe9058cc27",
+   "courseId": "609b3b52-0b5f-4cd5-a68b-9fdfcb7c6676",
+   "courseName": "Teravista Golf Club",
+   "dateTime": "2026-12-13T14:48:00+00:00",
+   "localDateTime": "2026-12-13T08:48:00",
+   "rates": [
+    {
+     "ratePlanId": "a054c2a6-e5a1-442e-b00c-4ae612fbe25f",
+     "name": "Public - 18 Holes with Cart",
+     "description": "Includes 18 Holes with cart. ",
+     "holes": 18,
+     "hasCartIncluded": true,
+     "isPrimary": true,
+     "usePrimaryAfterSelection": false,
+     "isDeal": false,
+     "isDailyGimmeV2": false,
+     "isGimme": false,
+     "basePrice": 115.0,
+     "price": 144.0,
+     "feeDisplay": 0.0
+    }
+   ],
+   "isAvailable": true,
+   "holes": [
+    18
+   ],
+   "has9Holes": false,
+   "hasDeal": false,
+   "hasDailyGimmeV2": false,
+   "primaryPrices": [
+    {
+     "holes": 18,
+     "basePrice": 115.0,
+     "price": 144.0
+    }
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "location": null,
+   "lockExpiration": null,
+   "playersDisplay": "1"
+  },
+  {
+   "id": "bf8f7916-7092-4cc7-8887-56051e070612",
+   "courseId": "609b3b52-0b5f-4cd5-a68b-9fdfcb7c6676",
+   "courseName": "Teravista Golf Club",
+   "dateTime": "2026-12-13T15:04:00+00:00",
+   "localDateTime": "2026-12-13T09:04:00",
+   "rates": [
+    {
+     "ratePlanId": "a054c2a6-e5a1-442e-b00c-4ae612fbe25f",
+     "name": "Public - 18 Holes with Cart",
+     "description": "Includes 18 Holes with cart. ",
+     "holes": 18,
+     "hasCartIncluded": true,
+     "isPrimary": true,
+     "usePrimaryAfterSelection": false,
+     "isDeal": false,
+     "isDailyGimmeV2": false,
+     "isGimme": false,
+     "basePrice": 115.0,
+     "price": 144.0,
+     "feeDisplay": 0.0
+    }
+   ],
+   "isAvailable": true,
+   "holes": [
+    18
+   ],
+   "has9Holes": false,
+   "hasDeal": false,
+   "hasDailyGimmeV2": false,
+   "primaryPrices": [
+    {
+     "holes": 18,
+     "basePrice": 115.0,
+     "price": 144.0
+    }
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "location": null,
+   "lockExpiration": null,
+   "playersDisplay": "1"
+  },
+  {
+   "id": "c45621ad-c546-43c7-9ec7-bff46848e7a8",
+   "courseId": "609b3b52-0b5f-4cd5-a68b-9fdfcb7c6676",
+   "courseName": "Teravista Golf Club",
+   "dateTime": "2026-12-13T15:28:00+00:00",
+   "localDateTime": "2026-12-13T09:28:00",
+   "rates": [
+    {
+     "ratePlanId": "a054c2a6-e5a1-442e-b00c-4ae612fbe25f",
+     "name": "Public - 18 Holes with Cart",
+     "description": "Includes 18 Holes with cart. ",
+     "holes": 18,
+     "hasCartIncluded": true,
+     "isPrimary": true,
+     "usePrimaryAfterSelection": false,
+     "isDeal": false,
+     "isDailyGimmeV2": false,
+     "isGimme": false,
+     "basePrice": 115.0,
+     "price": 144.0,
+     "feeDisplay": 0.0
+    }
+   ],
+   "isAvailable": true,
+   "holes": [
+    18
+   ],
+   "has9Holes": false,
+   "hasDeal": false,
+   "hasDailyGimmeV2": false,
+   "primaryPrices": [
+    {
+     "holes": 18,
+     "basePrice": 115.0,
+     "price": 144.0
+    }
+   ],
+   "playersMin": 1,
+   "playersMax": 2,
+   "location": null,
+   "lockExpiration": null,
+   "playersDisplay": "1&nbsp;-&nbsp;2"
+  },
+  {
+   "id": "81ddc73a-4785-4a21-b898-3d95ba191abe",
+   "courseId": "609b3b52-0b5f-4cd5-a68b-9fdfcb7c6676",
+   "courseName": "Teravista Golf Club",
+   "dateTime": "2026-12-13T16:00:00+00:00",
+   "localDateTime": "2026-12-13T10:00:00",
+   "rates": [
+    {
+     "ratePlanId": "a054c2a6-e5a1-442e-b00c-4ae612fbe25f",
+     "name": "Public - 18 Holes with Cart",
+     "description": "Includes 18 Holes with cart. ",
+     "holes": 18,
+     "hasCartIncluded": true,
+     "isPrimary": true,
+     "usePrimaryAfterSelection": false,
+     "isDeal": false,
+     "isDailyGimmeV2": false,
+     "isGimme": false,
+     "basePrice": 115.0,
+     "price": 138.0,
+     "feeDisplay": 0.0
+    }
+   ],
+   "isAvailable": true,
+   "holes": [
+    18
+   ],
+   "has9Holes": false,
+   "hasDeal": false,
+   "hasDailyGimmeV2": false,
+   "primaryPrices": [
+    {
+     "holes": 18,
+     "basePrice": 115.0,
+     "price": 138.0
+    }
+   ],
+   "playersMin": 1,
+   "playersMax": 2,
+   "location": null,
+   "lockExpiration": null,
+   "playersDisplay": "1&nbsp;-&nbsp;2"
+  }
+ ]
+}

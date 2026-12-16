@@ -1,0 +1,348 @@
+{
+ "data": [
+  {
+   "id": "ed8d38b7-0c6e-4a85-b8c6-a6c94b7c916e",
+   "courseId": "f06840ec-1229-4d06-b1d9-435573939990",
+   "courseName": "Avery Ranch Golf Club",
+   "dateTime": "2026-12-13T13:48:00+00:00",
+   "localDateTime": "2026-12-13T07:48:00",
+   "rates": [
+    {
+     "ratePlanId": "b1db9612-f450-4e0a-93f9-83d3d0546214",
+     "name": "Public - 18 Holes with Cart",
+     "description": "Includes 18 hole greens fee & cart. ",
+     "holes": 18,
+     "hasCartIncluded": true,
+     "isPrimary": true,
+     "usePrimaryAfterSelection": false,
+     "isDeal": false,
+     "isDailyGimmeV2": false,
+     "isGimme": false,
+     "basePrice": 130.0,
+     "price": 163.0,
+     "feeDisplay": 0.0
+    }
+   ],
+   "isAvailable": true,
+   "holes": [
+    18
+   ],
+   "has9Holes": false,
+   "hasDeal": false,
+   "hasDailyGimmeV2": false,
+   "primaryPrices": [
+    {
+     "holes": 18,
+     "basePrice": 130.0,
+     "price": 163.0
+    }
+   ],
+   "playersMin": 1,
+   "playersMax": 1,
+   "location": null,
+   "lockExpiration": null,
+   "playersDisplay": "1"
+  },
+  {
+   "id": "d6727ba8-97fa-4075-828d-535bd0478519",
+   "courseId": "f06840ec-1229-4d06-b1d9-435573939990",
+   "courseName": "Avery Ranch Golf Club",
+   "dateTime": "2026-12-13T14:06:00+00:00",
+   "localDateTime": "2026-12-13T08:06:00",
+   "rates": [
+    {
+     "ratePlanId": "b1db9612-f450-4e0a-93f9-83d3d0546214",
+     "name": "Public - 18 Holes with Cart",
+     "description": "Includes 18 hole greens fee & cart. ",
+     "holes": 18,
+     "hasCartIncluded": true,
+     "isPrimary": true,
+     "usePrimaryAfterSelection": false,
+     "isDeal": false,
+     "isDailyGimmeV2": false,
+     "isGimme": false,
+     "basePrice": 130.0,
+     "price": 163.0,
+     "feeDisplay": 0.0
+    }
+   ],
+   "isAvailable": true,
+   "holes": [
+    18
+   ],
+   "has9Holes": false,
+   "hasDeal": false,
+   "hasDailyGimmeV2": false,
+   "primaryPrices": [
+    {
+     "holes": 18,
+     "basePrice": 130.0,
+     "price": 163.0
+    }
+   ],
+   "playersMin": 1,
+   "playersMax": 2,
+   "location": null,
+   "lockExpiration": null,
+   "playersDisplay": "1&nbsp;-&nbsp;2"
+  },
+  {
+   "id": "ab02c612-3edb-4119-b1ff-a193b685adbc",
+   "courseId": "f06840ec-1229-4d06-b1d9-435573939990",
+   "courseName": "Avery Ranch Golf Club",
+   "dateTime": "2026-12-13T15:18:00+00:00",
+   "localDateTime": "2026-12-13T09:18:00",
+   "rates": [
+    {
+     "ratePlanId": "b1db9612-f450-4e0a-93f9-83d3d0546214",
+     "name": "Public - 18 Holes with Cart",
+     "description": "Includes 18 hole greens fee & cart. ",
+     "holes": 18,
+     "hasCartIncluded": true,
+     "isPrimary": true,
+     "usePrimaryAfterSelection": false,
+     "isDeal": false,
+     "isDailyGimmeV2": false,
+     "isGimme": false,
+     "basePrice": 130.0,
+     "price": 163.0,
+     "feeDisplay": 0.0
+    }
+   ],
+   "isAvailable": true,
+   "holes": [
+    18
+   ],
+   "has9Holes": false,
+   "hasDeal": false,
+   "hasDailyGimmeV2": false,
+   "primaryPrices": [
+    {
+     "holes": 18,
+     "basePrice": 130.0,
+     "price": 163.0
+    }
+   ],
+   "playersMin": 1,
+   "playersMax": 2,
+   "location": null,
+   "lockExpiration": null,
+   "playersDisplay": "1&nbsp;-&nbsp;2"
+  },
+  {
+   "id": "bed6f3d6-9c79-4130-a41b-3e0db47f6207",
+   "courseId": "f06840ec-1229-4d06-b1d9-435573939990",
+   "courseName": "Avery Ranch Golf Club",
+   "dateTime": "2026-12-13T15:27:00+00:00",
+   "localDateTime": "2026-12-13T09:27:00",
+   "rates": [
+    {
+     "ratePlanId": "b1db9612-f450-4e0a-93f9-83d3d0546214",
+     "name": "Public - 18 Holes with Cart",
+     "description": "Includes 18 hole greens fee & cart. ",
+     "holes": 18,
+     "hasCartIncluded": true,
+     "isPrimary": true,
+     "usePrimaryAfterSelection": false,
+     "isDeal": false,
+     "isDailyGimmeV2": false,
+     "isGimme": false,
+     "basePrice": 130.0,
+     "price": 163.0,
+     "feeDisplay": 0.0
+    }
+   ],
+   "isAvailable": true,
+   "holes": [
+    18
+   ],
+   "has9Holes": false,
+   "hasDeal": false,
+   "hasDailyGimmeV2": false,
+   "primaryPrices": [
+    {
+     "holes": 18,
+     "basePrice": 130.0,
+     "price": 163.0
+    }
+   ],
+   "playersMin": 2,
+   "playersMax": 4,
+   "location": null,
+   "lockExpiration": null,
+   "playersDisplay": "2&nbsp;-&nbsp;4"
+  },
+  {
+   "id": "d0ba0551-3952-4ec5-8179-164e8122b9de",
+   "courseId": "f06840ec-1229-4d06-b1d9-435573939990",
+   "courseName": "Avery Ranch Golf Club",
+   "dateTime": "2026-12-13T16:03:00+00:00",
+   "localDateTime": "2026-12-13T10:03:00",
+   "rates": [
+    {
+     "ratePlanId": "b1db9612-f450-4e0a-93f9-83d3d0546214",
+     "name": "Public - 18 Holes with Cart",
+     "description": "Includes 18 hole greens fee & cart. ",
+     "holes": 18,
+     "hasCartIncluded": true,
+     "isPrimary": true,
+     "usePrimaryAfterSelection": false,
+     "isDeal": false,
+     "isDailyGimmeV2": false,
+     "isGimme": false,
+     "basePrice": 130.0,
+     "price": 156.0,
+     "feeDisplay": 0.0
+    }
+   ],
+   "isAvailable": true,
+   "holes": [
+    18
+   ],
+   "has9Holes": false,
+   "hasDeal": false,
+   "hasDailyGimmeV2": false,
+   "primaryPrices": [
+    {
+     "holes": 18,
+     "basePrice": 130.0,
+     "price": 156.0
+    }
+   ],
+   "playersMin": 1,
+   "playersMax": 2,
+   "location": null,
+   "lockExpiration": null,
+   "playersDisplay": "1&nbsp;-&nbsp;2"
+  },
+  {
+   "id": "60dc4491-8fcc-4ac5-9597-cfb3c8ab466e",
+   "courseId": "f06840ec-1229-4d06-b1d9-435573939990",
+   "courseName": "Avery Ranch Golf Club",
+   "dateTime": "2026-12-13T16:30:00+00:00",
+   "localDateTime": "2026-12-13T10:30:00",
+   "rates": [
+    {
+     "ratePlanId": "b1db9612-f450-4e0a-93f9-83d3d0546214",
+     "name": "Public - 18 Holes with Cart",
+     "description": "Includes 18 hole greens fee & cart. ",
+     "holes": 18,
+     "hasCartIncluded": true,
+     "isPrimary": true,
+     "usePrimaryAfterSelection": false,
+     "isDeal": false,
+     "isDailyGimmeV2": false,
+     "isGimme": false,
+     "basePrice": 130.0,
+     "price": 156.0,
+     "feeDisplay": 0.0
+    }
+   ],
+   "isAvailable": true,
+   "holes": [
+    18
+   ],
+   "has9Holes": false,
+   "hasDeal": false,
+   "hasDailyGimmeV2": false,
+   "primaryPrices": [
+    {
+     "holes": 18,
+     "basePrice": 130.0,
+     "price": 156.0
+    }
+   ],
+   "playersMin": 2,
+   "playersMax": 4,
+   "location": null,
+   "lockExpiration": null,
+   "playersDisplay": "2&nbsp;-&nbsp;4"
+  },
+  {
+   "id": "c4553240-0adc-4011-90e5-e1aaa459bf36",
+   "courseId": "f06840ec-1229-4d06-b1d9-435573939990",
+   "courseName": "Avery Ranch Golf Club",
+   "dateTime": "2026-12-13T16:57:00+00:00",
+   "localDateTime": "2026-12-13T10:57:00",
+   "rates": [
+    {
+     "ratePlanId": "b1db9612-f450-4e0a-93f9-83d3d0546214",
+     "name": "Public - 18 Holes with Cart",
+     "description": "Includes 18 hole greens fee & cart. ",
+     "holes": 18,
+     "hasCartIncluded": true,
+     "isPrimary": true,
+     "usePrimaryAfterSelection": false,
+     "isDeal": false,
+     "isDailyGimmeV2": false,
+     "isGimme": false,
+     "basePrice": 130.0,
+     "price": 156.0,
+     "feeDisplay": 0.0
+    }
+   ],
+   "isAvailable": true,
+   "holes": [
+    18
+   ],
+   "has9Holes": false,
+   "hasDeal": false,
+   "hasDailyGimmeV2": false,
+   "primaryPrices": [
+    {
+     "holes": 18,
+     "basePrice": 130.0,
+     "price": 156.0
+    }
+   ],
+   "playersMin": 2,
+   "playersMax": 4,
+   "location": null,
+   "lockExpiration": null,
+   "playersDisplay": "2&nbsp;-&nbsp;4"
+  },
+  {
+   "id": "e9325a5d-0566-4d8f-b65b-e17afd746683",
+   "courseId": "f06840ec-1229-4d06-b1d9-435573939990",
+   "courseName": "Avery Ranch Golf Club",
+   "dateTime": "2026-12-13T17:15:00+00:00",
+   "localDateTime": "2026-12-13T11:15:00",
+   "rates": [
+    {
+     "ratePlanId": "b1db9612-f450-4e0a-93f9-83d3d0546214",
+     "name": "Public - 18 Holes with Cart",
+     "description": "Includes 18 hole greens fee & cart. ",
+     "holes": 18,
+     "hasCartIncluded": true,
+     "isPrimary": true,
+     "usePrimaryAfterSelection": false,
+     "isDeal": false,
+     "isDailyGimmeV2": false,
+     "isGimme": false,
+     "basePrice": 130.0,
+     "price": 156.0,
+     "feeDisplay": 0.0
+    }
+   ],
+   "isAvailable": true,
+   "holes": [
+    18
+   ],
+   "has9Holes": false,
+   "hasDeal": false,
+   "hasDailyGimmeV2": false,
+   "primaryPrices": [
+    {
+     "holes": 18,
+     "basePrice": 130.0,
+     "price": 156.0
+    }
+   ],
+   "playersMin": 2,
+   "playersMax": 4,
+   "location": null,
+   "lockExpiration": null,
+   "playersDisplay": "2&nbsp;-&nbsp;4"
+  }
+ ]
+}

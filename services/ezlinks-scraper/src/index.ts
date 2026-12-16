@@ -32,6 +32,22 @@ const requireApiKey: MiddlewareHandler = async (c, next) => {
 	await next();
 };
 
+/**
+ * Tells callers what kind of failure this was, so the worker can record "blocked"
+ * (Cloudflare, proxy) separately from "schema" (the vendor changed its API).
+ * Matched by class name because each scraper defines its own error classes.
+ */
+function classifyError(error: unknown): { kind: "blocked" | "schema" | "timeout" | "http"; status: 502 | 503 | 504 } {
+	const name = error instanceof Error ? error.name : "";
+	const message = error instanceof Error ? error.message.toLowerCase() : "";
+	if (name === "SchemaChangedError") return { kind: "schema", status: 502 };
+	if (name === "BlockedError") return { kind: "blocked", status: 503 };
+	if (name === "TimeoutError" || message.includes("timeout") || message.includes("timed out")) {
+		return { kind: "timeout", status: 504 };
+	}
+	return { kind: "http", status: 502 };
+}
+
 app.get("/health", (c) => c.json({ status: "ok" }));
 
 app.use("/scrape", requireApiKey);
@@ -51,9 +67,10 @@ app.post("/scrape", async (c) => {
 		const teeTimes = await scrapeEzLinks(date, facilityUrl, facilityId, courseName, bookingLink);
 		return c.json({ teeTimes });
 	} catch (error) {
+		const { kind, status } = classifyError(error);
 		const message = error instanceof Error ? error.message : "Unknown error";
-		console.error(`Scrape failed for ${courseName}:`, message);
-		return c.json({ error: "Scrape failed", message }, 500);
+		console.error(`Scrape failed for ${courseName} (${kind}):`, message);
+		return c.json({ error: "Scrape failed", message, kind }, status);
 	}
 });
 
@@ -78,9 +95,10 @@ app.post("/scrape-chronogolf", async (c) => {
 		);
 		return c.json({ teeTimes });
 	} catch (error) {
+		const { kind, status } = classifyError(error);
 		const message = error instanceof Error ? error.message : "Unknown error";
-		console.error(`ChronoGolf scrape failed for ${courseName}:`, message);
-		return c.json({ error: "Scrape failed", message }, 500);
+		console.error(`ChronoGolf scrape failed for ${courseName} (${kind}):`, message);
+		return c.json({ error: "Scrape failed", message, kind }, status);
 	}
 });
 
