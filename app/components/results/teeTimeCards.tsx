@@ -2,7 +2,7 @@
 // Results on phones: one card per tee time instead of a sideways-scrolling table.
 
 import type { TeeTime } from "@/app/types";
-import { austinTime, openSpots } from "@/app/lib/teeTimeFilters";
+import { asOfLabel, austinTime, openSpots } from "@/app/lib/teeTimeFilters";
 import type { CourseMeta } from "@/app/components/results/teeTimeTable";
 
 export function TeeTimeCards({ teeTimes, courseMeta }: { teeTimes: TeeTime[]; courseMeta: Record<string, CourseMeta> }) {
@@ -16,7 +16,10 @@ export function TeeTimeCards({ teeTimes, courseMeta }: { teeTimes: TeeTime[]; co
 						key={`${t.courseKey}-${new Date(t.date).getTime()}-${i}`}
 						className="flex items-center gap-3 rounded-2xl border bg-white px-4 py-4"
 					>
-						<p className="w-[4.75rem] shrink-0 text-[17px] font-bold tabular-nums">{austinTime(new Date(t.date))}</p>
+						<div className="w-[4.75rem] shrink-0">
+							<p className="text-[17px] font-bold tabular-nums">{austinTime(new Date(t.date))}</p>
+							{t.asOf && <p className="text-[11px] leading-tight text-muted-foreground">{asOfLabel(t.asOf)}</p>}
+						</div>
 						<div className="min-w-0 flex-1">
 							<p className="truncate text-[17px] font-medium">{t.courseName}</p>
 							<p className="text-[13px] leading-snug text-muted-foreground">

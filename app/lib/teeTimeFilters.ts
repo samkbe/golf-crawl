@@ -51,6 +51,14 @@ export function austinTime(date: Date): string {
 	}).format(date);
 }
 
+const austinDay = new Intl.DateTimeFormat("en-US", { timeZone: "America/Chicago", month: "short", day: "numeric" });
+
+/** "as of 2:15 PM" in Austin time, with the day when it isn't today ("as of Dec 14, 2:15 PM"). */
+export function asOfLabel(asOf: Date, now = new Date()): string {
+	const day = austinDay.format(asOf);
+	return day === austinDay.format(now) ? `as of ${austinTime(asOf)}` : `as of ${day}, ${austinTime(asOf)}`;
+}
+
 /** Vendors send open spots as text ("4", "2-4", "1 player"); the first number counts. */
 export function openSpots(value: unknown): number {
 	const n = parseInt(String(value ?? "").trim(), 10);

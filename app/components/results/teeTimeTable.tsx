@@ -1,10 +1,11 @@
 "use client";
-// Results on desktop (md and up): one row per tee time, with "City · N mi" under the course.
+// Results on desktop (md and up): one row per tee time, with "City · N mi" under the course
+// and when the time was last checked ("as of 2:15 PM") under the time.
 // Rows arrive already filtered and sorted (see app/lib/teeTimeFilters.ts).
 
 import type { Ref } from "react";
 import type { TeeTime } from "@/app/types";
-import { austinTime, openSpots } from "@/app/lib/teeTimeFilters";
+import { asOfLabel, austinTime, openSpots } from "@/app/lib/teeTimeFilters";
 import { BookLink } from "@/app/components/results/teeTimeCards";
 
 export type CourseMeta = { city: string; miles: number };
@@ -49,8 +50,11 @@ export function TeeTimeTable({
 											</p>
 										)}
 									</td>
-									<td className="whitespace-nowrap px-5 py-3 tabular-nums">
-										{weekday.format(date)} {austinTime(date)}
+									<td className="whitespace-nowrap px-5 py-3">
+										<p className="tabular-nums">
+											{weekday.format(date)} {austinTime(date)}
+										</p>
+										{t.asOf && <p className="text-[13px] text-muted-foreground">{asOfLabel(t.asOf)}</p>}
 									</td>
 									<td className="px-5 py-3 text-center tabular-nums">{openSpots(t.openSlots) || "—"}</td>
 									<td className="px-5 py-3 text-right tabular-nums">

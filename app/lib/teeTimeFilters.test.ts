@@ -1,6 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { TeeTime } from "@/app/types";
 import {
+	asOfLabel,
 	DEFAULT_FILTERS,
 	applyFilters,
 	austinTime,
@@ -86,5 +87,20 @@ describe("chip labels", () => {
 	it("reads the first number of an open-spots string", () => {
 		expect(openSpots("2-4")).toBe(2);
 		expect(openSpots(undefined)).toBe(0);
+	});
+});
+
+describe("asOfLabel", () => {
+	// 2:15 PM in Austin on Dec 16 (UTC-6).
+	const now = new Date("2026-12-16T20:15:00Z");
+	it("shows just the time for today in Austin", () => {
+		expect(asOfLabel(new Date("2026-12-16T19:05:00Z"), now)).toBe("as of 1:05 PM");
+	});
+	it("adds the day when the data is from an earlier day", () => {
+		expect(asOfLabel(new Date("2026-12-14T15:30:00Z"), now)).toBe("as of Dec 14, 9:30 AM");
+	});
+	it("uses Austin's day, not UTC's", () => {
+		// 11:30 PM Dec 15 in Austin is already Dec 16 in UTC.
+		expect(asOfLabel(new Date("2026-12-16T05:30:00Z"), now)).toBe("as of Dec 15, 11:30 PM");
 	});
 });

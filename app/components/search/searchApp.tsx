@@ -283,7 +283,7 @@ export function SearchApp({ initial }: { initial: SearchState }) {
 
 	return (
 		<div className="min-h-dvh md:mx-auto md:max-w-[1400px] md:px-6">
-			<SearchHeader state={DEFAULT_STATE} />
+			<SearchHeader />
 
 			<div className="md:flex md:items-start md:gap-6">
 				{/* ---------- Search: map + controls ---------- */}
