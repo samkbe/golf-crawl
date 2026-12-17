@@ -1,5 +1,8 @@
 "use client";
-// The row over the top of the map: "near me", then one chip per preset city.
+// "Near me", then one chip per preset city. Two layouts:
+//   overlay: a row over the top of the map that swipes sideways (phones)
+//   inline:  a "Near" group at the top of the search card that wraps onto more
+//            lines, so nothing needs a sideways scroll (desktop)
 
 import { LocateFixedIcon } from "lucide-react";
 import type { Region } from "@/app/data/locations";
@@ -10,20 +13,28 @@ export function CityChips({
 	activeSlug,
 	onPick,
 	onLocate,
+	layout,
+	className,
 }: {
 	regions: Region[];
 	activeSlug: string | null;
 	onPick: (region: Region) => void;
 	onLocate: () => void;
+	layout: "overlay" | "inline";
+	className?: string;
 }) {
-	const chip = "flex h-11 shrink-0 items-center justify-center rounded-xl border text-[15px] font-medium shadow-sm transition-colors";
-	return (
-		<div className="absolute inset-x-0 top-0 z-10 flex gap-2 overflow-x-auto p-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+	const inline = layout === "inline";
+	const chip = cn(
+		"flex shrink-0 items-center justify-center rounded-xl border text-[15px] font-medium transition-colors",
+		inline ? "h-10" : "h-11 shadow-sm"
+	);
+	const buttons = (
+		<>
 			<button
 				type="button"
 				onClick={onLocate}
 				aria-label="Search near me"
-				className={cn(chip, "w-11 bg-white hover:bg-neutral-50")}
+				className={cn(chip, inline ? "w-10" : "w-11", "bg-white hover:bg-neutral-50")}
 			>
 				<LocateFixedIcon className="size-5" />
 			</button>
@@ -47,6 +58,27 @@ export function CityChips({
 					</button>
 				);
 			})}
+		</>
+	);
+
+	if (inline) {
+		return (
+			<div className={className}>
+				<p className="mb-2.5 text-[15px] text-muted-foreground">Near</p>
+				<div className="flex flex-wrap gap-2" role="group" aria-label="Near">
+					{buttons}
+				</div>
+			</div>
+		);
+	}
+	return (
+		<div
+			className={cn(
+				"absolute inset-x-0 top-0 z-10 flex gap-2 overflow-x-auto p-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden",
+				className
+			)}
+		>
+			{buttons}
 		</div>
 	);
 }
