@@ -1,0 +1,418 @@
+{
+	"rows": [
+		{
+			"course": "Jimmy Clay Golf Course",
+			"date": "12/18/2026",
+			"time": "3:10 pm",
+			"openSlots": "2"
+		},
+		{
+			"course": "Jimmy Clay Golf Course",
+			"date": "12/18/2026",
+			"time": "3:40 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Jimmy Clay Golf Course",
+			"date": "12/18/2026",
+			"time": "3:50 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Jimmy Clay Golf Course",
+			"date": "12/18/2026",
+			"time": "4:00 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Jimmy Clay Golf Course",
+			"date": "12/18/2026",
+			"time": "4:10 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Jimmy Clay Golf Course",
+			"date": "12/18/2026",
+			"time": "4:20 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Jimmy Clay Golf Course",
+			"date": "12/18/2026",
+			"time": "4:30 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Jimmy Clay Golf Course",
+			"date": "12/18/2026",
+			"time": "4:40 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Jimmy Clay Golf Course",
+			"date": "12/18/2026",
+			"time": "4:50 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Jimmy Clay Golf Course",
+			"date": "12/18/2026",
+			"time": "5:00 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Jimmy Clay Golf Course",
+			"date": "12/18/2026",
+			"time": "5:10 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Jimmy Clay Golf Course",
+			"date": "12/18/2026",
+			"time": "5:20 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Jimmy Clay Golf Course",
+			"date": "12/18/2026",
+			"time": "5:30 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Jimmy Clay Golf Course",
+			"date": "12/18/2026",
+			"time": "5:40 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Jimmy Clay Golf Course",
+			"date": "12/18/2026",
+			"time": "5:50 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Jimmy Clay Golf Course",
+			"date": "12/18/2026",
+			"time": "6:00 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Jimmy Clay Golf Course",
+			"date": "12/18/2026",
+			"time": "6:10 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Jimmy Clay Golf Course",
+			"date": "12/18/2026",
+			"time": "6:20 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Jimmy Clay Golf Course",
+			"date": "12/18/2026",
+			"time": "6:30 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Roy Kizer Golf Course",
+			"date": "12/18/2026",
+			"time": "3:21 pm",
+			"openSlots": "3"
+		},
+		{
+			"course": "Roy Kizer Golf Course",
+			"date": "12/18/2026",
+			"time": "3:41 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Roy Kizer Golf Course",
+			"date": "12/18/2026",
+			"time": "3:51 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Roy Kizer Golf Course",
+			"date": "12/18/2026",
+			"time": "4:01 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Roy Kizer Golf Course",
+			"date": "12/18/2026",
+			"time": "4:11 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Roy Kizer Golf Course",
+			"date": "12/18/2026",
+			"time": "4:21 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Roy Kizer Golf Course",
+			"date": "12/18/2026",
+			"time": "4:31 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Roy Kizer Golf Course",
+			"date": "12/18/2026",
+			"time": "4:41 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Roy Kizer Golf Course",
+			"date": "12/18/2026",
+			"time": "4:51 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Roy Kizer Golf Course",
+			"date": "12/18/2026",
+			"time": "5:01 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Roy Kizer Golf Course",
+			"date": "12/18/2026",
+			"time": "5:11 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Roy Kizer Golf Course",
+			"date": "12/18/2026",
+			"time": "5:21 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Roy Kizer Golf Course",
+			"date": "12/18/2026",
+			"time": "5:31 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Roy Kizer Golf Course",
+			"date": "12/18/2026",
+			"time": "5:41 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Roy Kizer Golf Course",
+			"date": "12/18/2026",
+			"time": "5:51 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Roy Kizer Golf Course",
+			"date": "12/18/2026",
+			"time": "6:01 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Roy Kizer Golf Course",
+			"date": "12/18/2026",
+			"time": "6:11 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Roy Kizer Golf Course",
+			"date": "12/18/2026",
+			"time": "6:21 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Roy Kizer Golf Course",
+			"date": "12/18/2026",
+			"time": "6:31 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Morris Williams Golf Course",
+			"date": "12/18/2026",
+			"time": "3:40 pm",
+			"openSlots": "2"
+		},
+		{
+			"course": "Morris Williams Golf Course",
+			"date": "12/18/2026",
+			"time": "3:50 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Morris Williams Golf Course",
+			"date": "12/18/2026",
+			"time": "4:00 pm",
+			"openSlots": "2"
+		},
+		{
+			"course": "Morris Williams Golf Course",
+			"date": "12/18/2026",
+			"time": "4:10 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Morris Williams Golf Course",
+			"date": "12/18/2026",
+			"time": "4:20 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Morris Williams Golf Course",
+			"date": "12/18/2026",
+			"time": "4:30 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Morris Williams Golf Course",
+			"date": "12/18/2026",
+			"time": "4:40 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Morris Williams Golf Course",
+			"date": "12/18/2026",
+			"time": "4:50 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Morris Williams Golf Course",
+			"date": "12/18/2026",
+			"time": "5:00 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Morris Williams Golf Course",
+			"date": "12/18/2026",
+			"time": "5:10 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Morris Williams Golf Course",
+			"date": "12/18/2026",
+			"time": "5:20 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Morris Williams Golf Course",
+			"date": "12/18/2026",
+			"time": "5:30 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Lions Municipal Golf Course",
+			"date": "12/18/2026",
+			"time": "3:20 pm",
+			"openSlots": "2"
+		},
+		{
+			"course": "Lions Municipal Golf Course",
+			"date": "12/18/2026",
+			"time": "3:40 pm",
+			"openSlots": "2"
+		},
+		{
+			"course": "Lions Municipal Golf Course",
+			"date": "12/18/2026",
+			"time": "3:50 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Lions Municipal Golf Course",
+			"date": "12/18/2026",
+			"time": "4:00 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Lions Municipal Golf Course",
+			"date": "12/18/2026",
+			"time": "4:10 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Lions Municipal Golf Course",
+			"date": "12/18/2026",
+			"time": "4:20 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Lions Municipal Golf Course",
+			"date": "12/18/2026",
+			"time": "4:30 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Lions Municipal Golf Course",
+			"date": "12/18/2026",
+			"time": "4:40 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Lions Municipal Golf Course",
+			"date": "12/18/2026",
+			"time": "4:50 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Lions Municipal Golf Course",
+			"date": "12/18/2026",
+			"time": "5:00 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Lions Municipal Golf Course",
+			"date": "12/18/2026",
+			"time": "5:10 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Lions Municipal Golf Course",
+			"date": "12/18/2026",
+			"time": "5:20 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Lions Municipal Golf Course",
+			"date": "12/18/2026",
+			"time": "5:30 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Lions Municipal Golf Course",
+			"date": "12/18/2026",
+			"time": "5:40 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Lions Municipal Golf Course",
+			"date": "12/18/2026",
+			"time": "5:50 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Lions Municipal Golf Course",
+			"date": "12/18/2026",
+			"time": "6:00 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Lions Municipal Golf Course",
+			"date": "12/18/2026",
+			"time": "6:10 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Lions Municipal Golf Course",
+			"date": "12/18/2026",
+			"time": "6:20 pm",
+			"openSlots": "4"
+		},
+		{
+			"course": "Lions Municipal Golf Course",
+			"date": "12/18/2026",
+			"time": "6:30 pm",
+			"openSlots": "4"
+		}
+	]
+}

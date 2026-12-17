@@ -17,8 +17,8 @@ const TIERS: Record<RefreshProfile, [maxDayOffset: number, intervalMs: number][]
 	],
 	expensive: [
 		[1, 30 * MIN],
-		[6, 3 * HOUR],
-		[13, 12 * HOUR],
+		[6, 2 * HOUR],
+		[13, 6 * HOUR],
 	],
 };
 
@@ -26,7 +26,7 @@ const TIERS: Record<RefreshProfile, [maxDayOffset: number, intervalMs: number][]
 export const QUIET_HOURS = [0, 6] as const;
 /** Quiet hours stretch each interval by this factor... */
 const QUIET_FACTOR = 4;
-/** ...up to this, but never shorten one that is already longer (the 6 h and 12 h tiers stay as they are). */
+/** ...up to this, but never shorten one that is already longer (the 6 h tier stays as it is). */
 const QUIET_CAP_MS = 4 * HOUR;
 
 /** Whether `now` falls in QUIET_HOURS in `timezone`. */

@@ -2,8 +2,10 @@ import { describe, expect, it, vi } from "vitest";
 import { runScrape } from "../runner";
 import chronoForestCreek from "./__fixtures__/chronogolf-forestcreek.json";
 import ezlinksBlocked from "./__fixtures__/ezlinks-blocked.json";
+import golfAtxRows from "./__fixtures__/golfatx-2026-12-18.json";
 import { chronogolf } from "./chronogolf";
 import { ezlinks } from "./ezlinks";
+import { golfatx } from "./golfatx";
 
 const DATE = "2026-12-14";
 const TZ = "America/Chicago";
@@ -68,6 +70,47 @@ describe("ezlinks adapter (via browser service)", () => {
 		const fetch = serviceFetch({ teeTimes: [{ date: "2026-12-14T15:00:00.000Z", openSlots: "0", price: 49 }] });
 		const { teeTimes } = await runScrape(ezlinks, { config: starRanch, date: DATE, timezone: TZ }, { fetch, browserService });
 		expect(teeTimes).toEqual([]);
+	});
+});
+
+describe("golfatx adapter (via browser service)", () => {
+	const run = (body: unknown) => {
+		const fetch = serviceFetch(body);
+		const input = { config: { site: "txaustinweb" }, date: "2026-12-18", timezone: TZ };
+		return { fetch, result: runScrape(golfatx, input, { fetch, browserService, maxAttempts: 1 }) };
+	};
+	const row = { course: "Lions Municipal Golf Course", date: "12/18/2026", time: "12:05 pm", openSlots: "2" };
+
+	it("splits one scrape into the four courses", async () => {
+		const { fetch, result } = run(golfAtxRows);
+		const { teeTimes, offDate } = await result;
+		expect(String(fetch.mock.calls[0]![0])).toBe("https://browser.example.test/scrape-golfatx");
+		expect(JSON.parse(String(fetch.mock.calls[0]![1]?.body))).toEqual({ date: "2026-12-18" });
+		expect(teeTimes).toHaveLength(golfAtxRows.rows.length);
+		expect(offDate).toBe(0);
+		expect(new Set(teeTimes.map((t) => t.courseKey))).toEqual(
+			new Set(["lions", "jimmyClay", "royKizer", "morrisWilliams"])
+		);
+	});
+
+	it("converts local 12-hour times", async () => {
+		const times = ["12:05 pm", "3:10 pm", "7:00 am"].map((time) => ({ ...row, time }));
+		const { teeTimes } = await run({ rows: times }).result;
+		expect(teeTimes.map((t) => t.startsAt.toISOString())).toEqual([
+			"2026-12-18T18:05:00.000Z",
+			"2026-12-18T21:10:00.000Z",
+			"2026-12-18T13:00:00.000Z",
+		]);
+		expect(teeTimes[0]).toMatchObject({ courseKey: "lions", holes: 18, minPlayers: 1, maxPlayers: 2 });
+	});
+
+	it("accepts a day with nothing open and drops full tee times", async () => {
+		expect((await run({ rows: [] }).result).teeTimes).toEqual([]);
+		expect((await run({ rows: [{ ...row, openSlots: "0" }] }).result).teeTimes).toEqual([]);
+	});
+
+	it("fails on an unknown course instead of dropping it", async () => {
+		await expect(run({ rows: [{ ...row, course: "Lions Golf" }] }).result).rejects.toMatchObject({ kind: "schema" });
 	});
 });
 
