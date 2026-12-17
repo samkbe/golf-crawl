@@ -14,6 +14,8 @@ export interface TeeTime {
 	price?: number;
 	golfAtxKey?: string;
 	courseKey?: string;
+	/** When this tee time was last checked: the worker's last refresh, or the live scrape. */
+	asOf?: Date;
 }
 
 export type Platform =

@@ -55,6 +55,7 @@ export function useTeeTimeStream() {
 											...event.teeTimes.map((tt) => ({
 												...tt,
 												date: new Date(tt.date),
+												asOf: tt.asOf ? new Date(tt.asOf) : undefined,
 												courseKey: event.key,
 											})),
 										]

@@ -1,8 +1,10 @@
 "use client";
+// Per-course status chips, behind the results' "Details" toggle. Tap a course with
+// tee times to hide or show its rows.
 import { CheckIcon, Loader2Icon, XIcon } from "lucide-react";
 import type { CourseStatus } from "@/app/types";
 
-const chipBase = "flex items-center gap-1.5 rounded-xl border px-3 py-1 text-sm";
+const chipBase = "flex min-h-9 items-center gap-1.5 rounded-xl border px-3 py-1 text-[13px]";
 
 export function CourseProgress({
 	courses,
@@ -22,14 +24,9 @@ export function CourseProgress({
 	const tracked = courses.filter((course) => statuses[course.key]);
 	if (tracked.length === 0) return null;
 
-	const finished = tracked.filter((course) => statuses[course.key] !== "loading").length;
-
 	return (
-		<div className="rounded-md mb-4 w-full p-4 bg-white/50 backdrop-blur-md">
-			<h2 className="font-bold">
-				{pending ? `Checking courses (${finished}/${tracked.length})` : "Courses"}
-			</h2>
-			<ul className="flex flex-wrap gap-2 mt-3">
+		<div className="pt-3" aria-busy={pending}>
+			<ul className="flex flex-wrap gap-2">
 				{tracked.map(({ title, key }) => {
 					const status = statuses[key];
 					const count = counts[key] ?? 0;

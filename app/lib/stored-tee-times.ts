@@ -17,6 +17,7 @@ export function toTeeTimes(snapshot: CourseSnapshot): TeeTime[] {
 		openSlots: String(t.maxPlayers),
 		price: t.priceCents === null ? undefined : t.priceCents / 100,
 		bookingLink: t.bookingUrl ?? undefined,
+		asOf: snapshot.refreshedAt ?? undefined,
 	}));
 }
 

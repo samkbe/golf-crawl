@@ -85,7 +85,9 @@ export async function POST(req: Request) {
 									course.platform === "golfatx"
 										? await course.fetchFunction(dateString, activeBrowser, course.key)
 										: await course.fetchFunction(dateString, activeBrowser);
-								send({ type: "course", key: course.key, status: "done", teeTimes: result ?? [] });
+								const asOf = new Date();
+								const teeTimes = (result ?? []).map((t) => ({ ...t, asOf }));
+								send({ type: "course", key: course.key, status: "done", teeTimes });
 							} catch {
 								send({ type: "course", key: course.key, status: "failed" });
 							}

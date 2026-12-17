@@ -18,10 +18,13 @@
 		--popover-foreground: 0 0% 3.9%;
 		--primary: 144 39% 25%;
 		--primary-foreground: 0 0% 98%;
+		--primary-hover: 145 41% 21%; /* #1F4A31 */
+		--primary-tint: 137 21% 93%; /* #EAF1EC: selected date chip, active filter chip */
+		--track: 142 14% 85%; /* #D3DED7: slider and progress track */
 		--secondary: 0 0% 96.1%;
 		--secondary-foreground: 0 0% 9%;
 		--muted: 0 0% 96.1%;
-		--muted-foreground: 0 0% 45.1%;
+		--muted-foreground: 0 0% 42%; /* #6B6B6B: 4.5:1 on the cream background */
 		--accent: 0 0% 96.1%;
 		--accent-foreground: 0 0% 9%;
 		--destructive: 0 84.2% 60.2%;
