@@ -24,7 +24,8 @@ const CENTRAL = "America/Chicago";
  * Only the cheap HTTP vendors (ForeUp, TeeItUp, GolfBack) are active. EzLinks and
  * ChronoGolf have adapters but are paused: they sit behind Cloudflare and a paid proxy,
  * so for now they are scraped only when someone searches, by the existing Next code.
- * Club Prophet, Golf ATX and GolfWithAccess aren't in the database at all yet.
+ * Golf ATX starts paused too, until its proxy usage is approved; activate it by hand.
+ * Club Prophet and GolfWithAccess aren't in the database at all yet.
  * lat/lng are filled in by the onboarding tool.
  */
 export const seedTargets: SeedTarget[] = [
@@ -107,5 +108,18 @@ export const seedTargets: SeedTarget[] = [
 		refreshProfile: "expensive",
 		status: "paused",
 		courses: [{ slug: "forestCreek", name: "Forest Creek", city: "Round Rock", state: "TX" }],
+	},
+	{
+		vendor: "golfatx",
+		config: { site: "txaustinweb" },
+		timezone: CENTRAL,
+		refreshProfile: "expensive",
+		status: "paused",
+		courses: [
+			{ slug: "lions", name: "Lions", city: "Austin", state: "TX", vendorCourseKey: "lions" },
+			{ slug: "jimmyClay", name: "Jimmy Clay", city: "Austin", state: "TX", vendorCourseKey: "jimmyClay" },
+			{ slug: "royKizer", name: "Roy Kizer", city: "Austin", state: "TX", vendorCourseKey: "royKizer" },
+			{ slug: "morrisWilliams", name: "Morris Williams", city: "Austin", state: "TX", vendorCourseKey: "morrisWilliams" },
+		],
 	},
 ];

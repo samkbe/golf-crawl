@@ -5,7 +5,7 @@ import type { Vendor } from "./types";
 export interface ScrapeContext {
 	fetch: typeof globalThis.fetch;
 	signal?: AbortSignal;
-	/** Where browser vendors (EzLinks, ChronoGolf) send their requests. Unused by HTTP vendors. */
+	/** Where browser vendors (EzLinks, ChronoGolf, Golf ATX) send their requests. Unused by HTTP vendors. */
 	browserService?: BrowserServiceConfig;
 }
 

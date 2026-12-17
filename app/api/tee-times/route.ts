@@ -31,7 +31,7 @@ export async function POST(req: Request) {
 		dateString,
 		selectedCourses.map((course) => course.key)
 	);
-	const coursesToScrape = selectedCourses.filter((course) => !stored.has(course.key));
+	const coursesToScrape = selectedCourses.filter((course) => !stored.teeTimes.has(course.key) && !stored.unavailable.has(course.key));
 
 	// Groups courses by platform to avoid rate limits on the same domain
 	const groups = new Map<Platform, typeof coursesToScrape>();
@@ -55,9 +55,10 @@ export async function POST(req: Request) {
 				}
 			};
 
-			for (const [key, teeTimes] of stored) {
+			for (const [key, teeTimes] of stored.teeTimes) {
 				send({ type: "course", key, status: "done", teeTimes });
 			}
+			for (const key of stored.unavailable) send({ type: "course", key, status: "failed" });
 
 			let browser: Awaited<ReturnType<typeof launchBrowser>> | undefined;
 			try {
