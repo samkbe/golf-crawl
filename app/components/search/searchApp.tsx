@@ -70,6 +70,7 @@ export function SearchApp({ initial }: { initial: SearchState }) {
 	const [view, setView] = useState<"search" | "results">("search"); // phones only
 	const [searchedFor, setSearchedFor] = useState<SearchedFor | null>(null);
 	const [coursesOpen, setCoursesOpen] = useState(false);
+	const [panelCollapsed, setPanelCollapsed] = useState(false); // phones only
 	const [dateOpen, setDateOpen] = useState(false);
 	const [searchAfterDate, setSearchAfterDate] = useState(false);
 	const [filters, setFilters] = useState<Filters>(DEFAULT_FILTERS);
@@ -280,6 +281,8 @@ export function SearchApp({ initial }: { initial: SearchState }) {
 			onShowAustin={() => pickRegion(findRegion("austin")!)}
 			onFind={find}
 			today={today}
+			collapsed={panelCollapsed}
+			onExpand={() => setPanelCollapsed(false)}
 		/>
 	);
 
@@ -317,7 +320,16 @@ export function SearchApp({ initial }: { initial: SearchState }) {
 
 					{/* Phones: a bottom sheet overlapping the map. Desktop: a card under it. */}
 					<div className="relative z-10 -mt-3.5 shrink-0 rounded-t-[20px] bg-white px-5 pb-[max(20px,env(safe-area-inset-bottom))] pt-2 shadow-[0_-4px_16px_rgba(0,0,0,0.06)] md:mt-0 md:rounded-2xl md:border md:p-6 md:shadow-none">
-						<div aria-hidden className="mx-auto mb-5 h-1 w-10 rounded-full bg-neutral-300 md:hidden" />
+						{/* Phones: tap the handle to minimize the panel to its summary and Find button. */}
+						<button
+							type="button"
+							onClick={() => setPanelCollapsed((c) => !c)}
+							aria-expanded={!panelCollapsed}
+							aria-label={panelCollapsed ? "Show search options" : "Hide search options"}
+							className="-mt-2 mb-2 flex h-8 w-full items-center justify-center md:hidden"
+						>
+							<span className="h-1 w-10 rounded-full bg-neutral-300" />
+						</button>
 						{isDesktop && coursesOpen ? (
 							courseList
 						) : (
