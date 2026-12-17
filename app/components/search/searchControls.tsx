@@ -2,14 +2,19 @@
 // Everything under the map: radius slider, "When" date chips, the courses row
 // (or the "no courses here yet" card), and the Find button.
 // The same component sits in the phone's bottom sheet and the desktop's left card.
+//
+// Phones get a shorter version: no radius slider (drag the circle's handle instead),
+// "When" as one dropdown row, and the whole panel can collapse to a one-line summary
+// so the map gets the room. The Find button is always there. These differences are
+// CSS-only (md: classes), so the first paint matches on every screen size.
 
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import { isSameDay } from "date-fns";
-import { CalendarIcon, ChevronRightIcon, MapPinIcon } from "lucide-react";
+import { CalendarIcon, CheckIcon, ChevronDownIcon, ChevronRightIcon, ChevronUpIcon, MapPinIcon } from "lucide-react";
 import { Slider } from "@/components/ui/slider";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { MAX_RADIUS_MILES, MIN_RADIUS_MILES } from "@/app/data/locations";
-import { chipDate, matchingQuickDate, quickDates } from "@/app/lib/dates";
+import { chipDate, matchingQuickDate, quickDates, shortDate } from "@/app/lib/dates";
 import { cn } from "@/lib/utils";
 
 const chip =
@@ -37,6 +42,8 @@ export function SearchControls({
 	onShowAustin,
 	onFind,
 	today,
+	collapsed,
+	onExpand,
 }: {
 	radiusMiles: number;
 	onRadiusChange: (miles: number) => void;
@@ -54,7 +61,11 @@ export function SearchControls({
 	onFind: () => void;
 	/** The user's "now", or undefined before the page has mounted (dates depend on their clock). */
 	today: Date | undefined;
+	/** Phones: the panel is minimized to a summary line and the Find button. */
+	collapsed: boolean;
+	onExpand: () => void;
 }) {
+	const [whenMenuOpen, setWhenMenuOpen] = useState(false);
 	const chips = today ? quickDates(today) : [];
 	const matched = today ? matchingQuickDate(date, today) : undefined;
 	const otherDate = date && !matched ? date : undefined;
@@ -74,10 +85,95 @@ export function SearchControls({
 
 	const noCourses = inRangeCount === 0;
 	const noneTicked = !noCourses && selectedCount === 0;
+	const dateLabel = matched ? matched.label : date ? shortDate(date) : undefined;
+	// Phones hide these while the panel is collapsed; desktop always shows them.
+	const expandedOnly = collapsed ? "hidden md:flex" : "flex";
+
+	// Phones: "When" as a single row that opens a short list.
+	const whenDropdown = (
+		<Popover open={whenMenuOpen} onOpenChange={setWhenMenuOpen}>
+			<PopoverTrigger asChild>
+				<button
+					type="button"
+					className={cn(
+						"min-h-14 items-center gap-3 rounded-2xl bg-background px-4 py-3 text-left transition-colors hover:bg-neutral-100 md:hidden",
+						expandedOnly
+					)}
+				>
+					<CalendarIcon className="size-5 shrink-0 text-primary" />
+					<span className="flex-1 text-[17px]">
+						<span className="text-muted-foreground">When </span>
+						<span className="font-medium">{dateLabel ?? "Pick a day"}</span>
+					</span>
+					<ChevronDownIcon className="size-5 text-muted-foreground" />
+				</button>
+			</PopoverTrigger>
+			<PopoverContent align="start" className="w-[var(--radix-popover-trigger-width)] p-1.5">
+				<div role="listbox" aria-label="Date">
+					{chips.map((c) => {
+						const selected = Boolean(date && isSameDay(c.date, date));
+						return (
+							<button
+								key={c.id}
+								type="button"
+								role="option"
+								aria-selected={selected}
+								onClick={() => {
+									onPickDate(c.date);
+									setWhenMenuOpen(false);
+								}}
+								className="flex h-12 w-full items-center justify-between rounded-lg px-3 text-[17px] outline-none hover:bg-neutral-100 focus-visible:bg-neutral-100"
+							>
+								{c.label === chipDate(c.date) ? shortDate(c.date) : c.label}
+								{selected && <CheckIcon className="size-5 text-primary" />}
+							</button>
+						);
+					})}
+					<div className="my-1 border-t" />
+					<button
+						type="button"
+						onClick={() => {
+							setWhenMenuOpen(false);
+							datePicker.onOpenChange(true);
+						}}
+						className="flex h-12 w-full items-center justify-between rounded-lg px-3 text-[17px] outline-none hover:bg-neutral-100 focus-visible:bg-neutral-100"
+					>
+						<span className="flex items-center gap-2">
+							<CalendarIcon className="size-[18px]" />
+							{otherDate ? shortDate(otherDate) : "Pick a date…"}
+						</span>
+						{otherDate && <CheckIcon className="size-5 text-primary" />}
+					</button>
+				</div>
+			</PopoverContent>
+		</Popover>
+	);
 
 	return (
-		<div className="flex flex-col gap-6">
-			<div>
+		<div className="flex flex-col gap-4 md:gap-6">
+			{/* Phones, collapsed: one line saying what will be searched; tap to open the panel. */}
+			{collapsed && (
+				<button
+					type="button"
+					onClick={onExpand}
+					className="flex min-h-12 items-center gap-2 rounded-2xl bg-background px-4 py-2.5 text-left text-[17px] md:hidden"
+				>
+					<span className="flex-1 truncate">
+						<span className="font-medium">{dateLabel ?? "Pick a day"}</span>
+						{!noCourses && (
+							<span className="text-muted-foreground">
+								{" "}
+								· {selectedCount} {selectedCount === 1 ? "course" : "courses"}
+							</span>
+						)}
+					</span>
+					<span className="flex items-center gap-1 text-[15px] font-medium text-primary">
+						Change <ChevronUpIcon className="size-4" />
+					</span>
+				</button>
+			)}
+
+			<div className="hidden md:block">
 				<div className="mb-4 flex items-baseline justify-between gap-3">
 					<p className="text-[17px]">
 						Within <span className="font-bold">{radiusMiles} miles</span> of {placeLabel}
@@ -96,7 +192,9 @@ export function SearchControls({
 				/>
 			</div>
 
-			<div>
+			{whenDropdown}
+
+			<div className="hidden md:block">
 				<p className="mb-2.5 text-[15px] text-muted-foreground">When</p>
 				<div className="flex gap-2" role="group" aria-label="Date">
 					{chips.map((c) => (
@@ -124,12 +222,15 @@ export function SearchControls({
 			</div>
 
 			{noCourses ? (
-				<NoCoursesHere city={emptyCity} onShowAustin={onShowAustin} />
+				<NoCoursesHere city={emptyCity} onShowAustin={onShowAustin} className={expandedOnly} />
 			) : (
 				<button
 					type="button"
 					onClick={onOpenCourses}
-					className="flex min-h-14 items-center gap-3 rounded-2xl bg-background px-4 py-3 text-left transition-colors hover:bg-neutral-100"
+					className={cn(
+						"min-h-14 items-center gap-3 rounded-2xl bg-background px-4 py-3 text-left transition-colors hover:bg-neutral-100",
+						expandedOnly
+					)}
 				>
 					<span className="flex h-9 min-w-9 items-center justify-center rounded-full bg-primary px-2 text-[15px] font-bold text-primary-foreground">
 						{selectedCount}
@@ -157,9 +258,17 @@ export function SearchControls({
 }
 
 // Shown when the circle holds no courses (Dallas and the other cities, for now).
-function NoCoursesHere({ city, onShowAustin }: { city: string | null; onShowAustin: () => void }) {
+function NoCoursesHere({
+	city,
+	onShowAustin,
+	className,
+}: {
+	city: string | null;
+	onShowAustin: () => void;
+	className?: string;
+}) {
 	return (
-		<div className="flex gap-3 rounded-2xl border border-dashed border-neutral-300 bg-background p-4">
+		<div className={cn("gap-3 rounded-2xl border border-dashed border-neutral-300 bg-background p-4", className)}>
 			<MapPinIcon className="mt-0.5 size-5 shrink-0 text-primary" />
 			<div className="text-[15px]">
 				<p className="text-[17px] font-semibold">{city ? `No ${city} courses yet` : "No courses here yet"}</p>
