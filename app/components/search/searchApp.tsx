@@ -305,13 +305,34 @@ export function SearchApp({ initial }: { initial: SearchState }) {
 							onCenterChange={moveCenter}
 							onRadiusChange={setRadiusMiles}
 						/>
-						<CityChips regions={regions} activeSlug={regionSlug} onPick={pickRegion} onLocate={locateMe} />
+						<CityChips
+							layout="overlay"
+							className="md:hidden"
+							regions={regions}
+							activeSlug={regionSlug}
+							onPick={pickRegion}
+							onLocate={locateMe}
+						/>
 					</div>
 
 					{/* Phones: a bottom sheet overlapping the map. Desktop: a card under it. */}
 					<div className="relative z-10 -mt-3.5 shrink-0 rounded-t-[20px] bg-white px-5 pb-[max(20px,env(safe-area-inset-bottom))] pt-2 shadow-[0_-4px_16px_rgba(0,0,0,0.06)] md:mt-0 md:rounded-2xl md:border md:p-6 md:shadow-none">
 						<div aria-hidden className="mx-auto mb-5 h-1 w-10 rounded-full bg-neutral-300 md:hidden" />
-						{isDesktop && coursesOpen ? courseList : controls}
+						{isDesktop && coursesOpen ? (
+							courseList
+						) : (
+							<>
+								<CityChips
+									layout="inline"
+									className="mb-6 hidden md:block"
+									regions={regions}
+									activeSlug={regionSlug}
+									onPick={pickRegion}
+									onLocate={locateMe}
+								/>
+								{controls}
+							</>
+						)}
 					</div>
 				</section>
 
