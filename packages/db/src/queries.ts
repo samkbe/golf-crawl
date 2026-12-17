@@ -1,4 +1,4 @@
-import { dayDiff, isQuietHours, localToday, refreshIntervalMs } from "@golf-crawl/core";
+import { dayDiff, isQuietHours, localToday, refreshIntervalMs, type Vendor } from "@golf-crawl/core";
 import { and, asc, eq, gt, inArray, max } from "drizzle-orm";
 import type { AnyDb } from "./snapshot";
 import { courses, fetchTargets, scrapeRuns, teeTimes } from "./schema";
@@ -33,11 +33,23 @@ export async function lastAttempts(db: AnyDb, since: Date): Promise<Map<string, 
 	return new Map(rows.filter((r) => r.at).map((r) => [`${r.targetId}|${r.localDate}`, r.at!]));
 }
 
+/** Targets with a blocked run since `since`. */
+export async function recentlyBlocked(db: AnyDb, since: Date): Promise<Set<string>> {
+	const rows = await db
+		.selectDistinct({ targetId: scrapeRuns.targetId })
+		.from(scrapeRuns)
+		.where(and(eq(scrapeRuns.status, "blocked"), gt(scrapeRuns.startedAt, since)));
+	return new Set(rows.map((r) => r.targetId));
+}
+
 export type CourseSnapshot = {
 	slug: string;
 	name: string;
 	timezone: string;
 	refreshProfile: "standard" | "expensive";
+	vendor: Vendor;
+	/** Whether the worker is scraping this course. */
+	active: boolean;
 	/** When this course's data for the date was last refreshed successfully; null if never. */
 	refreshedAt: Date | null;
 	teeTimes: {
@@ -62,6 +74,8 @@ export async function getTeeTimes(db: AnyDb, localDate: string, slugs: string[])
 			bookingUrl: courses.bookingUrl,
 			timezone: fetchTargets.timezone,
 			refreshProfile: fetchTargets.refreshProfile,
+			vendor: fetchTargets.vendor,
+			status: fetchTargets.status,
 		})
 		.from(courses)
 		.innerJoin(fetchTargets, eq(fetchTargets.id, courses.targetId))
@@ -101,6 +115,8 @@ export async function getTeeTimes(db: AnyDb, localDate: string, slugs: string[])
 		name: c.name,
 		timezone: c.timezone,
 		refreshProfile: c.refreshProfile,
+		vendor: c.vendor,
+		active: c.status === "active",
 		refreshedAt: refreshedAt.get(c.targetId) ?? null,
 		teeTimes: rows
 			.filter((r) => r.courseId === c.id)

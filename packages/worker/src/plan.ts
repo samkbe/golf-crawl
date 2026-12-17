@@ -8,6 +8,19 @@ export type DueJob = { targetId: string; vendor: Vendor; localDate: string; dayO
 /** Cron fires roughly every minute; without slack a 15-minute interval would drift to 16. */
 const SLACK_MS = 45_000;
 
+/** Leaves out targets still cooling down after a block, so they aren't re-queued every minute. */
+export async function withoutCoolingDown<T extends PlanTarget>(
+	targets: T[],
+	cooldownMs: (vendor: Vendor) => number | undefined,
+	blockedSince: (since: Date) => Promise<Set<string>>,
+	now: Date = new Date()
+): Promise<T[]> {
+	const cooldowns = new Set(targets.map((t) => cooldownMs(t.vendor)).filter((ms) => ms !== undefined));
+	const blocked = new Map<number, Set<string>>();
+	for (const ms of cooldowns) blocked.set(ms, await blockedSince(new Date(now.getTime() - ms)));
+	return targets.filter((t) => !blocked.get(cooldownMs(t.vendor) ?? -1)?.has(t.id));
+}
+
 /**
  * Decides which (target, date) pairs need a scrape now. A pair is due when its last attempt,
  * successful or not, is older than its tier's interval. Counting failures too means a broken
@@ -19,7 +32,7 @@ const SLACK_MS = 45_000;
 export function planDue(targets: PlanTarget[], lastAttemptAt: Map<string, Date>, now: Date = new Date()): DueJob[] {
 	const due: DueJob[] = [];
 	for (const target of targets) {
-		if (!getAdapter(target.vendor)) continue; // Still scraped by the Next app (Club Prophet, Golf ATX, GolfWithAccess).
+		if (!getAdapter(target.vendor)) continue; // Still scraped by the Next app (Club Prophet, GolfWithAccess).
 		const today = localToday(target.timezone, now);
 		const quiet = isQuietHours(target.timezone, now);
 		for (let dayOffset = 0; dayOffset < HORIZON_DAYS; dayOffset++) {

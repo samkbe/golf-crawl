@@ -1,8 +1,13 @@
 import { ScrapeError, getAdapter, runScrape, type RunOptions } from "@golf-crawl/core";
-import { getTarget, recordFailure, replaceSnapshot, type AnyDb, type FailureStatus } from "@golf-crawl/db";
+import { getTarget, recentlyBlocked, recordFailure, replaceSnapshot, type AnyDb, type FailureStatus } from "@golf-crawl/db";
 import { log } from "./log";
 
 export type ScrapeJobData = { targetId: string; localDate: string };
+
+export type JobOptions = RunOptions & {
+	/** Skip the job if this target was blocked within this time. */
+	blockCooldownMs?: number;
+};
 
 export type JobOutcome =
 	| { status: "ok"; count: number; unmatched: number; offDate: number; attempts: number; durationMs: number }
@@ -14,12 +19,17 @@ export type JobOutcome =
  * returned, not thrown: the runner already retried, and the planner will try again on the
  * next cycle. Only infrastructure errors (e.g. the database) throw.
  */
-export async function handleScrapeJob(db: AnyDb, job: ScrapeJobData, options: RunOptions = {}): Promise<JobOutcome> {
+export async function handleScrapeJob(db: AnyDb, job: ScrapeJobData, options: JobOptions = {}): Promise<JobOutcome> {
 	const target = await getTarget(db, job.targetId);
 	if (!target) return { status: "skipped", reason: "target not found" };
 	if (target.status !== "active") return { status: "skipped", reason: `target is ${target.status}` };
 
 	const startedAt = new Date();
+	if (options.blockCooldownMs) {
+		const blocked = await recentlyBlocked(db, new Date(startedAt.getTime() - options.blockCooldownMs));
+		if (blocked.has(target.id)) return { status: "skipped", reason: "cooling down after a block" };
+	}
+
 	const base = { targetId: target.id, localDate: job.localDate, startedAt };
 	const adapter = getAdapter(target.vendor);
 
@@ -55,7 +65,7 @@ export async function handleScrapeJob(db: AnyDb, job: ScrapeJobData, options: Ru
 }
 
 /** Runs the job and emits one structured log line per job, whatever the outcome. */
-export async function handleAndLog(db: AnyDb, job: ScrapeJobData, options?: RunOptions) {
+export async function handleAndLog(db: AnyDb, job: ScrapeJobData, options?: JobOptions) {
 	try {
 		const outcome = await handleScrapeJob(db, job, options);
 		log(outcome.status === "ok" || outcome.status === "skipped" ? "info" : "warn", "scrape", { ...job, ...outcome });

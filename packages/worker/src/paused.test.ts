@@ -6,7 +6,8 @@ import { handleScrapeJob } from "./handler";
 import { planDue } from "./plan";
 
 /** Courses that stay on the old on-demand path: paused in the database, scraped live by the app. */
-const ON_DEMAND = ["starRanch", "greyRock", "lostPines", "forestCreek"];
+const GOLF_ATX = ["lions", "jimmyClay", "royKizer", "morrisWilliams"];
+const ON_DEMAND = ["starRanch", "greyRock", "lostPines", "forestCreek", ...GOLF_ATX];
 
 describe("paused (on-demand) courses", () => {
 	let t: Awaited<ReturnType<typeof createTestDb>>;
@@ -15,7 +16,7 @@ describe("paused (on-demand) courses", () => {
 	});
 	afterAll(() => t.close());
 
-	it("seeds EzLinks and ChronoGolf as paused, everything else active", async () => {
+	it("seeds EzLinks, ChronoGolf and Golf ATX as paused, everything else active", async () => {
 		const rows = await t.db
 			.select({ slug: courses.slug, vendor: fetchTargets.vendor, status: fetchTargets.status })
 			.from(courses)
@@ -64,6 +65,8 @@ describe("isSnapshotFresh", () => {
 		name: "Riverside",
 		timezone: "America/Chicago",
 		refreshProfile: "standard" as const,
+		vendor: "foreup" as const,
+		active: true,
 		refreshedAt: minutesAgo === null ? null : new Date(now.getTime() - minutesAgo * 60_000),
 		teeTimes: [],
 	});
