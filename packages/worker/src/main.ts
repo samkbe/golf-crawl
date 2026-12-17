@@ -97,7 +97,7 @@ for (const vendor of vendors) {
 			async ([job]) => {
 				if (!job) return;
 				try {
-					await handleAndLog(db, job.data, { ...run, browserService, fetch, blockCooldownMs });
+					await handleAndLog(db, job.data, { ...run, browserService, fetch, blockCooldownMs, onlyIfDue: true });
 				} finally {
 					await sleep(gapMs);
 				}

@@ -1,12 +1,18 @@
-import { ScrapeError, getAdapter, runScrape, type RunOptions } from "@golf-crawl/core";
-import { getTarget, recentlyBlocked, recordFailure, replaceSnapshot, type AnyDb, type FailureStatus } from "@golf-crawl/db";
+import { MAX_REFRESH_INTERVAL_MS, ScrapeError, getAdapter, runScrape, type RunOptions } from "@golf-crawl/core";
+import { getTarget, lastAttempts, recentlyBlocked, recordFailure, replaceSnapshot, type AnyDb, type FailureStatus } from "@golf-crawl/db";
 import { log } from "./log";
+import { planDue } from "./plan";
 
 export type ScrapeJobData = { targetId: string; localDate: string };
 
 export type JobOptions = RunOptions & {
 	/** Skip the job if this target was blocked within this time. */
 	blockCooldownMs?: number;
+	/**
+	 * Skip the job if its date no longer needs a scrape. The planner runs every minute and can't see
+	 * a scrape still in progress, so it queues that date again; without this, slow vendors run twice.
+	 */
+	onlyIfDue?: boolean;
 };
 
 export type JobOutcome =
@@ -25,6 +31,11 @@ export async function handleScrapeJob(db: AnyDb, job: ScrapeJobData, options: Jo
 	if (target.status !== "active") return { status: "skipped", reason: `target is ${target.status}` };
 
 	const startedAt = new Date();
+	if (options.onlyIfDue) {
+		const attempts = await lastAttempts(db, new Date(startedAt.getTime() - MAX_REFRESH_INTERVAL_MS));
+		const due = planDue([target], attempts, startedAt).some((d) => d.localDate === job.localDate);
+		if (!due) return { status: "skipped", reason: "not due" };
+	}
 	if (options.blockCooldownMs) {
 		const blocked = await recentlyBlocked(db, new Date(startedAt.getTime() - options.blockCooldownMs));
 		if (blocked.has(target.id)) return { status: "skipped", reason: "cooling down after a block" };
