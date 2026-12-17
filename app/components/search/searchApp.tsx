@@ -13,12 +13,14 @@
 //      change (or re-render) the results already on screen.
 //
 // Phones show one screen at a time: search (map + bottom sheet), then results with
-// an "Edit" link back. From md up, search sits in a 400px left column beside results.
+// an "Edit" link back. Each fills the screen exactly, so the browser never scrolls;
+// only the results list scrolls. From md up, search sits in a 400px left column
+// beside results and the page scrolls normally.
 
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 
-import { SearchHeader } from "@/app/components/search/searchHeader";
+import { SiteHeader } from "@/app/components/siteHeader";
 import { SearchMap, type MapCourse } from "@/app/components/search/searchMap";
 import { CityChips } from "@/app/components/search/cityChips";
 import { SearchControls } from "@/app/components/search/searchControls";
@@ -282,19 +284,19 @@ export function SearchApp({ initial }: { initial: SearchState }) {
 	);
 
 	return (
-		<div className="min-h-dvh md:mx-auto md:max-w-[1400px] md:px-6">
-			<SearchHeader />
+		<div className="flex h-dvh flex-col overflow-hidden md:mx-auto md:block md:h-auto md:min-h-dvh md:max-w-[1400px] md:overflow-visible md:px-6 md:pb-10">
+			<SiteHeader />
 
-			<div className="md:flex md:items-start md:gap-6">
+			<div className="min-h-0 flex-1 md:flex md:items-start md:gap-6">
 				{/* ---------- Search: map + controls ---------- */}
 				<section
 					aria-label="Search"
 					className={cn(
-						"flex h-[calc(100dvh-3.5rem)] min-h-[600px] flex-col md:h-auto md:min-h-0 md:w-[400px] md:shrink-0 md:gap-4",
+						"flex h-full flex-col md:h-auto md:w-[400px] md:shrink-0 md:gap-4",
 						view === "results" && "hidden md:flex"
 					)}
 				>
-					<div className="relative min-h-[260px] flex-1 overflow-hidden bg-[#EEF0EA] md:h-[380px] md:flex-none md:rounded-2xl md:border">
+					<div className="relative min-h-[140px] flex-1 overflow-hidden bg-[#EEF0EA] md:h-[380px] md:flex-none md:rounded-2xl md:border">
 						<SearchMap
 							center={center}
 							radiusMiles={radiusMiles}
@@ -307,7 +309,7 @@ export function SearchApp({ initial }: { initial: SearchState }) {
 					</div>
 
 					{/* Phones: a bottom sheet overlapping the map. Desktop: a card under it. */}
-					<div className="relative z-10 -mt-3.5 rounded-t-[20px] bg-white px-5 pb-[max(20px,env(safe-area-inset-bottom))] pt-2 shadow-[0_-4px_16px_rgba(0,0,0,0.06)] md:mt-0 md:rounded-2xl md:border md:p-6 md:shadow-none">
+					<div className="relative z-10 -mt-3.5 shrink-0 rounded-t-[20px] bg-white px-5 pb-[max(20px,env(safe-area-inset-bottom))] pt-2 shadow-[0_-4px_16px_rgba(0,0,0,0.06)] md:mt-0 md:rounded-2xl md:border md:p-6 md:shadow-none">
 						<div aria-hidden className="mx-auto mb-5 h-1 w-10 rounded-full bg-neutral-300 md:hidden" />
 						{isDesktop && coursesOpen ? courseList : controls}
 					</div>
@@ -316,7 +318,10 @@ export function SearchApp({ initial }: { initial: SearchState }) {
 				{/* ---------- Results ---------- */}
 				<section
 					aria-label="Results"
-					className={cn("min-w-0 flex-1 px-4 pb-8 pt-1 md:px-0 md:pt-0", view === "search" && "hidden md:block")}
+					className={cn(
+						"flex h-full min-w-0 flex-col px-4 pb-[max(12px,env(safe-area-inset-bottom))] pt-1 md:block md:h-auto md:flex-1 md:p-0",
+						view === "search" && "hidden md:block"
+					)}
 				>
 					{searchedFor ? (
 						<ErrorBoundary>
@@ -346,7 +351,6 @@ export function SearchApp({ initial }: { initial: SearchState }) {
 							</p>
 						</div>
 					)}
-					<Footer />
 				</section>
 			</div>
 
@@ -369,28 +373,5 @@ export function SearchApp({ initial }: { initial: SearchState }) {
 				</>
 			)}
 		</div>
-	);
-}
-
-function Footer() {
-	return (
-		<footer className="mt-10 space-y-1 text-center text-[13px] text-muted-foreground">
-			<p>
-				Built by Sam B ·{" "}
-				<a href="mailto:atxteetimessupport@gmail.com" className="underline hover:text-foreground">
-					atxteetimessupport@gmail.com
-				</a>
-			</p>
-			<p>
-				<a
-					href="https://buymeacoffee.com/samkbe"
-					target="_blank"
-					rel="noopener noreferrer"
-					className="inline-flex items-center gap-1 underline hover:text-foreground"
-				>
-					☕ Buy Me a Coffee
-				</a>
-			</p>
-		</footer>
 	);
 }

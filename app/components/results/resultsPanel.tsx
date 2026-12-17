@@ -1,7 +1,8 @@
 "use client";
 // The results side: summary bar (phones), progress, filter chips, then cards
 // (phones) or the table (md and up). Tee times stream in course by course.
-// The list scrolls inside a box sized to the screen, so the summary, progress and
+// On phones the panel fills the screen and only the card list scrolls; on desktop the
+// table scrolls inside a box sized to the window. Either way the summary, progress and
 // filters stay in view. Only one of cards or table is rendered at a time.
 
 import { useEffect, useRef, useState } from "react";
@@ -76,7 +77,7 @@ export function ResultsPanel({
 	);
 
 	return (
-		<div className="flex flex-col gap-4">
+		<div className="flex h-full min-h-0 flex-col gap-4 md:h-auto">
 			{/* Phones: what was searched, with a way back to change it */}
 			<div className="flex min-h-14 items-center gap-3 rounded-2xl border bg-white px-4 py-3 md:hidden">
 				<MapPinIcon className="size-5 shrink-0 text-primary" />
@@ -132,7 +133,13 @@ export function ResultsPanel({
 			<FilterChips filters={filters} onChange={onFiltersChange} />
 
 			{waitingForFirst ? (
-				isDesktop ? <TeeTimeTableSkeleton /> : <TeeTimeCardsSkeleton />
+				isDesktop ? (
+					<TeeTimeTableSkeleton />
+				) : (
+					<div className="min-h-0 flex-1 overflow-hidden">
+						<TeeTimeCardsSkeleton />
+					</div>
+				)
 			) : shown === 0 && !pending ? (
 				<EmptyResults
 					filtered={totalFound > 0}
@@ -142,7 +149,7 @@ export function ResultsPanel({
 			) : isDesktop ? (
 				<TeeTimeTable ref={listRef} teeTimes={teeTimes} courseMeta={courseMeta} />
 			) : (
-				<div ref={listRef} className="max-h-[max(320px,calc(100dvh-20rem))] overflow-y-auto overscroll-contain rounded-2xl">
+				<div ref={listRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain rounded-2xl">
 					<TeeTimeCards teeTimes={teeTimes} courseMeta={courseMeta} />
 				</div>
 			)}
