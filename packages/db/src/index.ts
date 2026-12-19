@@ -6,5 +6,5 @@ export { seed } from "./seed";
 export type { SeedTarget } from "./seed-data";
 export { replaceSnapshot, recordFailure } from "./snapshot";
 export type { AnyDb, FailureStatus } from "./snapshot";
-export { getTarget, getTeeTimes, isSnapshotFresh, lastAttempts, listActiveTargets, STALE_AFTER_INTERVALS } from "./queries";
+export { getTarget, getTeeTimes, isSnapshotFresh, lastAttempts, listActiveTargets, recentlyBlocked, STALE_AFTER_INTERVALS } from "./queries";
 export type { ActiveTarget, CourseSnapshot } from "./queries";

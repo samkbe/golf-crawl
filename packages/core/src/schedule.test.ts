@@ -21,13 +21,15 @@ describe("refresh tiers", () => {
 		expect(refreshIntervalMs("standard", 7)).toBe(360 * MIN);
 		expect(refreshIntervalMs("standard", 13)).toBe(360 * MIN);
 		expect(refreshIntervalMs("expensive", 0)).toBe(30 * MIN);
-		expect(refreshIntervalMs("expensive", 13)).toBe(720 * MIN);
+		expect(refreshIntervalMs("expensive", 1)).toBe(30 * MIN);
+		expect(refreshIntervalMs("expensive", 2)).toBe(120 * MIN);
+		expect(refreshIntervalMs("expensive", 13)).toBe(360 * MIN);
 	});
 
 	it("has no interval outside the horizon", () => {
 		expect(refreshIntervalMs("standard", -1)).toBeUndefined();
 		expect(refreshIntervalMs("standard", HORIZON_DAYS)).toBeUndefined();
-		expect(MAX_REFRESH_INTERVAL_MS).toBe(720 * MIN);
+		expect(MAX_REFRESH_INTERVAL_MS).toBe(360 * MIN);
 	});
 });
 
@@ -48,7 +50,7 @@ describe("quiet hours", () => {
 		expect(refreshIntervalMs("standard", 10, quiet)).toBe(360 * MIN);
 		expect(refreshIntervalMs("expensive", 0, quiet)).toBe(120 * MIN);
 		expect(refreshIntervalMs("expensive", 3, quiet)).toBe(240 * MIN);
-		expect(refreshIntervalMs("expensive", 10, quiet)).toBe(720 * MIN);
+		expect(refreshIntervalMs("expensive", 10, quiet)).toBe(360 * MIN);
 		expect(refreshIntervalMs("standard", HORIZON_DAYS, quiet)).toBeUndefined();
 	});
 });

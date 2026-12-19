@@ -7,17 +7,17 @@
  * Env:
  *   DATABASE_URL  Neon's direct (unpooled) connection string: pg-boss relies on session
  *                 features that PgBouncer's transaction mode does not support.
- *   BROWSER_SERVICE_URL, BROWSER_SERVICE_API_KEY  For EzLinks and ChronoGolf. Without them
+ *   BROWSER_SERVICE_URL, BROWSER_SERVICE_API_KEY  For EzLinks, ChronoGolf and Golf ATX. Without them
  *                 those jobs are recorded as config errors and everything else still runs.
  *   DECODO_PROXY_HOST, DECODO_PROXY_PORT, DECODO_PROXY_USERNAME, DECODO_PROXY_PASSWORD
  *                 For vendors with `proxy: true` in queues.ts. Without them those go direct.
  */
 import { MAX_REFRESH_INTERVAL_MS, type BrowserServiceConfig, type SupportedVendor } from "@golf-crawl/core";
-import { createDb, lastAttempts, listActiveTargets } from "@golf-crawl/db";
+import { createDb, lastAttempts, listActiveTargets, recentlyBlocked } from "@golf-crawl/db";
 import PgBoss from "pg-boss";
 import { handleAndLog, type ScrapeJobData } from "./handler";
 import { log } from "./log";
-import { planDue } from "./plan";
+import { planDue, withoutCoolingDown } from "./plan";
 import { createProxyFetch, proxyUrlFromEnv } from "./proxy";
 import { PLAN_QUEUE, VENDOR_QUEUES, scrapeQueue } from "./queues";
 
@@ -41,10 +41,16 @@ const vendors = Object.keys(VENDOR_QUEUES) as SupportedVendor[];
 
 async function plan() {
 	const now = new Date();
-	const [targets, attempts] = await Promise.all([
+	const [active, attempts] = await Promise.all([
 		listActiveTargets(db),
 		lastAttempts(db, new Date(now.getTime() - MAX_REFRESH_INTERVAL_MS)),
 	]);
+	const targets = await withoutCoolingDown(
+		active,
+		(vendor) => VENDOR_QUEUES[vendor as SupportedVendor]?.blockCooldownMs,
+		(since) => recentlyBlocked(db, since),
+		now
+	);
 	const due = planDue(targets, attempts, now);
 	if (due.length > 0) {
 		await boss.insert(
@@ -59,7 +65,7 @@ async function plan() {
 			}))
 		);
 	}
-	log("info", "plan", { targets: targets.length, due: due.length, ms: Date.now() - now.getTime() });
+	log("info", "plan", { targets: targets.length, coolingDown: active.length - targets.length, due: due.length, ms: Date.now() - now.getTime() });
 }
 
 await boss.start();
@@ -82,7 +88,7 @@ await boss.work(PLAN_QUEUE, { pollingIntervalSeconds: 5 }, async () => {
 });
 
 for (const vendor of vendors) {
-	const { concurrency, gapMs, run, proxy } = VENDOR_QUEUES[vendor];
+	const { concurrency, gapMs, run, proxy, blockCooldownMs } = VENDOR_QUEUES[vendor];
 	const fetch = proxy ? proxyFetch : undefined;
 	for (let slot = 0; slot < concurrency; slot++) {
 		await boss.work<ScrapeJobData>(
@@ -91,7 +97,7 @@ for (const vendor of vendors) {
 			async ([job]) => {
 				if (!job) return;
 				try {
-					await handleAndLog(db, job.data, { ...run, browserService, fetch });
+					await handleAndLog(db, job.data, { ...run, browserService, fetch, blockCooldownMs, onlyIfDue: true });
 				} finally {
 					await sleep(gapMs);
 				}

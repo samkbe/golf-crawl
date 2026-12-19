@@ -1,4 +1,4 @@
-import { foreup, teeitup } from "@golf-crawl/core";
+import { foreup, localToday, teeitup } from "@golf-crawl/core";
 import { courses, fetchTargets, getTeeTimes, lastAttempts, scrapeRuns } from "@golf-crawl/db";
 import { createTestDb } from "@golf-crawl/db/testing";
 import { desc, eq } from "drizzle-orm";
@@ -109,6 +109,16 @@ describe("handleScrapeJob (PGlite)", () => {
 		expect(snapshot?.teeTimes).toHaveLength(expected.length);
 		const at2pm = snapshot?.teeTimes.filter((r) => r.startsAt.toISOString() === "2026-12-13T14:00:00.000Z");
 		expect(at2pm?.map((r) => r.holes).sort()).toEqual([18, 9]);
+	});
+
+	it("skips a date that was queued again while its scrape was still running", async () => {
+		const targetId = await targetIdFor("falconhead");
+		const localDate = localToday(TZ);
+		const fetch = jsonFetch({ error: "down" }, 500);
+		const run = () => handleScrapeJob(t.db, { targetId, localDate }, { fetch, maxAttempts: 1, onlyIfDue: true });
+		expect(await run()).toMatchObject({ status: "http" });
+		expect(await run()).toEqual({ status: "skipped", reason: "not due" });
+		expect(fetch).toHaveBeenCalledTimes(1);
 	});
 
 	it("skips paused and unknown targets without recording a run", async () => {

@@ -10,6 +10,8 @@ type QueueSettings = {
 	 * blocks datacenter IPs (Railway's included); the others go direct.
 	 */
 	proxy?: boolean;
+	/** After a blocked scrape, leave the vendor alone for this long. Queued jobs are skipped, not run. */
+	blockCooldownMs?: number;
 	/** Passed to runScrape. */
 	run?: Pick<RunOptions, "timeoutMs" | "maxAttempts">;
 };
@@ -26,6 +28,8 @@ export const VENDOR_QUEUES: Record<SupportedVendor, QueueSettings> = {
 	// (fresh browser, new proxy IP) up to 4 times, so we make one long attempt.
 	ezlinks: { concurrency: 1, gapMs: 2_000, run: { timeoutMs: 240_000, maxAttempts: 1 } },
 	chronogolf: { concurrency: 1, gapMs: 2_000, run: { timeoutMs: 240_000, maxAttempts: 1 } },
+	// About 45 s per date. The timeout stays under the job's 120 s expiry.
+	golfatx: { concurrency: 1, gapMs: 5_000, blockCooldownMs: 15 * 60_000, run: { timeoutMs: 110_000, maxAttempts: 1 } },
 };
 
 export const PLAN_QUEUE = "plan";

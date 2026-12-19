@@ -4,6 +4,7 @@ import type { MiddlewareHandler } from "hono";
 import { z } from "zod";
 import { scrapeEzLinks } from "./scrape.js";
 import { scrapeChronoGolf } from "./scrapeChronoGolf.js";
+import { scrapeGolfAtx } from "./scrapeGolfAtx.js";
 
 const app = new Hono();
 
@@ -23,6 +24,8 @@ const ChronoScrapeRequestSchema = z.object({
 	courseName: z.string(),
 	bookingLink: z.string().url().optional(),
 });
+
+const GolfAtxRequestSchema = z.object({ date: z.iso.date() });
 
 const requireApiKey: MiddlewareHandler = async (c, next) => {
 	const apiKey = c.req.header("Authorization")?.replace("Bearer ", "");
@@ -52,6 +55,7 @@ app.get("/health", (c) => c.json({ status: "ok" }));
 
 app.use("/scrape", requireApiKey);
 app.use("/scrape-chronogolf", requireApiKey);
+app.use("/scrape-golfatx", requireApiKey);
 
 app.post("/scrape", async (c) => {
 	const body = await c.req.json();
@@ -98,6 +102,22 @@ app.post("/scrape-chronogolf", async (c) => {
 		const { kind, status } = classifyError(error);
 		const message = error instanceof Error ? error.message : "Unknown error";
 		console.error(`ChronoGolf scrape failed for ${courseName} (${kind}):`, message);
+		return c.json({ error: "Scrape failed", message, kind }, status);
+	}
+});
+
+app.post("/scrape-golfatx", async (c) => {
+	const parsed = GolfAtxRequestSchema.safeParse(await c.req.json().catch(() => null));
+	if (!parsed.success) {
+		return c.json({ error: "Invalid request", details: parsed.error.flatten() }, 400);
+	}
+
+	try {
+		return c.json({ rows: await scrapeGolfAtx(parsed.data.date) });
+	} catch (error) {
+		const { kind, status } = classifyError(error);
+		const message = error instanceof Error ? error.message : "Unknown error";
+		console.error(`Golf ATX scrape failed (${kind}):`, message);
 		return c.json({ error: "Scrape failed", message, kind }, status);
 	}
 });
