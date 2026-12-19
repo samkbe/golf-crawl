@@ -1,14 +1,8 @@
 import "server-only";
-import { createDb, getTeeTimes, isSnapshotFresh, type CourseSnapshot } from "@golf-crawl/db";
+import { getTeeTimes, isSnapshotFresh, type CourseSnapshot } from "@golf-crawl/db";
 import type { TeeTime } from "@/app/types";
 import { captureError } from "@/app/lib/logger";
-
-let db: ReturnType<typeof createDb>["db"] | undefined;
-function getDb() {
-	// One small pool per function instance. Use Neon's pooled connection string in Vercel.
-	db ??= createDb(process.env.DATABASE_URL, { max: 3 }).db;
-	return db;
-}
+import { getDb } from "@/app/lib/db";
 
 export function toTeeTimes(snapshot: CourseSnapshot): TeeTime[] {
 	return snapshot.teeTimes.map((t) => ({

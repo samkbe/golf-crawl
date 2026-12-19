@@ -32,7 +32,7 @@ import type { CourseMeta } from "@/app/components/results/teeTimeTable";
 import { ErrorBoundary } from "@/app/components/errorBoundary";
 import { useTeeTimeStream } from "@/app/hooks/useTeeTimeStream";
 import { useIsDesktop } from "@/app/hooks/useMediaQuery";
-import { COURSE_LOCATIONS, DEFAULT_STATE, STATES, findRegion, type Region } from "@/app/data/locations";
+import { DEFAULT_STATE, STATES, findRegion, type CourseLocation, type Region } from "@/app/data/locations";
 import { distanceMiles, type LatLng } from "@/app/lib/geo";
 import { buildSearchQuery, type SearchState } from "@/app/lib/searchParams";
 import { resolveDateParam, toIsoDate } from "@/app/lib/dates";
@@ -53,7 +53,7 @@ type SearchedFor = {
 /** How long the URL waits for the circle to stop moving before it updates. */
 const URL_SYNC_DELAY_MS = 300;
 
-export function SearchApp({ initial }: { initial: SearchState }) {
+export function SearchApp({ initial, courses }: { initial: SearchState; courses: CourseLocation[] }) {
 	const { teeTimes, statuses, counts, pending, error, start } = useTeeTimeStream();
 	const isDesktop = useIsDesktop();
 
@@ -82,8 +82,8 @@ export function SearchApp({ initial }: { initial: SearchState }) {
 
 	// ---- Which courses are inside the circle ----
 	const coursesByDistance = useMemo(
-		() => COURSE_LOCATIONS.map((c) => ({ ...c, miles: distanceMiles(center, c) })).sort((a, b) => a.miles - b.miles),
-		[center]
+		() => courses.map((c) => ({ ...c, miles: distanceMiles(center, c) })).sort((a, b) => a.miles - b.miles),
+		[courses, center]
 	);
 	const inRange: CourseInRange[] = useMemo(
 		() => coursesByDistance.filter((c) => c.miles <= radiusMiles),
@@ -236,10 +236,10 @@ export function SearchApp({ initial }: { initial: SearchState }) {
 		const justFinished = wasPending.current && !pending;
 		wasPending.current = pending;
 		if (!justFinished) return;
-		const failed = COURSE_LOCATIONS.filter((c) => statuses[c.key] === "failed").map((c) => c.title);
+		const failed = courses.filter((c) => statuses[c.key] === "failed").map((c) => c.title);
 		if (error) toast.error(error);
 		else if (failed.length > 0) toast.warning(`Could not load: ${failed.join(", ")}`);
-	}, [pending, error, statuses]);
+	}, [pending, error, statuses, courses]);
 
 	// ---- Pieces shared by the phone and desktop layouts ----
 	const regions = STATES[DEFAULT_STATE].regions;
@@ -361,7 +361,7 @@ export function SearchApp({ initial }: { initial: SearchState }) {
 							<MemoResultsPanel
 								teeTimes={visibleTeeTimes}
 								totalFound={teeTimes.length}
-								courses={COURSE_LOCATIONS}
+								courses={courses}
 								statuses={statuses}
 								counts={counts}
 								pending={pending}

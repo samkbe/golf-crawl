@@ -1,5 +1,5 @@
 import { dayDiff, isQuietHours, localToday, refreshIntervalMs, type Vendor } from "@golf-crawl/core";
-import { and, asc, eq, gt, inArray, max } from "drizzle-orm";
+import { and, asc, eq, gt, inArray, isNotNull, max } from "drizzle-orm";
 import type { AnyDb } from "./snapshot";
 import { courses, fetchTargets, scrapeRuns, teeTimes } from "./schema";
 
@@ -61,6 +61,29 @@ export type CourseSnapshot = {
 		bookingUrl: string | null;
 	}[];
 };
+
+/** A course as the site lists it. */
+export type ListedCourse = {
+	slug: string;
+	name: string;
+	city: string | null;
+	state: string | null;
+	lat: number;
+	lng: number;
+};
+
+/**
+ * The site's course list: active courses that have coordinates (the map needs them),
+ * sorted by name. Pending courses stay hidden until onboarding marks them active.
+ */
+export async function listCourses(db: AnyDb): Promise<ListedCourse[]> {
+	const rows = await db
+		.select({ slug: courses.slug, name: courses.name, city: courses.city, state: courses.state, lat: courses.lat, lng: courses.lng })
+		.from(courses)
+		.where(and(eq(courses.status, "active"), isNotNull(courses.lat), isNotNull(courses.lng)))
+		.orderBy(asc(courses.name));
+	return rows.map((r) => ({ ...r, lat: r.lat!, lng: r.lng! }));
+}
 
 /** The read path: stored tee times for the given course slugs on one local date. Unknown slugs are omitted. */
 export async function getTeeTimes(db: AnyDb, localDate: string, slugs: string[]): Promise<CourseSnapshot[]> {

@@ -5,7 +5,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { MailIcon } from "lucide-react";
 import { SiteHeader } from "@/app/components/siteHeader";
-import { COURSE_LOCATIONS } from "@/app/data/locations";
+import { getCourseCatalog } from "@/app/lib/catalog";
 
 export const metadata: Metadata = {
 	title: "About · ATX Tee Times",
@@ -14,7 +14,11 @@ export const metadata: Metadata = {
 
 const SUPPORT_EMAIL = "atxteetimessupport@gmail.com";
 
-export default function AboutPage() {
+// The course count comes from the database, so render on request (cached in catalog.ts).
+export const dynamic = "force-dynamic";
+
+export default async function AboutPage() {
+	const courses = await getCourseCatalog();
 	return (
 		// Phones: fills the screen; the content scrolls inside if it ever needs to.
 		<div className="flex h-dvh flex-col overflow-hidden md:mx-auto md:block md:h-auto md:min-h-dvh md:max-w-[1400px] md:overflow-visible md:px-6">
@@ -24,7 +28,7 @@ export default function AboutPage() {
 					<section className="rounded-2xl border bg-white p-6">
 						<h1 className="text-2xl font-bold">About ATX Tee Times</h1>
 						<p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">
-							ATX Tee Times checks the booking sites of {COURSE_LOCATIONS.length} Austin-area golf courses and puts
+							ATX Tee Times checks the booking sites of {courses.length} Austin-area golf courses and puts
 							every open tee time in one place, so you don&apos;t have to visit each course&apos;s site.
 						</p>
 						<p className="mt-3 text-[15px] leading-relaxed text-muted-foreground">

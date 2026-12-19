@@ -1,5 +1,6 @@
 import type { Platform, TeeTimeStreamEvent } from "@/app/types";
-import { courses } from "@/app/courses";
+import { liveScrapers, type LiveScraper } from "@/app/courses";
+import { getCourseCatalog } from "@/app/lib/catalog";
 import { captureError } from "@/app/lib/logger";
 import { launchBrowser } from "@/app/scrape/browser";
 import { getStoredTeeTimes } from "@/app/lib/stored-tee-times";
@@ -24,14 +25,27 @@ export async function POST(req: Request) {
 		return Response.json({ error: "Select at least one course" }, { status: 400 });
 	}
 
-	const selectedCourses = courses.filter((course) => courseKeys.includes(course.key));
+	// Only listed (active) courses can be searched; unknown keys are ignored.
+	let catalog: Awaited<ReturnType<typeof getCourseCatalog>>;
+	try {
+		catalog = await getCourseCatalog();
+	} catch (error) {
+		captureError(error, { scrapeDate: dateString, source: "catalog" }, "fatal");
+		return Response.json({ error: "Couldn't load the course list. Please try again." }, { status: 503 });
+	}
+	const selectedCourses = catalog.filter((course) => courseKeys.includes(course.key));
+	const titles = new Map(selectedCourses.map((course) => [course.key, course.title]));
 
 	// Courses the worker keeps fresh in Postgres are served from there; the rest are scraped live.
 	const stored = await getStoredTeeTimes(
 		dateString,
 		selectedCourses.map((course) => course.key)
 	);
-	const coursesToScrape = selectedCourses.filter((course) => !stored.teeTimes.has(course.key) && !stored.unavailable.has(course.key));
+	const needLive = selectedCourses.filter((course) => !stored.teeTimes.has(course.key) && !stored.unavailable.has(course.key));
+	const scrapers = new Map(liveScrapers.map((scraper) => [scraper.key, scraper]));
+	const coursesToScrape: LiveScraper[] = needLive.flatMap((course) => scrapers.get(course.key) ?? []);
+	// Listed, nothing stored, and no way to fetch live: report it rather than leave it loading.
+	const unreachable = needLive.filter((course) => !scrapers.has(course.key)).map((course) => course.key);
 
 	// Groups courses by platform to avoid rate limits on the same domain
 	const groups = new Map<Platform, typeof coursesToScrape>();
@@ -58,6 +72,7 @@ export async function POST(req: Request) {
 			for (const [key, teeTimes] of stored.teeTimes) {
 				send({ type: "course", key, status: "done", teeTimes });
 			}
+			for (const key of unreachable) send({ type: "course", key, status: "failed" });
 			for (const key of stored.unavailable) send({ type: "course", key, status: "failed" });
 
 			let browser: Awaited<ReturnType<typeof launchBrowser>> | undefined;
@@ -86,7 +101,9 @@ export async function POST(req: Request) {
 										? await course.fetchFunction(dateString, activeBrowser, course.key)
 										: await course.fetchFunction(dateString, activeBrowser);
 								const asOf = new Date();
-								const teeTimes = (result ?? []).map((t) => ({ ...t, asOf }));
+								// Names come from the database, whatever a scraper calls the course.
+								const courseName = titles.get(course.key) ?? course.key;
+								const teeTimes = (result ?? []).map((t) => ({ ...t, courseName, asOf }));
 								send({ type: "course", key: course.key, status: "done", teeTimes });
 							} catch {
 								send({ type: "course", key: course.key, status: "failed" });

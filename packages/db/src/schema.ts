@@ -22,6 +22,12 @@ export const targetStatusEnum = pgEnum("target_status", ["pending", "active", "p
 /** standard: plain HTTP vendors. expensive: browser or proxy vendors, refreshed less often. */
 export const refreshProfileEnum = pgEnum("refresh_profile", ["standard", "expensive"]);
 export const runStatusEnum = pgEnum("run_status", ["ok", "blocked", "http", "timeout", "schema", "config"]);
+/**
+ * Whether a course is shown on the site. pending: added (e.g. by onboarding) but not yet
+ * checked, so hidden. active: listed in search. Separate from fetch_targets.status, which
+ * only decides whether the worker scrapes the booking site.
+ */
+export const courseStatusEnum = pgEnum("course_status", ["pending", "active"]);
 
 const timestamps = {
 	createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
@@ -67,6 +73,7 @@ export const courses = pgTable(
 		lat: doublePrecision("lat"),
 		lng: doublePrecision("lng"),
 		bookingUrl: text("booking_url"),
+		status: courseStatusEnum("status").notNull().default("pending"),
 		...timestamps,
 	},
 	(t) => [unique("courses_target_course_key").on(t.targetId, t.vendorCourseKey).nullsNotDistinct()]
