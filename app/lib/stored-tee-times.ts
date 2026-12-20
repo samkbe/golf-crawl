@@ -28,10 +28,19 @@ export type StoredTeeTimes = {
  */
 const WORKER_ONLY = new Set<CourseSnapshot["vendor"]>(["golfatx"]);
 
-export function selectStored(snapshots: CourseSnapshot[], localDate: string, now: Date = new Date()): StoredTeeTimes {
+/**
+ * `hasLiveScraper`: courses the app can't scrape live (every course added by onboarding) are
+ * worker-only too, so a stale snapshot is served rather than nothing.
+ */
+export function selectStored(
+	snapshots: CourseSnapshot[],
+	localDate: string,
+	now: Date = new Date(),
+	hasLiveScraper: (slug: string) => boolean = () => true
+): StoredTeeTimes {
 	const stored: StoredTeeTimes = { teeTimes: new Map(), unavailable: new Set() };
 	for (const s of snapshots) {
-		const workerOnly = s.active && WORKER_ONLY.has(s.vendor);
+		const workerOnly = s.active && (WORKER_ONLY.has(s.vendor) || !hasLiveScraper(s.slug));
 		if (isSnapshotFresh(s, localDate, now) || (workerOnly && s.refreshedAt)) stored.teeTimes.set(s.slug, toTeeTimes(s));
 		else if (workerOnly) stored.unavailable.add(s.slug);
 	}
@@ -43,10 +52,14 @@ export function selectStored(snapshots: CourseSnapshot[], localDate: string, now
  * paused, stale, or any database error) are scraped live as before, so this is safe to enable
  * before the worker is running.
  */
-export async function getStoredTeeTimes(localDate: string, courseKeys: string[]): Promise<StoredTeeTimes> {
+export async function getStoredTeeTimes(
+	localDate: string,
+	courseKeys: string[],
+	hasLiveScraper?: (slug: string) => boolean
+): Promise<StoredTeeTimes> {
 	if (!process.env.DATABASE_URL) return selectStored([], localDate);
 	try {
-		return selectStored(await getTeeTimes(getDb(), localDate, courseKeys), localDate);
+		return selectStored(await getTeeTimes(getDb(), localDate, courseKeys), localDate, new Date(), hasLiveScraper);
 	} catch (error) {
 		captureError(error, { scrapeDate: localDate, source: "postgres" }, "warning");
 		return selectStored([], localDate);

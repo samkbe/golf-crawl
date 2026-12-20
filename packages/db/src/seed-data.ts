@@ -8,6 +8,8 @@ export interface SeedCourse {
 	lat: number;
 	lng: number;
 	vendorCourseKey?: string;
+	/** ID in the onboarding source list (packages/onboarding), linking the CSV row to this course. */
+	sourceId?: string;
 	/** Initial status (default active). Only applied on insert, like the target's status. */
 	status?: "pending" | "active";
 }
@@ -46,49 +48,49 @@ export const seedTargets: SeedTarget[] = [
 		vendor: "foreup",
 		config: { facilityId: "21469", scheduleId: "7880" },
 		timezone: CENTRAL,
-		courses: [{ slug: "riverside", name: "Riverside", city: "Austin", state: "TX", lat: 30.2392, lng: -97.7112 }],
+		courses: [{ slug: "riverside", sourceId: "772a87c4-4dbe-44b6-9af1-55f396d11f72", name: "Riverside", city: "Austin", state: "TX", lat: 30.2392, lng: -97.7112 }],
 	},
 	{
 		vendor: "foreup",
 		config: { facilityId: "20676", scheduleId: "5414", bookingClass: "6283" },
 		timezone: CENTRAL,
-		courses: [{ slug: "colovista", name: "Colovista", city: "Bastrop", state: "TX", lat: 30.1078, lng: -97.2628 }],
+		courses: [{ slug: "colovista", sourceId: "ae6a7d81-92c6-4118-8ce0-1448fd97e624", name: "Colovista", city: "Bastrop", state: "TX", lat: 30.1078, lng: -97.2628 }],
 	},
 	{
 		vendor: "teeitup",
 		config: { alias: "crystal-falls-golf-club-2", facilityId: "5741" },
 		timezone: CENTRAL,
-		courses: [{ slug: "crystalFalls", name: "Crystal Falls", city: "Leander", state: "TX", lat: 30.6143, lng: -97.8727 }],
+		courses: [{ slug: "crystalFalls", sourceId: "8353eb4c-67de-484a-aedd-a438b762da40", name: "Crystal Falls", city: "Leander", state: "TX", lat: 30.6143, lng: -97.8727 }],
 	},
 	{
 		vendor: "teeitup",
 		config: { alias: "shadowglen-golf-club", facilityId: "591" },
 		timezone: CENTRAL,
-		courses: [{ slug: "shadowGlen", name: "Shadowglen", city: "Manor", state: "TX", lat: 30.3566, lng: -97.5358 }],
+		courses: [{ slug: "shadowGlen", sourceId: "2e069c32-362e-45e1-838b-65498f165e42", name: "Shadowglen", city: "Manor", state: "TX", lat: 30.3566, lng: -97.5358 }],
 	},
 	{
 		vendor: "teeitup",
 		config: { alias: "harvey-penick-golf-campus", facilityId: "1020", domain: "teeitup.golf" },
 		timezone: CENTRAL,
-		courses: [{ slug: "harveyPenick", name: "Harvey Penick", city: "Austin", state: "TX", lat: 30.2905, lng: -97.6636 }],
+		courses: [{ slug: "harveyPenick", sourceId: "02446f19-5a64-4111-bdbf-c8ffeb00bcfb", name: "Harvey Penick", city: "Austin", state: "TX", lat: 30.2905, lng: -97.6636 }],
 	},
 	{
 		vendor: "golfback",
 		config: { courseId: "7a0c7c4d-0282-4524-b863-feab909fec10" },
 		timezone: CENTRAL,
-		courses: [{ slug: "falconhead", name: "Falconhead", city: "Bee Cave", state: "TX", lat: 30.3207, lng: -97.9477 }],
+		courses: [{ slug: "falconhead", sourceId: "af0813cf-0a7f-4f1b-be9e-ac5a79291e66", name: "Falconhead", city: "Bee Cave", state: "TX", lat: 30.3207, lng: -97.9477 }],
 	},
 	{
 		vendor: "golfback",
 		config: { courseId: "f06840ec-1229-4d06-b1d9-435573939990" },
 		timezone: CENTRAL,
-		courses: [{ slug: "averyRanch", name: "Avery Ranch", city: "Austin", state: "TX", lat: 30.4986, lng: -97.7755 }],
+		courses: [{ slug: "averyRanch", sourceId: "2b4c305f-9e4e-43d8-be88-8db592c63024", name: "Avery Ranch", city: "Austin", state: "TX", lat: 30.4986, lng: -97.7755 }],
 	},
 	{
 		vendor: "golfback",
 		config: { courseId: "609b3b52-0b5f-4cd5-a68b-9fdfcb7c6676" },
 		timezone: CENTRAL,
-		courses: [{ slug: "teravista", name: "Teravista", city: "Round Rock", state: "TX", lat: 30.5574, lng: -97.6377 }],
+		courses: [{ slug: "teravista", sourceId: "157f7ece-72d8-432a-8947-8fde0108e4d2", name: "Teravista", city: "Round Rock", state: "TX", lat: 30.5574, lng: -97.6377 }],
 	},
 	{
 		vendor: "ezlinks",
@@ -96,7 +98,7 @@ export const seedTargets: SeedTarget[] = [
 		timezone: CENTRAL,
 		refreshProfile: "expensive",
 		status: "paused",
-		courses: [{ slug: "starRanch", name: "Star Ranch", city: "Hutto", state: "TX", lat: 30.5164, lng: -97.5806 }],
+		courses: [{ slug: "starRanch", sourceId: "84f64896-3909-4c1e-a69a-b3267f567d1c", name: "Star Ranch", city: "Hutto", state: "TX", lat: 30.5164, lng: -97.5806 }],
 	},
 	{
 		vendor: "ezlinks",
@@ -104,7 +106,7 @@ export const seedTargets: SeedTarget[] = [
 		timezone: CENTRAL,
 		refreshProfile: "expensive",
 		status: "paused",
-		courses: [{ slug: "greyRock", name: "Grey Rock", city: "Austin", state: "TX", lat: 30.1719, lng: -97.8636 }],
+		courses: [{ slug: "greyRock", sourceId: "ebacc640-61ab-45fa-befa-734806c5be8c", name: "Grey Rock", city: "Austin", state: "TX", lat: 30.1719, lng: -97.8636 }],
 	},
 	{
 		vendor: "ezlinks",
@@ -112,7 +114,7 @@ export const seedTargets: SeedTarget[] = [
 		timezone: CENTRAL,
 		refreshProfile: "expensive",
 		status: "paused",
-		courses: [{ slug: "lostPines", name: "Lost Pines", city: "Bastrop", state: "TX", lat: 30.1137, lng: -97.309 }],
+		courses: [{ slug: "lostPines", sourceId: "d8e050dd-e69f-4d22-8b09-107f030a23d3", name: "Lost Pines", city: "Bastrop", state: "TX", lat: 30.1137, lng: -97.309 }],
 	},
 	{
 		vendor: "chronogolf",
@@ -120,7 +122,7 @@ export const seedTargets: SeedTarget[] = [
 		timezone: CENTRAL,
 		refreshProfile: "expensive",
 		status: "paused",
-		courses: [{ slug: "forestCreek", name: "Forest Creek", city: "Round Rock", state: "TX", lat: 30.5248, lng: -97.6362 }],
+		courses: [{ slug: "forestCreek", sourceId: "418fc0ae-67eb-42db-a59c-659c95970f4e", name: "Forest Creek", city: "Round Rock", state: "TX", lat: 30.5248, lng: -97.6362 }],
 	},
 	{
 		vendor: "golfatx",
@@ -129,10 +131,10 @@ export const seedTargets: SeedTarget[] = [
 		refreshProfile: "expensive",
 		status: "paused",
 		courses: [
-			{ slug: "lions", name: "Lions", city: "Austin", state: "TX", vendorCourseKey: "lions", lat: 30.2857, lng: -97.7773 },
-			{ slug: "jimmyClay", name: "Jimmy Clay", city: "Austin", state: "TX", vendorCourseKey: "jimmyClay", lat: 30.1863, lng: -97.73 },
-			{ slug: "royKizer", name: "Roy Kizer", city: "Austin", state: "TX", vendorCourseKey: "royKizer", lat: 30.1795, lng: -97.7253 },
-			{ slug: "morrisWilliams", name: "Morris Williams", city: "Austin", state: "TX", vendorCourseKey: "morrisWilliams", lat: 30.2925, lng: -97.6912 },
+			{ slug: "lions", sourceId: "c1483acd-e0f7-4795-a8b2-326db7953e4b", name: "Lions", city: "Austin", state: "TX", vendorCourseKey: "lions", lat: 30.2857, lng: -97.7773 },
+			{ slug: "jimmyClay", sourceId: "f919a3e2-ea46-4735-961a-f8ea9ac7140d", name: "Jimmy Clay", city: "Austin", state: "TX", vendorCourseKey: "jimmyClay", lat: 30.1863, lng: -97.73 },
+			{ slug: "royKizer", sourceId: "ada27899-e5f7-4552-93e4-b7fcd027f386", name: "Roy Kizer", city: "Austin", state: "TX", vendorCourseKey: "royKizer", lat: 30.1795, lng: -97.7253 },
+			{ slug: "morrisWilliams", sourceId: "0c1ee409-e17f-4772-b289-006f35a4941d", name: "Morris Williams", city: "Austin", state: "TX", vendorCourseKey: "morrisWilliams", lat: 30.2925, lng: -97.6912 },
 		],
 	},
 	{
@@ -141,7 +143,7 @@ export const seedTargets: SeedTarget[] = [
 		timezone: CENTRAL,
 		refreshProfile: "expensive",
 		status: "paused",
-		courses: [{ slug: "doubleJRanch", name: "Double J Ranch", city: "Wimberley", state: "TX", lat: 29.9814, lng: -98.0612 }],
+		courses: [{ slug: "doubleJRanch", sourceId: "93741d8d-cc74-4f27-842e-439dac227a4a", name: "Double J Ranch", city: "Wimberley", state: "TX", lat: 29.9814, lng: -98.0612 }],
 	},
 	{
 		vendor: "clubprophet",
@@ -149,7 +151,7 @@ export const seedTargets: SeedTarget[] = [
 		timezone: CENTRAL,
 		refreshProfile: "expensive",
 		status: "paused",
-		courses: [{ slug: "plumCreek", name: "Plum Creek", city: "Kyle", state: "TX", lat: 29.9884, lng: -97.894 }],
+		courses: [{ slug: "plumCreek", sourceId: "c88b8f29-46a4-4130-b41c-46102bb11bf5", name: "Plum Creek", city: "Kyle", state: "TX", lat: 29.9884, lng: -97.894 }],
 	},
 	{
 		vendor: "golfwithaccess",
@@ -157,6 +159,6 @@ export const seedTargets: SeedTarget[] = [
 		timezone: CENTRAL,
 		refreshProfile: "expensive",
 		status: "paused",
-		courses: [{ slug: "kissingTree", name: "Kissing Tree", city: "San Marcos", state: "TX", lat: 29.9178, lng: -97.9538 }],
+		courses: [{ slug: "kissingTree", sourceId: "ccb4763b-61cc-44d5-b1f8-36578910991c", name: "Kissing Tree", city: "San Marcos", state: "TX", lat: 29.9178, lng: -97.9538 }],
 	},
 ];

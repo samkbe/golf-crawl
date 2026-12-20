@@ -37,12 +37,13 @@ export async function POST(req: Request) {
 	const titles = new Map(selectedCourses.map((course) => [course.key, course.title]));
 
 	// Courses the worker keeps fresh in Postgres are served from there; the rest are scraped live.
+	const scrapers = new Map(liveScrapers.map((scraper) => [scraper.key, scraper]));
 	const stored = await getStoredTeeTimes(
 		dateString,
-		selectedCourses.map((course) => course.key)
+		selectedCourses.map((course) => course.key),
+		(key) => scrapers.has(key)
 	);
 	const needLive = selectedCourses.filter((course) => !stored.teeTimes.has(course.key) && !stored.unavailable.has(course.key));
-	const scrapers = new Map(liveScrapers.map((scraper) => [scraper.key, scraper]));
 	const coursesToScrape: LiveScraper[] = needLive.flatMap((course) => scrapers.get(course.key) ?? []);
 	// Listed, nothing stored, and no way to fetch live: report it rather than leave it loading.
 	const unreachable = needLive.filter((course) => !scrapers.has(course.key)).map((course) => course.key);

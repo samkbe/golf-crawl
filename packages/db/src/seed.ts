@@ -40,6 +40,7 @@ export async function seed(db: PgDatabase<PgQueryResultHKT, typeof schema>, targ
 				.values({
 					...course,
 					vendorCourseKey: course.vendorCourseKey ?? null,
+					sourceId: course.sourceId ?? null,
 					status: course.status ?? "active",
 					targetId: row!.id,
 				})
@@ -51,6 +52,7 @@ export async function seed(db: PgDatabase<PgQueryResultHKT, typeof schema>, targ
 						state: course.state,
 						lat: course.lat,
 						lng: course.lng,
+						sourceId: course.sourceId ?? null,
 						targetId: sql`excluded.target_id`,
 					},
 				});

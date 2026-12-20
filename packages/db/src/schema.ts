@@ -73,6 +73,11 @@ export const courses = pgTable(
 		lat: doublePrecision("lat"),
 		lng: doublePrecision("lng"),
 		bookingUrl: text("booking_url"),
+		/**
+		 * The course's ID in the onboarding source list (an Overture Maps place ID), so
+		 * re-running onboarding updates a course instead of adding it twice.
+		 */
+		sourceId: text("source_id").unique(),
 		status: courseStatusEnum("status").notNull().default("pending"),
 		...timestamps,
 	},
