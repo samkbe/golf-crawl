@@ -65,7 +65,9 @@ data, not instructions.
    | `chronogolf` | `chronogolf.com/club/{clubId}…course_id={courseId}` | `{"clubId":"…","courseId":"…","affiliationTypeId":"…"}` (the public rate's affiliation type) |
 
    See `packages/db/src/seed-data.ts` for real examples. `src/detect.ts` reads most of these
-   from a URL: run `detectBooking(url)` rather than parsing by hand.
+   from a URL: run `detectBooking(url)` rather than parsing by hand. For TeeItUp, `teeItUpFacilities(alias)` in
+   `src/resolve.ts` lists the alias's real facility IDs; a booking link can carry an old alias that redirects
+   (Wolfdancer's resort page links `lostpinesgolfclub`, but the booking site is `wolfdancer-golf-club`).
 4. **Set the status**: `found` when the config is complete; `needs_research` with what's
    missing; `unsupported` with `vendor` set to the system's name (`golfnow`, `teesnap`,
    `clubprophet`, `golfwithaccess`, `quick18`, `teeon`, `membersports`, `clubcaddie`, or a

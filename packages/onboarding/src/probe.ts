@@ -1,10 +1,13 @@
 import { DEFAULT_USER_AGENT } from "@golf-crawl/core";
 import { bookingPageLinks, findBookingLinks, rankDetections, type Detection } from "./detect";
 import { update, type ProgressRow } from "./progress";
+import { completeDetection } from "./resolve";
 
 export interface ProbeResult {
 	pages: number;
 	detections: Detection[];
+	/** What vendor lookups added or found wrong. */
+	notes?: string[];
 	error?: string;
 }
 
@@ -47,8 +50,17 @@ export async function probeWebsite(website: string, fetchImpl: typeof fetch = fe
 		}
 	}
 
-	const unique = new Map(found.map((d) => [`${d.vendor}|${JSON.stringify(d.config)}`, d]));
-	return { pages, detections: rankDetections([...unique.values()]) };
+	const unique = [...new Map(found.map((d) => [`${d.vendor}|${JSON.stringify(d.config)}`, d])).values()];
+	const notes: string[] = [];
+	const completed = await Promise.all(
+		unique.map(async (d) => {
+			const { detection, note } = await completeDetection(d, fetchImpl);
+			if (note) notes.push(note);
+			// An alias TeeItUp doesn't know is a dead link, not a lead.
+			return note?.includes("has no alias") ? { ...detection, missing: [...detection.missing, "alias"] } : detection;
+		})
+	);
+	return { pages, detections: rankDetections(completed), notes };
 }
 
 /** Writes a probe result into a `todo` row. Returns the row's new status. */
@@ -78,7 +90,9 @@ export function applyProbe(row: ProgressRow, result: ProbeResult, now = new Date
 			vendor: best.vendor,
 			vendor_config: JSON.stringify(best.config),
 			booking_url: best.bookingUrl,
-			note: `probe: ${best.missing.length ? `missing ${best.missing.join(", ")}` : "link has every ID"}${others}`,
+			note: `probe: ${best.missing.length ? `missing ${best.missing.join(", ")}` : "link has every ID"}${others}${
+				result.notes?.length ? `; ${result.notes.join("; ")}` : ""
+			}`,
 		},
 		now
 	);
