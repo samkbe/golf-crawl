@@ -10,7 +10,8 @@
 	"dependencies": {
 		"@golf-crawl/core": "*",
 		"@golf-crawl/db": "*",
-		"drizzle-orm": "^0.45.4"
+		"drizzle-orm": "^0.45.4",
+		"puppeteer": "^24.16.2"
 	},
 	"devDependencies": {
 		"tsx": "^4.19.0"

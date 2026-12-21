@@ -4,6 +4,10 @@
  *   import <source.csv>              Merge the source list into data/texas.csv (keeps research).
  *   probe [ids...] [--metro M] [--limit N]
  *                                    Look for booking links on `todo` courses' websites.
+ *   discover [ids...] [--metro M] [--limit N] [--headful]
+ *                                    Google Places → course website → click through to the
+ *                                    booking page in Chrome → identify the vendor. Needs
+ *                                    GOOGLE_PLACES_API. Works on `todo` and `needs_research`.
  *   add [ids...]                     Test-fetch `found` courses and add them as pending.
  *   activate <slug...> [--expensive] Show courses on the site and start scraping them.
  *   summary                          Counts by status (and by metro with --metro).
@@ -16,6 +20,10 @@ import { fileURLToPath } from "node:url";
 import { createDb } from "@golf-crawl/db";
 import { activateCourses } from "./activate";
 import { addCourse, liveScrape } from "./add";
+import { browseInFreshBrowser } from "./browse";
+import { applyDiscovery, bookingKey, discover, type Claims } from "./discover";
+import { findPlace } from "./places";
+import { completeDetection } from "./resolve";
 import { importSourceFile } from "./import";
 import { applyProbe, mapLimit, probeWebsite } from "./probe";
 import { DEFAULT_PROGRESS_PATH, readProgress, selectRows, STATUSES, update, writeProgress } from "./progress";
@@ -68,6 +76,48 @@ switch (command) {
 			if (done % 20 === 0) writeProgress(rows, file); // Keep progress if interrupted.
 		});
 		writeProgress(rows, file);
+		console.log(count(picked));
+		break;
+	}
+
+	case "discover": {
+		loadEnv();
+		const apiKey = process.env.GOOGLE_PLACES_API;
+		if (!apiKey) throw new Error("GOOGLE_PLACES_API is not set");
+		// Even when named, rows already decided (found, added, skipped...) are left alone.
+		let picked = selectRows(rows, positional, ["todo", "needs_research"]).filter((r) => r.status === "todo" || r.status === "needs_research");
+		if (typeof flags.metro === "string") picked = picked.filter((r) => r.metro === flags.metro);
+		if (typeof flags.limit === "string") picked = picked.slice(0, Number(flags.limit));
+		const concurrency = typeof flags.concurrency === "string" ? Number(flags.concurrency) : 4;
+
+		// Bookings on the site (seed) and in rows already found or added; places already claimed.
+		const { seedTargets } = await import("@golf-crawl/db");
+		const claims: Claims = {
+			places: new Map(rows.filter((r) => r.place_id && r.status !== "skipped").map((r) => [r.place_id, r.course_id])),
+			bookings: new Map([
+				...seedTargets.flatMap((t) => t.courses.map((c) => [bookingKey(t.vendor, t.config), c.slug] as [string, string])),
+				...rows
+					.filter((r) => ["found", "added", "live"].includes(r.status) && r.vendor && r.vendor_config)
+					.map((r) => [bookingKey(r.vendor, JSON.parse(r.vendor_config)), r.course_id] as [string, string]),
+			]),
+		};
+		let done = 0;
+		{
+			await mapLimit(picked, concurrency, async (row) => {
+				try {
+					const result = await discover(row, {
+						findPlace: (r) => findPlace({ name: r.name, city: r.city, lat: Number(r.lat), lng: Number(r.lng) }, apiKey),
+						browse: (website) => browseInFreshBrowser(website, { headless: flags.headful !== true }),
+						complete: (d) => completeDetection(d),
+					});
+					applyDiscovery(row, result, claims);
+				} catch (error) {
+					update(row, { note: `discover failed: ${error instanceof Error ? error.message.slice(0, 120) : error}` });
+				}
+				console.log(`[${++done}/${picked.length}] ${row.course_id} ${row.name}: ${row.status} ${row.vendor && `(${row.vendor})`} - ${row.note}`);
+				writeProgress(rows, file);
+			});
+		}
 		console.log(count(picked));
 		break;
 	}

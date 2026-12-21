@@ -48,6 +48,8 @@ export const RESEARCH_COLUMNS = [
 	"vendor_config",
 	"booking_url",
 	"note",
+	/** Google Places ID of the course, from discover. */
+	"place_id",
 	"updated_at",
 ] as const;
 

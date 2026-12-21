@@ -47,6 +47,11 @@ describe("detectBooking", () => {
 		expect(detectBooking("https://www.teeitup.com/")).toMatchObject({ vendor: "teeitup", missing: ["alias", "facilityId"] });
 	});
 
+	it("flags member-only EzLinks sites", () => {
+		expect(detectBooking("https://greyrockmem.ezlinksgolf.com/")?.missing).toContain("public site (this is a member portal)");
+		expect(detectBooking("https://greyrockpp.ezlinksgolf.com/")?.missing).toEqual(["facilityId"]);
+	});
+
 	it("ignores everything else", () => {
 		expect(detectBooking("https://example.com/tee-times")).toBeUndefined();
 		expect(detectBooking("mailto:pro@example.com")).toBeUndefined();

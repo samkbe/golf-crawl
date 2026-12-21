@@ -68,12 +68,16 @@ export function detectBooking(link: string): Detection | undefined {
 	if (/(^|\.)teeitup\.(com|golf)$/.test(host)) return result("teeitup", {}, ["alias", "facilityId"], url);
 
 	if (host === "golfback.com" || host.endsWith(".golfback.com")) {
-		const id = full.match(new RegExp(`course/(${UUID.source})`, "i"))?.[1];
+		const id = full.match(new RegExp(`courses?/(${UUID.source})`, "i"))?.[1];
 		return id ? result("golfback", { courseId: id.toLowerCase() }, [], url) : undefined;
 	}
 
 	const ezlinks = host.match(/^([a-z0-9-]+)\.ezlinksgolf\.com$/);
-	if (ezlinks) return result("ezlinks", { facilityUrl: `https://${ezlinks[1]}.ezlinksgolf.com` }, ["facilityId"], url);
+	if (ezlinks) {
+		// Clubs often run a separate member site (greyrockmem, kissingtreemem): not public booking.
+		const members = /(mem|member|members)$/.test(ezlinks[1]!);
+		return result("ezlinks", { facilityUrl: `https://${ezlinks[1]}.ezlinksgolf.com` }, members ? ["facilityId", "public site (this is a member portal)"] : ["facilityId"], url);
+	}
 
 	if (/^chronogolf\.(com|ca)$/.test(host)) {
 		const club = full.match(/\/club\/([^/?#]+)/)?.[1];
